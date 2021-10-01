@@ -4,7 +4,6 @@
 
 ## Installation
 ![Java CI with Gradle](https://github.com/bernie-g/geckolib/workflows/Java%20CI%20with%20Gradle/badge.svg?branch=1.15)
-
 [![Hosted By: Cloudsmith](https://img.shields.io/badge/OSS%20hosting%20by-cloudsmith-blue?logo=cloudsmith&style=for-the-badge)](https://cloudsmith.com)
 
 Package repository hosting is graciously provided by  [Cloudsmith](https://cloudsmith.com).
@@ -20,7 +19,9 @@ GeckoLib provides detailed documentation in the form of a [Wiki](https://github.
 ## Support
 If you have questions or need help getting up and running with questions, feel free to [join our discord](https://discord.gg/MNQcKxB)!
 
-[![DISCORD](https://discord.com/api/guilds/730912704776110121/widget.png?style=banner3)](https://discord.gg/MNQcKxB)
+<p align="center">
+<a href="https://discord.gg/MNQcKxB"><img src="https://discord.com/api/guilds/730912704776110121/widget.png?style=banner3"></a>
+</p>
 
 ## Contributing
 Pull requests are welcome. For major changes, please open an issue first to discuss what you would like to change.
@@ -29,10 +30,14 @@ Pull requests are welcome. For major changes, please open an issue first to disc
 If you'd like to help support us, feel free to donate to our [patreon](https://www.patreon.com/geckosmods). The patreon is also where we post major announcements about the future of GeckoLib. We post smaller announcements in our discord.
 
 ## License
-![MIT](https://img.shields.io/github/license/bernie-g/geckolib?style=for-the-badge)
+<p align="center">
+<img src="https://img.shields.io/github/license/bernie-g/geckolib?style=for-the-badge">
+</p>
 
 Need a server to play with friends? Don't know how to setup one? Just rent an already configured server from BisectHosting!
 
-[![BISECT](https://www.bisecthosting.com/images/logos/dark_text@1538x500.png)](https://bisecthosting.com/gecko)
+<p align="center">
+<img src="https://www.bisecthosting.com/images/logos/dark_text@1538x500.png">
+</p>
 
 Click on the picture above, select plan(at least 4GB), and use my code gecko to get 25% off your first month and enjoy playing with your friends!
