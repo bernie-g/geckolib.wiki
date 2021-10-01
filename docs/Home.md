@@ -20,7 +20,7 @@ GeckoLib provides detailed documentation in the form of a [Wiki](https://github.
 ## Support
 If you have questions or need help getting up and running with questions, feel free to [join our discord](https://discord.gg/MNQcKxB)!
 
-![DISCORD](https://discord.com/api/guilds/730912704776110121/widget.png?style=banner3)
+[![DISCORD](https://discord.com/api/guilds/730912704776110121/widget.png?style=banner3)](https://discord.gg/MNQcKxB)
 
 ## Contributing
 Pull requests are welcome. For major changes, please open an issue first to discuss what you would like to change.
@@ -33,6 +33,6 @@ If you'd like to help support us, feel free to donate to our [patreon](https://w
 
 Need a server to play with friends? Don't know how to setup one? Just rent an already configured server from BisectHosting!
 
-![BISECT](https://www.bisecthosting.com/images/logos/dark_text@1538x500.png)
+[![BISECT](https://www.bisecthosting.com/images/logos/dark_text@1538x500.png)](https://bisecthosting.com/gecko)
 
 Click on the picture above, select plan(at least 4GB), and use my code gecko to get 25% off your first month and enjoy playing with your friends!
