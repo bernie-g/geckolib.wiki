@@ -5,7 +5,7 @@
 - [Getting Started](https://github.com/bernie-g/geckolib/wiki/Getting-Started)
 - [Models](https://github.com/bernie-g/geckolib/wiki/Models)
 - Animation Types
-  - [Entity Animations](https://github.com/bernie-g/geckolib/wiki/Models)
+  - [Entity Animations](https://github.com/bernie-g/geckolib/wiki/Entity-Animations)
   - [Block Animations](https://github.com/bernie-g/geckolib/wiki/Models)
   - [Item Animations](https://github.com/bernie-g/geckolib/wiki/Models)
   - [Armor Animations](https://github.com/bernie-g/geckolib/wiki/Models)
