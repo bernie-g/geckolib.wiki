@@ -7,8 +7,7 @@ In order to create an entity with GeckoLib you need to do several things.
 2. Create the Renderer class (extends `GeoEntityRenderer`)
 3. Create the [Model](models.md) class (extends `AnimatedGeoModel`)
 
-??? fabric
-    This wiki almost exclusively uses MCP mappings. If you need to figure out the yarn name for a MCP class/field/method, check out the [`fabric`](https://github.com/bernie-g/geckolib/tree/fabric/1.16) branch of geckolib or use the linkie bot in the GeckoLib [discord](https://discord.com/invite/MNQcKxB).
+**This wiki almost exclusively uses MCP mappings. If you need to figure out the yarn name for a MCP class/field/method, check out the [`fabric`](https://github.com/bernie-g/geckolib/tree/fabric/1.16) branch of geckolib or use the linkie bot in the GeckoLib [discord](https://discord.com/invite/MNQcKxB).**
     
 ## Entity Class
 Any GeckoLib object has to extend [`IAnimatable`](https://github.com/bernie-g/geckolib-core/blob/master/src/main/java/software/bernie/geckolib/core/IAnimatable.java). This exposes two methods you need to override:
