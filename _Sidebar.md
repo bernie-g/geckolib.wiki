@@ -6,9 +6,9 @@
 - [Models](https://github.com/bernie-g/geckolib/wiki/Models)
 - Animation Types
   - [Entity Animations](https://github.com/bernie-g/geckolib/wiki/Entity-Animations)
-  - [Block Animations](https://github.com/bernie-g/geckolib/wiki/Models)
-  - [Item Animations](https://github.com/bernie-g/geckolib/wiki/Models)
-  - [Armor Animations](https://github.com/bernie-g/geckolib/wiki/Models)
+  - [Block Animations](https://github.com/bernie-g/geckolib/wiki/Block-Animations)
+  - [Item Animations](https://github.com/bernie-g/geckolib/wiki/Item-Animations)
+  - [Armor Animations](https://github.com/bernie-g/geckolib/wiki/Armor-Animations)
 - [Animation Basics](https://github.com/bernie-g/geckolib/wiki/Models)
 - [Sounds, Particles, and Events](https://github.com/bernie-g/geckolib/wiki/Models)
 - [Molang](https://github.com/bernie-g/geckolib/wiki/Models)
