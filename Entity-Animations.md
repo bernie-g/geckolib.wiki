@@ -1,4 +1,4 @@
-### **This wiki page assumes you are in the `Entity` setting in your GeckoLib blockbench model. Learn how to change this [here](../getting_started/#creating-a-model)**
+# **This wiki page assumes you are in the `Entity` setting in your GeckoLib blockbench model. Learn how to change this [here](https://github.com/bernie-g/geckolib/wiki/Getting-Started#creating-a-model)**
 
 # Entity Animations
 In order to create an entity with GeckoLib you need to do several things.
