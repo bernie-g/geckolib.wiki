@@ -5,73 +5,82 @@ To install the actual geckolib library, insert this dependency snippet into your
 
 **Fabric 1.16.5**
 
-    repositories {
+```gradle
+repositories {
         maven { url 'https://dl.cloudsmith.io/public/geckolib3/geckolib/maven/' }
-    }
-    dependencies {
+}
+dependencies {
         modImplementation 'software.bernie.geckolib:geckolib-fabric-1.16.5:3.0.48:dev'
-    }
+}
+```
 
 **Fabric 1.17**
 
-    repositories {
+```gradle
+repositories {
         maven { url 'https://dl.cloudsmith.io/public/geckolib3/geckolib/maven/' }
-    }
-    dependencies {
+}
+dependencies {
         modImplementation 'software.bernie.geckolib:geckolib-fabric-1.17:3.0.15:dev'
-    }
-
+}
+```
 
 **Fabric 1.18**
 
-    repositories {
+```gradle
+repositories {
         maven { url 'https://dl.cloudsmith.io/public/geckolib3/geckolib/maven/' }
-    }
-    dependencies {
+}
+dependencies {
         modImplementation 'software.bernie.geckolib:geckolib-fabric-1.18:3.0.4:dev'
-    }
+}
+```
 
-    
 ## For Forge use:
     
 **Forge 1.12.2**
 
-    repositories{
+```gradle
+repositories{
         maven { url 'https://dl.cloudsmith.io/public/geckolib3/geckolib/maven/' }
-    }
-    dependencies{
+}
+dependencies{
         deobfCompile('software.bernie.geckolib:forge-1.12.2-geckolib:3.0.0-beta.8')
-    }
-
+}
+```
 
 **Forge 1.15.2**
 
-    repositories{
+```gradle
+repositories{
         maven { url 'https://dl.cloudsmith.io/public/geckolib3/geckolib/maven/' }
-    }
-    dependencies{
+}
+dependencies{
         compile fg.deobf('software.bernie.geckolib:geckolib-forge-1.15.2:3.0.32')
-    }
-
+}
+```
 
 **Forge 1.16.5**
 
-    repositories {
+```gradle
+repositories {
         maven { url 'https://dl.cloudsmith.io/public/geckolib3/geckolib/maven/' }
-    }
-    dependencies {
+}
+dependencies {
         implementation fg.deobf('software.bernie.geckolib:geckolib-forge-1.16.5:3.0.45')
-    }
-
+}
+```
 
 **Forge 1.17.1**
 
-    repositories{
+```gradle
+repositories{
         maven { url 'https://dl.cloudsmith.io/public/geckolib3/geckolib/maven/' }
-    }
-    dependencies{
+}
+dependencies{
         compile fg.deobf('software.bernie.geckolib:geckolib-1.17.1:3.0.2')
-    }
+}
+```
 
 **FAILURE**
 
@@ -84,8 +93,10 @@ Since GeckoLib is no longer an actual mod but rather a plain old library, you'll
     
 
 If you are using forge, simply put this line in your mod's constructor:
-    
-    GeckoLib.initialize();
+
+```java   
+GeckoLib.initialize();
+```
 
 **Fabric:**
 
