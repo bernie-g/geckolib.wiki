@@ -4,7 +4,7 @@ This wiki page will be full of miscellaneous topics that don't really fit into a
 ## Hot Reloading Models
 Since GeckoLib models are all resource-packable, you can easily reload models and animations by pressing:
 
-`F3+t`
+**`F3+T`**
 
 This will reload textures, models, and animations instantly. If you are in a dev environment, make sure you are actually recompiling your edited files. In Intellij this can be done by right clicking the file and clicking `Recompile File`. Eclipse you will want to refresh the files or turn on the file watcher.
 
@@ -35,7 +35,7 @@ Predefined ItemStacks:
 
 To render the item with your entity, simply call `renderRecursively` in your entities render like so.
 
-"Forge"
+### Forge
 
 ```java
 	@Override
@@ -57,9 +57,10 @@ To render the item with your entity, simply call `renderRecursively` in your ent
 		}
 		super.renderRecursively(bone, stack, bufferIn, packedLightIn, packedOverlayIn, red, green, blue, alpha);
 	}
-    ```
+```
 
-"Fabric"
+### Fabric
+
 ```java
 	@Override
 	public void renderRecursively(GeoBone bone, MatrixStack stack, VertexConsumer bufferIn, int packedLightIn, int packedOverlayIn, float red, float green, float blue, float alpha) {
