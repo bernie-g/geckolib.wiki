@@ -4,7 +4,7 @@
 
 In order to shadow GeckoLib, simply follow the [shadow's plugin documentation](https://imperceptiblethoughts.com/shadow/introduction/). Make sure to relocate Geckolib to it's own package.
 
-You can view an example `build.gradle` that shadows Geckolib [here](https://gist.github.com/AzureDoom/3f0df105ac480c058a486879ebc86520)
+You can view an example `build.gradle` that shadows Geckolib [here](https://gist.github.com/AzureDoom/3f0df105ac480c058a486879ebc86520).
 
 When you go to make your Item syncable via the ISyncable system, make sure to use your own Packet in place of these two calls to GeckoLibNetwork.
 
