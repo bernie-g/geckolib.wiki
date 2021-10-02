@@ -12,4 +12,10 @@ Then, to actually render you will need an entry point. For entities, geckolib's 
 After you've created your renderer, you'll probably need to create a renderer registry, similar to the `GeoArmorRenderer` registry. Just create a static map and a few registry helper methods. This will be used when you register your model fetcher.
 
 ### Model Fetchers
-When GeckoLib animates, it only has access to an `IAnimatable`. This means it needs to somehow find the model associated for a particular animatable instance. This is done by querying all registered model fetchers and using the first one that returns a model. In essence, a model fetcher is simply a function that takes an `IAnimatable` and returns a `IAnimatableModel`, such as an `AnimatedGeoModel`. There are currently 5 registered model fetchers: tile, item, entity, armor, and replaced entity. If you create your own model type, you'll need to register a model fetcher for that type. This can be done in a static block, such as in `GeoArmorRenderer`. Simply call `#!java AnimationController.addModelFetcher()` with a lambda expression or method reference.
+When GeckoLib animates, it only has access to an `IAnimatable`. This means it needs to somehow find the model associated for a particular animatable instance. This is done by querying all registered model fetchers and using the first one that returns a model. In essence, a model fetcher is simply a function that takes an `IAnimatable` and returns a `IAnimatableModel`, such as an `AnimatedGeoModel`. There are currently 5 registered model fetchers: tile, item, entity, armor, and replaced entity. If you create your own model type, you'll need to register a model fetcher for that type. This can be done in a static block, such as in `GeoArmorRenderer`. Simply call 
+
+```java 
+AnimationController.addModelFetcher()
+```
+
+with a lambda expression or method reference.
