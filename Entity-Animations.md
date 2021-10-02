@@ -17,7 +17,7 @@ Any GeckoLib object has to extend [`IAnimatable`](https://github.com/bernie-g/ge
 
 ### Entity Class Example
 
-"Forge"
+**Forge**
 
 ```java
 public class GeoExampleEntity extends CreatureEntity implements IAnimatable
@@ -50,7 +50,7 @@ public class GeoExampleEntity extends CreatureEntity implements IAnimatable
 }
 ```
 
-"Fabric"
+**Fabric**
 
 ```java
 public class GeoExampleEntity extends PathAwareEntity implements IAnimatable
@@ -90,7 +90,7 @@ To register the entity, either use [Registry Events](https://mcforge.readthedocs
 ## Renderer
 Entity renderers are fairly simple. All you need to do is create a renderer class that extends `GeoEntityRenderer`, like this:
 
-"Forge"
+**Forge**
 
 ```java
 public class ExampleGeoRenderer extends GeoEntityRenderer<GeoExampleEntity>
@@ -103,7 +103,7 @@ public class ExampleGeoRenderer extends GeoEntityRenderer<GeoExampleEntity>
     }
 ```
 
-"Fabric"
+**Fabric**
 
 ```java
     public class ExampleGeoRenderer extends GeoEntityRenderer<GeoExampleEntity>
@@ -122,7 +122,8 @@ Make sure to pass in the correct [model](models.md) class into the super constru
 If you don't register the renderer, your game will crash (in 1.15+) or show as a white box (in 1.12). 
 To register your renderer, place this method call in your `FMLClientSetupEvent` event handler (or `onInitializeClient` in Fabric`:
 
-"Forge"
+
+
 
 ```java
     @OnlyIn(Dist.CLIENT)
@@ -134,7 +135,7 @@ To register your renderer, place this method call in your `FMLClientSetupEvent` 
     }
 ```
 
-"Fabric"
+**Fabric**
 
 ```java
     @Override
