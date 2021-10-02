@@ -1,13 +1,13 @@
-!!! note
-    This wiki page assumes you are in the `Armor` setting in your GeckoLib blockbench model. Learn how to change this [here](../getting_started/#creating-a-model). This model type is special in the fact that it generates an armor template for you automatically. Please do not rename any of the default included bones unless you really need to.
+# **This wiki page assumes you are in the `Armor` setting in your GeckoLib blockbench model. Learn how to change this [here](https://github.com/bernie-g/geckolib/wiki/Getting-Started#creating-a-model). This model type is special in the fact that it generates an armor template for you automatically. Please do not rename any of the default included bones unless you really need to.**
     
 # Armor Animations
 To create animated armor you must first create an Item that extends `GeoArmorItem` and implements [`IAnimatable`](https://github.com/bernie-g/geckolib-core/blob/master/src/main/java/software/bernie/geckolib/core/IAnimatable.java)
 
-Similarly to Items, make sure to follow the [guidelines when animating singleton objects](../item_animations/#the-singleton-issue)
+Similarly to Items, make sure to follow the [guidelines when animating singleton objects](https://github.com/bernie-g/geckolib/wiki/Item-Animations#the-singleton-issue)
 
-=== "Forge"
-    ```java
+**Forge**
+
+```java
     public class PotatoArmorItem extends GeoArmorItem implements IAnimatable
     {
     	private AnimationFactory factory = new AnimationFactory(this);
@@ -35,9 +35,11 @@ Similarly to Items, make sure to follow the [guidelines when animating singleton
     		return this.factory;
     	}
     }
-    ```
-=== "Fabric"
-    ```java
+```
+
+**Fabric**
+
+```java
     public class PotatoArmorItem extends GeoArmorItem implements IAnimatable 
     {
         private AnimationFactory factory = new AnimationFactory(this);
@@ -65,15 +67,15 @@ Similarly to Items, make sure to follow the [guidelines when animating singleton
             return this.factory;
         }
     }
-    ```
-    
-    
+```
+
 ## Creating an Armor Renderer
 
 Out of all the GeoRenderers, `GeoArmorRenderer` requires the most work. After you create your renderer, you need to make sure ever armor bone matches up to the GeckoLib armor bone names. By default, the bones have the same names as the blockbench template, but if you want to modify them, set their names in the constructor.
 
-=== "Forge"
-    ```java
+**Forge**
+
+```java
     public class PotatoArmorRenderer extends GeoArmorRenderer<PotatoArmorItem>
     {
     	public PotatoArmorRenderer()
@@ -94,10 +96,11 @@ Out of all the GeoRenderers, `GeoArmorRenderer` requires the most work. After yo
     		this.leftBootBone = "leftBoot";
     	}
     }
-    ```
+```
 
-=== "Fabric"
-    ```java
+**Fabric**
+
+```java
     public class PotatoArmorRenderer extends GeoArmorRenderer<PotatoArmorItem> 
     {
         public PotatoArmorRenderer() 
@@ -118,24 +121,27 @@ Out of all the GeoRenderers, `GeoArmorRenderer` requires the most work. After yo
             this.leftBootBone = "leftBoot";
         }
     }
-    ```
+```
     
 ### Registering the Armor Renderer
 
-=== "Forge"
-    ```java
+**Forge**
+
+```java
     @OnlyIn(Dist.CLIENT)
     @SubscribeEvent
     public static void registerRenderers(final FMLClientSetupEvent event)
     {
         GeoArmorRenderer.registerArmorRenderer(PotatoArmorItem.class, new PotatoArmorRenderer());
     }
-    ```
-=== "Fabric"
-    ```java
+```
+
+**Fabric**
+
+```java
     @Override
     public void onInitializeClient()
     {
         GeoArmorRenderer.registerArmorRenderer(PotatoArmorItem.class, new PotatoArmorRenderer());
     }
-    ```
+```
