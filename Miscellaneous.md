@@ -4,17 +4,22 @@ This wiki page will be full of miscellaneous topics that don't really fit into a
 ## Hot Reloading Models
 Since GeckoLib models are all resource-packable, you can easily reload models and animations by pressing:
 
-++f3+t++
+`F3+t`
 
-This will reload textures, models, and animations instantly. If you are in a dev environment, make sure you are actually recompiling your edited files. In intellij this can be done by right clicking the file and clicking `Recompile File`.
+This will reload textures, models, and animations instantly. If you are in a dev environment, make sure you are actually recompiling your edited files. In Intellij this can be done by right clicking the file and clicking `Recompile File`. Eclipse you will want to refresh the files or turn on the file watcher.
 
 ## Combining Code Animations with GeckoLib
 Sometimes you want to have an animated model, but also move some bones using code. An example use-case would be making an entity look at the player and animate at the same time. Although this can be accomplished with molang, you can also override `setLivingAnimations` and set your bone rotations after the super call. You can also do this in the `renderEarly` method in your renderer class.
 
-!!! note
-    Note that if you remove the super call in `setLivingAnimations` the model will no longer animate at all. 
+**Note that if you remove the super call in `setLivingAnimations` the model will no longer animate at all.**
 
-To get a bone by name, simply call `#!java this.getAnimationProcessor().getBone("leftArm")` in your model class. You can then rotate/translate/scale this bone however you wish.
+To get a bone by name, simply call 
+
+```java 
+this.getAnimationProcessor().getBone("leftArm")
+``` 
+
+in your model class. You can then rotate/translate/scale this bone however you wish.
 
 ## Rendering Items on Entities
 Sometimes you want to have your entity to have an item, Geckolib now has predefined Itemstacks you can now call in your render code to grab an item. 
@@ -30,8 +35,9 @@ Predefined ItemStacks:
 
 To render the item with your entity, simply call `renderRecursively` in your entities render like so.
 
-=== "Forge"
-    ```java
+"Forge"
+
+```java
 	@Override
 	public void renderRecursively(GeoBone bone, MatrixStack stack, IVertexBuilder bufferIn, int packedLightIn, int packedOverlayIn, float red, float green, float blue, float alpha) {
 		if (bone.getName().equals("rArmRuff")) { // rArmRuff is the name of the bone you to set the item to attach too. Please see Note
@@ -52,8 +58,9 @@ To render the item with your entity, simply call `renderRecursively` in your ent
 		super.renderRecursively(bone, stack, bufferIn, packedLightIn, packedOverlayIn, red, green, blue, alpha);
 	}
     ```
-=== "Fabric"
-    ```java
+
+"Fabric"
+```java
 	@Override
 	public void renderRecursively(GeoBone bone, MatrixStack stack, VertexConsumer bufferIn, int packedLightIn, int packedOverlayIn, float red, float green, float blue, float alpha) {
 		if (bone.getName().equals("rArmRuff")) { // rArmRuff is the name of the bone you to set the item to attach too. Please see Note
@@ -73,10 +80,9 @@ To render the item with your entity, simply call `renderRecursively` in your ent
 		}
 		super.renderRecursively(bone, stack, bufferIn, packedLightIn, packedOverlayIn, red, green, blue, alpha);
 	}
-    ```
+```
     
-!!! note
-    Note it is recommended to not use the parent bone to attach your item. If you do not have a child bone, it is suggested to simply make a small invisible child bone in your model to attach the item. 
+**Note it is recommended to not use the parent bone to attach your item. If you do not have a child bone, it is suggested to simply make a small invisible child bone in your model to attach the item.**
 
 ## Resource Packs
 All GeckoLib models and animations can be overriden in resource packs. This opens up a ton of possibilities, since before GeckoLib it was impossible to override models/animations for entities, much less animations. To create a resource pack that overrides geckolib models/animations, simply do everything how you would with a normal resource pack, and place your models in `/geo` and animations in `/animations`. That's it! Just press F3+T and your changes will instantly be reloaded in game.
