@@ -2,9 +2,16 @@
 
 **GeckoLib is an animation engine for Minecraft Mods, with support for complex 3D keyframe-based animations, 30+ easings, concurrent animation support, sound and particle keyframes, event keyframes, and more. Available for Forge and Fabric.**
 
+## License
+<p align="center">
+<img src="https://img.shields.io/github/license/bernie-g/geckolib?style=for-the-badge">
+</p>
+
 ## Installation
-![Java CI with Gradle](https://github.com/bernie-g/geckolib/workflows/Java%20CI%20with%20Gradle/badge.svg?branch=1.15)
-[![Hosted By: Cloudsmith](https://img.shields.io/badge/OSS%20hosting%20by-cloudsmith-blue?logo=cloudsmith&style=for-the-badge)](https://cloudsmith.com)
+<p align="center">
+<a href="https://github.com/bernie-g/geckolib/issues"><img alt="GitHub issues" src="https://img.shields.io/github/issues/bernie-g/geckolib?style=for-the-badge"></a>
+<a href="https://cloudsmith.com"><img src="https://img.shields.io/badge/OSS%20hosting%20by-cloudsmith-blue?logo=cloudsmith&style=for-the-badge"></a>
+</p>
 
 Package repository hosting is graciously provided by  [Cloudsmith](https://cloudsmith.com).
 Cloudsmith is the only fully hosted, cloud-native, universal package management solution, that
@@ -29,15 +36,10 @@ Pull requests are welcome. For major changes, please open an issue first to disc
 ## Sponsor Us
 If you'd like to help support us, feel free to donate to our [patreon](https://www.patreon.com/geckosmods). The patreon is also where we post major announcements about the future of GeckoLib. We post smaller announcements in our discord.
 
-## License
-<p align="center">
-<img src="https://img.shields.io/github/license/bernie-g/geckolib?style=for-the-badge">
-</p>
-
 Need a server to play with friends? Don't know how to setup one? Just rent an already configured server from BisectHosting!
 
 <p align="center">
-<img src="https://www.bisecthosting.com/images/logos/dark_text@1538x500.png">
+<a href="https://bisecthosting.com/gecko"><img src="https://www.bisecthosting.com/images/logos/dark_text@1538x500.png"></a>
 </p>
 
 Click on the picture above, select plan(at least 4GB), and use my code gecko to get 25% off your first month and enjoy playing with your friends!
