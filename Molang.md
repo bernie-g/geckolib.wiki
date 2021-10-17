@@ -1,7 +1,7 @@
 # Molang
 [Molang](https://minecraft.gamepedia.com/Bedrock_Edition_beta_MoLang_documentation) is a simple but powerful expression-based language that can create very complex and powerful animations. It has a learning curve, but once you master it it becomes a very useful tool in your animation toolset. 
 
-Molang allows you to type math expressions into keyframe values instead of just numbers. For example, you could type `5 * 4` into a scale keyframe, and it would evaluate to 20. You can also do much more complex things using math functions like `math.sin`, `math.cos`, and `math.abs`. Read about all the math functions on the [bedrock wiki](https://bedrock.dev/docs/stable/MoLang#Math%20Functions). 
+Molang allows you to type math expressions into keyframe values instead of just numbers. For example, you could type `5 * 4` into a scale keyframe, and it would evaluate to 20. You can also do much more complex things using math functions like `math.sin`, `math.cos`, and `math.abs`. Read about all the math functions on the [bedrock wiki](https://bedrock.dev/docs/1.17.0.0/1.17.30.4/Molang#Math%20Functions). 
 
 GeckoLib 3.0.0 supports Molang, and has several useful queries. 
 
