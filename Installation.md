@@ -10,7 +10,7 @@ repositories {
         maven { url 'https://dl.cloudsmith.io/public/geckolib3/geckolib/maven/' }
 }
 dependencies {
-        modImplementation 'software.bernie.geckolib:geckolib-fabric-1.16.5:3.0.49:dev'
+        modImplementation 'software.bernie.geckolib:geckolib-fabric-1.16.5:3.0.50:dev'
 }
 ```
 
@@ -21,7 +21,7 @@ repositories {
         maven { url 'https://dl.cloudsmith.io/public/geckolib3/geckolib/maven/' }
 }
 dependencies {
-        modImplementation 'software.bernie.geckolib:geckolib-fabric-1.17:3.0.17:dev'
+        modImplementation 'software.bernie.geckolib:geckolib-fabric-1.17:3.0.18:dev'
 }
 ```
 
@@ -32,7 +32,7 @@ repositories {
         maven { url 'https://dl.cloudsmith.io/public/geckolib3/geckolib/maven/' }
 }
 dependencies {
-        modImplementation 'software.bernie.geckolib:geckolib-fabric-1.18:3.0.7:dev'
+        modImplementation 'software.bernie.geckolib:geckolib-fabric-1.18:3.0.8:dev'
 }
 ```
 
@@ -45,7 +45,7 @@ repositories{
         maven { url 'https://dl.cloudsmith.io/public/geckolib3/geckolib/maven/' }
 }
 dependencies{
-        deobfCompile('software.bernie.geckolib:forge-1.12.2-geckolib:3.0.0-beta.8')
+        deobfCompile('software.bernie.geckolib:forge-1.12.2-geckolib:3.0.0-beta.9')
 }
 ```
 
@@ -56,7 +56,7 @@ repositories{
         maven { url 'https://dl.cloudsmith.io/public/geckolib3/geckolib/maven/' }
 }
 dependencies{
-        compile fg.deobf('software.bernie.geckolib:geckolib-forge-1.15.2:3.0.47')
+        compile fg.deobf('software.bernie.geckolib:geckolib-forge-1.15.2:3.0.35')
 }
 ```
 
@@ -67,7 +67,7 @@ repositories {
         maven { url 'https://dl.cloudsmith.io/public/geckolib3/geckolib/maven/' }
 }
 dependencies {
-        implementation fg.deobf('software.bernie.geckolib:geckolib-forge-1.16.5:3.0.47')
+        implementation fg.deobf('software.bernie.geckolib:geckolib-forge-1.16.5:3.0.48')
 }
 ```
 
@@ -78,7 +78,7 @@ repositories{
         maven { url 'https://dl.cloudsmith.io/public/geckolib3/geckolib/maven/' }
 }
 dependencies{
-        compile fg.deobf('software.bernie.geckolib:geckolib-1.17.1:3.0.3')
+        compile fg.deobf('software.bernie.geckolib:geckolib-1.17.1:3.0.4')
 }
 ```
 
