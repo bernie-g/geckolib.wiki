@@ -78,7 +78,7 @@ repositories{
         maven { url 'https://dl.cloudsmith.io/public/geckolib3/geckolib/maven/' }
 }
 dependencies{
-        compile fg.deobf('software.bernie.geckolib:geckolib-1.17.1:3.0.4')
+        implementation fg.deobf('software.bernie.geckolib:geckolib-1.17.1:3.0.4')
 }
 ```
 
