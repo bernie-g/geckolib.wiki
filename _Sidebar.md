@@ -10,7 +10,7 @@
   - [Item Animations](https://github.com/bernie-g/geckolib/wiki/Item-Animations)
   - [Armor Animations](https://github.com/bernie-g/geckolib/wiki/Armor-Animations)
 - [Animation Basics](https://github.com/bernie-g/geckolib/wiki/Animation-Basics)
-- [Sounds, Particles, and Events](https://github.com/bernie-g/geckolib/wiki/Effect-Keyframes)
+- [Effect Keyframes](https://github.com/bernie-g/geckolib/wiki/Effect-Keyframes)
 - [Molang](https://github.com/bernie-g/geckolib/wiki/Molang)
 - [The Bedrock Renderer](https://github.com/bernie-g/geckolib/wiki/Bedrock-Renderer)
 - [Custom Model Providers](https://github.com/bernie-g/geckolib/wiki/Custom-Model-Providers)
