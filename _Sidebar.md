@@ -2,6 +2,7 @@
 
 - [Home](https://github.com/bernie-g/geckolib/wiki)
 - [Installation](https://github.com/bernie-g/geckolib/wiki/Installation)
+  - [Installation-Architectury](https://github.com/bernie-g/geckolib/wiki/Architectury)
 - [Getting Started](https://github.com/bernie-g/geckolib/wiki/Getting-Started)
 - [Models](https://github.com/bernie-g/geckolib/wiki/Models)
 - Animation Types
