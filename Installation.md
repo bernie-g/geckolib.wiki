@@ -19,9 +19,10 @@ dependencies {
 ```gradle
 repositories {
         maven { url 'https://dl.cloudsmith.io/public/geckolib3/geckolib/maven/' }
+        maven { url 'https://repo.repsy.io/mvn/fadookie/particleman' }
 }
 dependencies {
-        modImplementation 'software.bernie.geckolib:geckolib-fabric-1.17:3.0.22'
+        modImplementation 'software.bernie.geckolib:geckolib-fabric-1.17:3.0.23'
 }
 ```
 
@@ -30,6 +31,7 @@ dependencies {
 ```gradle
 repositories {
         maven { url 'https://dl.cloudsmith.io/public/geckolib3/geckolib/maven/' }
+        maven { url 'https://repo.repsy.io/mvn/fadookie/particleman' }
 }
 dependencies {
         modImplementation 'software.bernie.geckolib:geckolib-fabric-1.18:3.0.14'
