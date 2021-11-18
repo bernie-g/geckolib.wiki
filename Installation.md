@@ -10,7 +10,7 @@ repositories {
         maven { url 'https://dl.cloudsmith.io/public/geckolib3/geckolib/maven/' }
 }
 dependencies {
-        modImplementation 'software.bernie.geckolib:geckolib-fabric-1.16.5:3.0.56:dev'
+        modImplementation 'software.bernie.geckolib:geckolib-fabric-1.16.5:3.0.58:dev'
 }
 ```
 
@@ -21,7 +21,7 @@ repositories {
         maven { url 'https://dl.cloudsmith.io/public/geckolib3/geckolib/maven/' }
 }
 dependencies {
-        modImplementation 'software.bernie.geckolib:geckolib-fabric-1.17:3.0.27'
+        modImplementation 'software.bernie.geckolib:geckolib-fabric-1.17:3.0.29'
 }
 ```
 
@@ -45,7 +45,7 @@ repositories{
         maven { url 'https://dl.cloudsmith.io/public/geckolib3/geckolib/maven/' }
 }
 dependencies{
-        implementation fg.deobf('software.bernie.geckolib:forge-1.12.2-geckolib:3.0.8')
+        implementation fg.deobf('software.bernie.geckolib:forge-1.12.2-geckolib:3.0.10')
 }
 ```
 
@@ -56,7 +56,7 @@ repositories{
         maven { url 'https://dl.cloudsmith.io/public/geckolib3/geckolib/maven/' }
 }
 dependencies{
-        compile fg.deobf('software.bernie.geckolib:geckolib-forge-1.15.2:3.0.42')
+        compile fg.deobf('software.bernie.geckolib:geckolib-forge-1.15.2:3.0.44')
 }
 ```
 
@@ -67,7 +67,7 @@ repositories {
         maven { url 'https://dl.cloudsmith.io/public/geckolib3/geckolib/maven/' }
 }
 dependencies {
-        implementation fg.deobf('software.bernie.geckolib:geckolib-forge-1.16.5:3.0.54')
+        implementation fg.deobf('software.bernie.geckolib:geckolib-forge-1.16.5:3.0.56')
 }
 ```
 
@@ -78,7 +78,7 @@ repositories{
         maven { url 'https://dl.cloudsmith.io/public/geckolib3/geckolib/maven/' }
 }
 dependencies{
-        implementation fg.deobf('software.bernie.geckolib:geckolib-1.17.1:3.0.10')
+        implementation fg.deobf('software.bernie.geckolib:geckolib-1.17.1:3.0.12')
 }
 ```
 
