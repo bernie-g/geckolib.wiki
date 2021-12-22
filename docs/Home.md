@@ -21,7 +21,7 @@ confidence.
 Please see the [Getting Started guide](https://github.com/bernie-g/geckolib/wiki/Getting-Started) for detailed installation instructions per modding framework.
 
 ## Documentation
-GeckoLib provides detailed documentation in the form of a [Wiki](https://github.com/bernie-g/geckolib/wiki/). GeckoLib is currently available for Forge 1.12, 1.15, 1.16, 1.17 and Fabric 1.16, 1.17, 1.18 snapshots.
+GeckoLib provides detailed documentation in the form of a [Wiki](https://github.com/bernie-g/geckolib/wiki/). GeckoLib is currently available for Forge 1.12, 1.15, 1.16, 1.17 and Fabric 1.16, 1.17, 1.18.
 
 ## Support
 If you have questions or need help getting up and running with questions, feel free to [join our discord](https://discord.gg/MNQcKxB)!
