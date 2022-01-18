@@ -13,6 +13,7 @@ dependencies {
         modImplementation 'software.bernie.geckolib:geckolib-fabric-1.16.5:3.0.63:dev'
 }
 ```
+Example: https://github.com/AzureDoom/MCDoom/blob/fabric1.16/build.gradle
 
 **Fabric 1.17**
 
@@ -24,6 +25,7 @@ dependencies {
         modImplementation 'software.bernie.geckolib:geckolib-fabric-1.17:3.0.31'
 }
 ```
+Example: https://github.com/AzureDoom/MCDoom/blob/fabric1.17/build.gradle
 
 **Fabric 1.18**
 
@@ -35,6 +37,7 @@ dependencies {
         modImplementation 'software.bernie.geckolib:geckolib-fabric-1.18:3.0.27'
 }
 ```
+Example: https://github.com/AzureDoom/MCDoom/blob/fabric1.18/build.gradle
 
 ## For Forge use:
     
@@ -48,6 +51,7 @@ dependencies{
         implementation fg.deobf('software.bernie.geckolib:forge-1.12.2-geckolib:3.0.16')
 }
 ```
+Example: https://github.com/TeamChocoQuest/ChocolateQuestRepoured/blob/master/build.gradle
 
 **Forge 1.15.2**
 
@@ -59,6 +63,7 @@ dependencies{
         compile fg.deobf('software.bernie.geckolib:geckolib-forge-1.15.2:3.0.46')
 }
 ```
+Example: TBD
 
 **Forge 1.16.5**
 
@@ -70,6 +75,7 @@ dependencies {
         implementation fg.deobf('software.bernie.geckolib:geckolib-forge-1.16.5:3.0.61')
 }
 ```
+Example: https://github.com/AzureDoom/MCDoom/blob/forge1.16/build.gradle
 
 **Forge 1.17.1**
 
@@ -81,7 +87,7 @@ dependencies{
         implementation fg.deobf('software.bernie.geckolib:geckolib-1.17.1-forge:3.0.15')
 }
 ```
-
+Example: https://github.com/AzureDoom/MCDoom/blob/forge1.17/build.gradle
 
 **Forge 1.18**
 
@@ -93,6 +99,7 @@ dependencies{
         implementation fg.deobf('software.bernie.geckolib:geckolib-1.18-forge:3.0.7')
 }
 ```
+Example: https://github.com/AzureDoom/MCDoom/blob/forge1.18/build.gradle
 
 **FAILURE**
 
