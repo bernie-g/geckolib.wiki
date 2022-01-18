@@ -51,7 +51,7 @@ dependencies{
         implementation fg.deobf('software.bernie.geckolib:forge-1.12.2-geckolib:3.0.16')
 }
 ```
-Example: https://github.com/TeamChocoQuest/ChocolateQuestRepoured/blob/master/build.gradle
+Example: https://github.com/TeamChocoQuest/ChocolateQuestRepoured/blob/1.12.2/build.gradle
 
 **Forge 1.15.2**
 
