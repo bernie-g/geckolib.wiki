@@ -32,11 +32,7 @@ Make sure your transition length is in ticks. You can change this value in the `
 
 ## java.lang.NullPointerException: Unexpected error at net.minecraft.client.renderer.entity.EntityRendererManager.shouldRender
 
-If you get this crash, make sure you're actually registering your entity renderer using 
-
-```java 
-RenderingRegistry.registerEntityRenderingHandler()
-``` 
+If you get this crash, make sure you're actually registering your entity renderer. This issue only occurs when not actually registering properly.
 
 If you've done this for your entity and you're still getting this crash, try removing any `@OnlyIn`'s or `@SideOnly`'s above your method.
 
