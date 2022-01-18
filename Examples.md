@@ -2,7 +2,7 @@
 GeckoLib comes packaged with an examplemod. It is not built in the final jar, but you can run it and mess with it by cloning the geckolib repo and running it like a normal mod.
 
 ## Entities
-GeckoLib has two example entities, a [bat](https://github.com/bernie-g/geckolib/blob/develop/src/main/java/software/bernie/example/entity/GeoExampleEntity.java) that uses molang for all it's animations, and a [bike](https://github.com/bernie-g/geckolib/blob/develop/src/main/java/software/bernie/example/entity/BikeEntity.java) that showcases some more advanced molang queries. This section will be updated with more complex entities soon.
+GeckoLib has three example entities, a [bat](https://github.com/bernie-g/geckolib/blob/develop/src/main/java/software/bernie/example/entity/GeoExampleEntity.java) that uses molang for all it's animations, a [bike](https://github.com/bernie-g/geckolib/blob/develop/src/main/java/software/bernie/example/entity/BikeEntity.java) that showcases some more advanced molang queries and a [Layer Entity](https://github.com/bernie-g/geckolib/blob/1.16/src/main/java/software/bernie/example/entity/LEEntity.java) that showcases how to use GeoLayers with Geckolib models. This section will be updated with more complex entities soon.
 
 
 ## Blocks
