@@ -8,7 +8,7 @@ The process of creating an animated item is straightforward enough. Just make yo
 
 An example animated item class:
 
-**Forge**
+**Forge 1.16.5**
 
 ```java
     public class JackInTheBoxItem extends Item implements IAnimatable
@@ -40,7 +40,7 @@ An example animated item class:
     }
 ```
 
-**Fabric**
+**Fabric 1.16.5**
 
 ```java
     public class JackInTheBoxItem extends Item implements IAnimatable
@@ -75,7 +75,7 @@ An example animated item class:
 ## Creating an Item Renderer
 Simply make a class that extends `GeoItemRenderer`, like so:
 
-**Forge**
+**Forge 1.16.5**
 
 ```java
     public class JackInTheBoxRenderer extends GeoItemRenderer<JackInTheBoxItem>
@@ -87,7 +87,7 @@ Simply make a class that extends `GeoItemRenderer`, like so:
     }
 ```
 
-**Fabric**
+**Fabric 1.16.5**
 
 ```java
     public class JackInTheBoxRenderer extends GeoItemRenderer<JackInTheBoxItem>
@@ -103,13 +103,13 @@ Simply make a class that extends `GeoItemRenderer`, like so:
 
 To register the renderer, simply call the `setISTER()` method on your `Item.Properties` object.
 
-**Forge**
+**Forge 1.16.5**
 
 ```java
     new JackInTheBoxItem(new Item.Properties().setISTER(() -> JackInTheBoxRenderer::new))
 ```
 
-**FABRIC**
+**Fabric 1.16.5**
 
     In fabric, you have to register the Renderer in your `onInitializeClient` method, like so:
 
@@ -148,7 +148,7 @@ If you need to control the criteria that GeckoLib uses to determine that two Ite
 
 To register the animations to sync to other players in servers, simply implement [`ISyncable`](https://github.com/bernie-g/geckolib/blob/1.16/src/main/java/software/bernie/geckolib3/network/ISyncable.java). Then, override the necessary methods like below 
 
-**Forge**
+**Forge 1.16.5**
 
 ```java
 	public class PistolItem extends Item implements IAnimatable, ISyncable {
@@ -226,7 +226,7 @@ To register the animations to sync to other players in servers, simply implement
 	}
 ```
 
-**Fabric**
+**Fabric 1.16.5**
 
 ```java
 	public class PistolItem extends Item implements IAnimatable, ISyncable {
