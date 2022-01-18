@@ -147,4 +147,4 @@ To register your renderer, place this method call in your `FMLClientSetupEvent` 
 ```
 
 ## Model
-Entity models in GeckoLib are the same as models for any other animation type. See the article on [models](models.md).
+Entity models in GeckoLib are the same as models for any other animation type. See the article on [models](https://github.com/bernie-g/geckolib/wiki/Models).
