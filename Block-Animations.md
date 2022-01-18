@@ -29,7 +29,7 @@ public BlockRenderType getRenderType(BlockState state)
 ## Creating a Tile Entity Renderer
 To create the GeckoLib tile entity renderer, simply create a new class that extends `GeoBlockRenderer`. Then, pass in a new instance of your model in the super constructor call.
 
-**Forge**
+**Forge 1.16.5**
 
 ```java
     public class FertilizerTileRenderer extends GeoBlockRenderer<FertilizerTileEntity>
@@ -41,7 +41,7 @@ To create the GeckoLib tile entity renderer, simply create a new class that exte
     }
 ```
 
-**Fabric**
+**Fabric 1.16.5**
 ```java
     public class FertilizerTileRenderer extends GeoBlockRenderer<FertilizerTileEntity>
     {
@@ -56,7 +56,7 @@ To create the GeckoLib tile entity renderer, simply create a new class that exte
 ### Registering the Renderer
 To register your renderer, place this method call in your `FMLClientSetupEvent` event handler:
 
-**Forge**
+**Forge 1.16.5**
 
 ```java
     @OnlyIn(Dist.CLIENT)
@@ -67,7 +67,7 @@ To register your renderer, place this method call in your `FMLClientSetupEvent` 
     }
 ```
 	
-**Fabric**
+**Fabric 1.16.5**
 
 ```java
     @Override
