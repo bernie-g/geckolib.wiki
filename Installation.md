@@ -122,4 +122,7 @@ GeckoLib.initialize();
 For Fabric, you'll have to do this in your mod's main `onInitialize()` method.
 
 ## Installing the BB Plugin
-To install the blockbench plugin, simply go to `File` -> `Plugins` -> `Available` -> `Install GeckoLib Animation Utils`.
+1. To install the plugin, start Blockbench and open file File menu in the top left corner.
+2. Select Plugins... to open the built-in plugin browser.
+3. Make sure you are in the Available tab, then search for the plugin. Ex: `GeckoLib Animation Utils`
+4. Once you have found it, press the Install button on the right hand side.
