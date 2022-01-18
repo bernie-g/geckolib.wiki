@@ -5,7 +5,7 @@ To create animated armor you must first create an Item that extends `GeoArmorIte
 
 Similarly to Items, make sure to follow the [guidelines when animating singleton objects](https://github.com/bernie-g/geckolib/wiki/Item-Animations#the-singleton-issue)
 
-**Forge**
+**Forge 1.16.5**
 
 ```java
     public class PotatoArmorItem extends GeoArmorItem implements IAnimatable
@@ -37,7 +37,7 @@ Similarly to Items, make sure to follow the [guidelines when animating singleton
     }
 ```
 
-**Fabric**
+**Fabric 1.16.5**
 
 ```java
     public class PotatoArmorItem extends GeoArmorItem implements IAnimatable 
@@ -73,7 +73,7 @@ Similarly to Items, make sure to follow the [guidelines when animating singleton
 
 Out of all the GeoRenderers, `GeoArmorRenderer` requires the most work. After you create your renderer, you need to make sure ever armor bone matches up to the GeckoLib armor bone names. By default, the bones have the same names as the blockbench template, but if you want to modify them, set their names in the constructor.
 
-**Forge**
+**Forge 1.16.5**
 
 ```java
     public class PotatoArmorRenderer extends GeoArmorRenderer<PotatoArmorItem>
@@ -98,7 +98,7 @@ Out of all the GeoRenderers, `GeoArmorRenderer` requires the most work. After yo
     }
 ```
 
-**Fabric**
+**Fabric 1.16.5**
 
 ```java
     public class PotatoArmorRenderer extends GeoArmorRenderer<PotatoArmorItem> 
@@ -125,7 +125,7 @@ Out of all the GeoRenderers, `GeoArmorRenderer` requires the most work. After yo
     
 ### Registering the Armor Renderer
 
-**Forge**
+**Forge 1.16.5**
 
 ```java
     @OnlyIn(Dist.CLIENT)
@@ -136,7 +136,7 @@ Out of all the GeoRenderers, `GeoArmorRenderer` requires the most work. After yo
     }
 ```
 
-**Fabric**
+**Fabric 1.16.5**
 
 ```java
     @Override
