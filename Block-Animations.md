@@ -13,67 +13,65 @@ By default, Minecraft will search for a blockstate file in your assets folder to
 
 All you need to do is override this method in your block class:
 
+**Forge 1.18.1**
+
 ```java
-@Override
-public BlockRenderType getRenderType(BlockState state)
-{
-	return BlockRenderType.ENTITYBLOCK_ANIMATED;
-}
+        @Override
+	public RenderShape getRenderShape(BlockState state) {
+		return RenderShape.ENTITYBLOCK_ANIMATED;
+	}
 ```
 
-**Fabric**
+**Fabric 1.18.1**
 
-**Somehow, this method has exactly the same mappings in Yarn as it does in MCP.** 
-**`¯\_(ツ)_/¯`**
+```java
+        @Override
+	public BlockRenderType getRenderType(BlockState state) {
+		return BlockRenderType.ENTITYBLOCK_ANIMATED;
+	}
+```
     
 ## Creating a Tile Entity Renderer
 To create the GeckoLib tile entity renderer, simply create a new class that extends `GeoBlockRenderer`. Then, pass in a new instance of your model in the super constructor call.
 
-**Forge 1.16.5**
+**Forge 1.18.1**
 
 ```java
-    public class FertilizerTileRenderer extends GeoBlockRenderer<FertilizerTileEntity>
-    {
-        public FertilizerTileRenderer(TileEntityRendererDispatcher rendererDispatcherIn)
-        {
+    public class FertilizerTileRenderer extends GeoBlockRenderer<FertilizerTileEntity> {
+        public FertilizerTileRenderer(BlockEntityRendererProvider.Context rendererDispatcherIn) {
             super(rendererDispatcherIn, new FertilizerModel());
         }
     }
 ```
 
-**Fabric 1.16.5**
+**Fabric 1.18.1**
 ```java
-    public class FertilizerTileRenderer extends GeoBlockRenderer<FertilizerTileEntity>
-    {
-    	public FertilizerTileRenderer(BlockEntityRenderDispatcher rendererDispatcherIn)
-    	{
-    		super(rendererDispatcherIn, new FertilizerModel());
+    public class FertilizerTileRenderer extends GeoBlockRenderer<FertilizerTileEntity> {
+    	public FertilizerTileRenderer() {
+		super(new BotariumModel());
     	}
     }
 ```
     
     
 ### Registering the Renderer
-To register your renderer, place this method call in your `FMLClientSetupEvent` event handler:
+To register your renderer, place this method call in your `EntityRenderersEvent.RegisterRenderers` event handler (or `onInitializeClient` in Fabric):
 
-**Forge 1.16.5**
+**Forge 1.18.1**
 
 ```java
-    @OnlyIn(Dist.CLIENT)
     @SubscribeEvent
-    public static void registerRenderers(final FMLClientSetupEvent event)
-    {
-        ClientRegistry.bindTileEntityRenderer(TileRegistry.FERTILIZER.get(), FertilizerTileRenderer::new);
+    public static void registerRenderers(final EntityRenderersEvent.RegisterRenderers event) {
+        event.registerBlockEntityRenderer(TileRegistry.BOTARIUM_TILE.get(), BotariumTileRenderer::new);
     }
 ```
 	
-**Fabric 1.16.5**
+**Fabric 1.18.1**
 
 ```java
     @Override
-    public void onInitializeClient() 
-    {
-        BlockEntityRendererRegistry.INSTANCE.register(TileRegistry.FERTILIZER, FertilizerTileRenderer::new);
+    public void onInitializeClient() {
+        BlockEntityRendererRegistry.register(TileRegistry.BOTARIUM_TILE, (BlockEntityRendererFactory.Context rendererDispatcherIn) -> new BotariumTileRenderer());
     }
 ```
     
