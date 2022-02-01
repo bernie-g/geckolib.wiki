@@ -35,31 +35,35 @@ Predefined ItemStacks:
 
 To render the item with your entity, simply override `renderRecursively` in your entity's renderer like so.
 
-### Forge
+### Forge 1.18.1
+
+[EXAMPLE](https://github.com/AzureDoom/MCDoom/blob/forge1.18/src/main/java/mod/azure/doom/client/render/ChaingunnerRender.java)
 
 ```java
 	@Override
-	public void renderRecursively(GeoBone bone, MatrixStack stack, IVertexBuilder bufferIn, int packedLightIn, int packedOverlayIn, float red, float green, float blue, float alpha) {
+	public void renderRecursively(GeoBone bone, PoseStack stack, VertexConsumer bufferIn, int packedLightIn, int packedOverlayIn, float red, float green, float blue, float alpha) {
 		if (bone.getName().equals("rArmRuff")) { // rArmRuff is the name of the bone you to set the item to attach too. Please see Note
-			stack.push();
+			stack.pushPose();
             // You'll need to play around with these to get item to render in the correct orientation
-			stack.rotate(Vector3f.XP.rotationDegrees(-75)); 
-			stack.rotate(Vector3f.YP.rotationDegrees(0)); 
-			stack.rotate(Vector3f.ZP.rotationDegrees(0));
+			stack.mulPose(Vector3f.XP.rotationDegrees(-75)); 
+			stack.mulPose(Vector3f.YP.rotationDegrees(0)); 
+			stack.mulPose(Vector3f.ZP.rotationDegrees(0));
             // You'll need to play around with this to render the item in the correct spot.
 			stack.translate(0.4D, 0.3D, 0.6D); 
             // Sets the scaling of the item.
 			stack.scale(1.0f, 1.0f, 1.0f); 
             // Change mainHand to predefined Itemstack and TransformType to what transform you would want to use.
-			Minecraft.getInstance().getItemRenderer().renderItem(mainHand, TransformType.THIRD_PERSON_RIGHT_HAND, packedLightIn, packedOverlayIn, stack, this.rtb);
-			stack.pop();
+			Minecraft.getInstance().getItemRenderer().renderStatic(mainHand, TransformType.THIRD_PERSON_RIGHT_HAND, packedLightIn, packedOverlayIn, stack, this.rtb);
+			stack.popPose();
 			bufferIn = rtb.getBuffer(RenderType.entityTranslucent(whTexture));
 		}
 		super.renderRecursively(bone, stack, bufferIn, packedLightIn, packedOverlayIn, red, green, blue, alpha);
 	}
 ```
 
-### Fabric
+### Fabric 1.18.1 
+
+[EXAMPLE](https://github.com/AzureDoom/MCDoom/blob/fabric1.18/src/main/java/mod/azure/doom/client/render/ChaingunnerRender.java)
 
 ```java
 	@Override
