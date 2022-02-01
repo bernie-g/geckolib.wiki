@@ -4,96 +4,148 @@
 Item animations in GeckoLib are a bit tricky. Unlike Entities and TileEntities, Items are effectively singletons. The non-singleton wrapper object for Items is `ItemStack`s, but unfortunately we don't have much control over this. Therefore, pay close attention to how GeckoLib handles item differentiation, unless you want all your items animating at the same time.
 
 ## Creating An Animated Item
-The process of creating an animated item is straightforward enough. Just make your item class implement [`IAnimatable`](https://github.com/bernie-g/geckolib-core/blob/master/src/main/java/software/bernie/geckolib/core/IAnimatable.java). Then, override the necessary methods [like usual](https://github.com/bernie-g/geckolib/wiki/Entity-Animations#entity-class).
+The process of creating an animated item is straightforward enough. Just make your item class implement [`IAnimatable`](https://github.com/bernie-g/geckolib-core/blob/master/src/main/java/software/bernie/geckolib/core/IAnimatable.java) and [`ISyncable`](https://github.com/bernie-g/geckolib/blob/1.18/src/main/java/software/bernie/geckolib3/network/ISyncable.java). Then, override the necessary methods [like usual](https://github.com/bernie-g/geckolib/wiki/Entity-Animations#entity-class).
 
 An example animated item class:
 
-**Forge 1.16.5**
+**Forge 1.18.1**
 
 ```java
-    public class JackInTheBoxItem extends Item implements IAnimatable
-    {
+    public class JackInTheBoxItem extends Item implements IAnimatable, ISyncable {
+        private static final int ANIM_OPEN = 0;
     	public AnimationFactory factory = new AnimationFactory(this);
     
-    	public JackInTheBoxItem(Properties properties)
-    	{
+    	public JackInTheBoxItem(Properties properties) {
     		super(properties);
+                GeckoLibNetwork.registerSyncable(this);
     	}
     	
-    	private <P extends Item & IAnimatable> PlayState predicate(AnimationEvent<P> event) 
-    	{
-            event.getController().setAnimation(new AnimationBuilder().addAnimation("Soaryn_chest_popup", true));
+    	private <P extends Item & IAnimatable> PlayState predicate(AnimationEvent<P> event) {
             return PlayState.CONTINUE;
         }
     
     	@Override
-    	public void registerControllers(AnimationData data)
-    	{
+    	public void registerControllers(AnimationData data) {
             data.addAnimationController(new AnimationController(this, "controller", 20, this::predicate));
     	}
     
     	@Override
-    	public AnimationFactory getFactory()
-    	{
+    	public AnimationFactory getFactory() {
     		return this.factory;
     	}
+
+	@Override
+	public InteractionResultHolder<ItemStack> use(Level world, Player player, InteractionHand hand) {
+                // You don't have to use this the `use` Method, this just what triggers the following code for the animations to played and sync'd on servers.
+		if (!world.isClientSide) {
+			// Gets the item that the player is holding, should be a JackInTheBoxItem
+			final ItemStack stack = player.getItemInHand(hand);
+			final int id = GeckoLibUtil.guaranteeIDForStack(stack, (ServerLevel) world);
+			// Tell all nearby clients to trigger this JackInTheBoxItem
+			final PacketDistributor.PacketTarget target = PacketDistributor.TRACKING_ENTITY_AND_SELF.with(() -> player);
+			GeckoLibNetwork.syncAnimation(target, this, id, ANIM_OPEN);
+		}
+		return super.use(world, player, hand);
+	}
+
+	@Override
+	public void onAnimationSync(int id, int state) {
+		if (state == ANIM_OPEN) {
+			// Always use GeckoLibUtil to get AnimationControllers when you don't have
+			// access to an AnimationEvent
+			final AnimationController controller = GeckoLibUtil.getControllerForID(this.factory, id, CONTROLLER_NAME);
+
+			if (controller.getAnimationState() == AnimationState.Stopped) {
+				final LocalPlayer player = Minecraft.getInstance().player;
+				if (player != null) {
+					player.displayClientMessage(new TextComponent("Opening the jack in the box!"), true);
+				}
+				// If you don't do this, the popup animation will only play once because the
+				// animation will be cached.
+				controller.markNeedsReload();
+				// Set the animation to open the JackInTheBoxItem which will start playing music
+				// and
+				// eventually do the actual animation. Also sets it to not loop
+				controller.setAnimation(new AnimationBuilder().addAnimation("Soaryn_chest_popup", false));
+			}
+		}
+	}
     }
 ```
 
-**Fabric 1.16.5**
+**Fabric 1.18.1**
 
 ```java
-    public class JackInTheBoxItem extends Item implements IAnimatable
-    {
+    public class JackInTheBoxItem extends Item implements IAnimatable, ISyncable {
+        private static final int ANIM_OPEN = 0;
         public AnimationFactory factory = new AnimationFactory(this);
     
-        public JackInTheBoxItem(Settings properties)
-        {
+        public JackInTheBoxItem(Settings properties) {
             super(properties);
+            GeckoLibNetwork.registerSyncable(this);
         }
     
-        private <P extends Item & IAnimatable> PlayState predicate(AnimationEvent<P> event)
-        {
-            event.getController().setAnimation(new AnimationBuilder().addAnimation("Soaryn_chest_popup", true));
+        private <P extends Item & IAnimatable> PlayState predicate(AnimationEvent<P> event) {
             return PlayState.CONTINUE;
         }
     
         @Override
-        public void registerControllers(AnimationData data)
-        {
+        public void registerControllers(AnimationData data) {
             data.addAnimationController(new AnimationController(this, "controller", 20, this::predicate));
         }
     
         @Override
-        public AnimationFactory getFactory()
-        {
+        public AnimationFactory getFactory() {
             return this.factory;
         }
+
+	@Override
+	public TypedActionResult<ItemStack> use(World world, PlayerEntity user, Hand hand) {
+                // You don't have to use this the `use` Method, this just what triggers the following code for the animations to played and sync'd on servers.
+		if (!world.isClient) {
+			final int id = GeckoLibUtil.guaranteeIDForStack(user.getStackInHand(hand), (ServerWorld) world);
+			GeckoLibNetwork.syncAnimation(user, this, id, ANIM_OPEN);
+			for (PlayerEntity otherPlayer : PlayerLookup.tracking(user)) {
+				GeckoLibNetwork.syncAnimation(otherPlayer, this, id, ANIM_OPEN);
+			}
+		}
+		return super.use(world, user, hand);
+	}
+
+	@Override
+	public void onAnimationSync(int id, int state) {
+		if (state == ANIM_OPEN) {
+			// Always use GeckoLibUtil to get AnimationControllers when you don't have
+			// access to an AnimationEvent
+			@SuppressWarnings("rawtypes")
+			final AnimationController controller = GeckoLibUtil.getControllerForID(this.factory, id, controllerName);
+
+			if (controller.getAnimationState() == AnimationState.Stopped) {
+				final ClientPlayerEntity player = MinecraftClient.getInstance().player;
+				if (player != null) {
+					player.sendMessage(new LiteralText("Opening the jack in the box!"), true);
+				}
+				// If you don't do this, the popup animation will only play once because the
+				// animation will be cached.
+				controller.markNeedsReload();
+				// Set the animation to open the JackInTheBoxItem which will start playing music
+				// and
+				// eventually do the actual animation. Also sets it to not loop
+				controller.setAnimation(new AnimationBuilder().addAnimation("Soaryn_chest_popup", false));
+			}
+		}
+	}
     }
 ```
 
 ## Creating an Item Renderer
 Simply make a class that extends `GeoItemRenderer`, like so:
 
-**Forge 1.16.5**
+**Forge/Fabric 1.18.1**
 
 ```java
-    public class JackInTheBoxRenderer extends GeoItemRenderer<JackInTheBoxItem>
-    {
-    	public JackInTheBoxRenderer()
-    	{
-    		super(new JackInTheBoxModel());
-    	}
-    }
-```
-
-**Fabric 1.16.5**
-
-```java
-    public class JackInTheBoxRenderer extends GeoItemRenderer<JackInTheBoxItem>
-    {
-    	public JackInTheBoxRenderer()
-    	{
+    public class JackInTheBoxRenderer extends GeoItemRenderer<JackInTheBoxItem> {
+    	public JackInTheBoxRenderer() {
     		super(new JackInTheBoxModel());
     	}
     }
@@ -101,22 +153,32 @@ Simply make a class that extends `GeoItemRenderer`, like so:
     
 ### Registering the Item Renderer
 
-To register the renderer, simply call the `setISTER()` method on your `Item.Properties` object.
+To register the renderer, simply call the `initializeClient` method in your item class.
 
-**Forge 1.16.5**
+**Forge 1.18.1**
 
 ```java
-    new JackInTheBoxItem(new Item.Properties().setISTER(() -> JackInTheBoxRenderer::new))
+	@Override
+	public void initializeClient(Consumer<IItemRenderProperties> consumer) {
+		super.initializeClient(consumer);
+		consumer.accept(new IItemRenderProperties() {
+			private final BlockEntityWithoutLevelRenderer renderer = new JackInTheBoxRenderer();
+
+			@Override
+			public BlockEntityWithoutLevelRenderer getItemStackRenderer() {
+				return renderer;
+			}
+		});
+	}
 ```
 
-**Fabric 1.16.5**
+In fabric, you have to register the Renderer in your `onInitializeClient` method, like so:
 
-    In fabric, you have to register the Renderer in your `onInitializeClient` method, like so:
+**Fabric 1.18.1**
 
 ```java
     @Override
-    public void onInitializeClient() 
-    {
+    public void onInitializeClient()  {
         GeoItemRenderer.registerItemRenderer(ItemRegistry.JACK_IN_THE_BOX, new JackInTheBoxRenderer());
     }
 ```
@@ -137,167 +199,4 @@ Since Items are essentially singletons, we have to do some extra work to make th
 - When you have access to an `AnimationEvent` or a `KeyframeEvent`, you can get access to that itemstack's controller using `#!java getController()`
 - If you do not have access to either of those objects, such as when you're in `onItemRightClick()`, you can get the right `AnimationController` using `GeckoLibUtil.getControllerForStack(this.factory, stack, controllerName);`
 
-If you are having trouble with this concept, look at the JackInTheBoxItem example in GeckoLib's example mod. It's thoroughly commented and should help clear up the concept.
-
-### Changing Uniqueness Criteria
-Currently, the only way GeckoLib can identify that two ItemStacks are different and should be animated independently is based on their item class, count, and ItemStack nbt tag. This means that if you have two ItemStacks in your inventory each with the same amount of your item and same NBT tag, they will be animated simultaneously. The best solution to this is to assign each ItemStack a unique ID and store it in NBT. Then, they will be animated independently.
-
-If you need to control the criteria that GeckoLib uses to determine that two ItemStacks are different, override `getUniqueID` in your `GeoItemRenderer`. You can also override this method for entities, tile entities, and armor, although it's most useful for items and armor. Most people will never need to do this.
-
-### Syncing Item Animations
-
-To register the animations to sync to other players in servers, simply implement [`ISyncable`](https://github.com/bernie-g/geckolib/blob/1.16/src/main/java/software/bernie/geckolib3/network/ISyncable.java). Then, override the necessary methods like below 
-
-**Forge 1.16.5**
-
-```java
-	public class PistolItem extends Item implements IAnimatable, ISyncable {
-
-		public AnimationFactory factory = new AnimationFactory(this);
-		public String controllerName = "controller";
-		public static final int ANIM_OPEN = 0;
-
-		public PistolItem() {
-			super(new Item.Properties().tab(GeckoLibMod.geckolibItemGroup).stacksTo(1).durability(201)
-					.setISTER(() -> PistolRender::new));
-			// Registers the item to sync
-			GeckoLibNetwork.registerSyncable(this);
-		}
-
-		public <P extends Item & IAnimatable> PlayState predicate(AnimationEvent<P> event) {
-			// this is set below
-			return PlayState.CONTINUE;
-		}
-
-		@SuppressWarnings({ "unchecked", "rawtypes" })
-		@Override
-		public void registerControllers(AnimationData data) {
-			data.addAnimationController(new AnimationController(this, controllerName, 1, this::predicate));
-		}
-
-		@Override
-		public AnimationFactory getFactory() {
-			return this.factory;
-		}
-
-		//This is where will be set the animation  we want to play for our item.
-		@Override
-		public void onAnimationSync(int id, int state) {
-			if (state == ANIM_OPEN) {
-				final AnimationController<?> controller = GeckoLibUtil.getControllerForID(this.factory, id, controllerName);
-				if (controller.getAnimationState() == AnimationState.Stopped) {
-					controller.markNeedsReload();
-					controller.setAnimation(new AnimationBuilder().addAnimation("firing", false));
-				}
-			}
-		}
-		
-		@Override
-		public void releaseUsing(ItemStack stack, World worldIn, LivingEntity entityLiving, int timeLeft) {
-			if (entityLiving instanceof PlayerEntity) {
-				PlayerEntity playerentity = (PlayerEntity) entityLiving;
-				if (stack.getDamageValue() < (stack.getMaxDamage() - 1)) {
-					playerentity.getCooldowns().addCooldown(this, 5);
-					if (!worldIn.isClientSide) {
-						ArrowEntity abstractarrowentity = createArrow(worldIn, stack, playerentity);
-						abstractarrowentity = customeArrow(abstractarrowentity);
-						abstractarrowentity.shootFromRotation(playerentity, playerentity.xRot, playerentity.yRot, 0.0F,
-								1.0F * 3.0F, 1.0F);
-
-						abstractarrowentity.setBaseDamage(2.5);
-						abstractarrowentity.tickCount = 35;
-						abstractarrowentity.isNoGravity();
-
-						stack.hurtAndBreak(1, entityLiving, p -> p.broadcastBreakEvent(entityLiving.getUsedItemHand()));
-						worldIn.addFreshEntity(abstractarrowentity);
-					}
-					//This will send the animation to the other players.
-					if (!worldIn.isClientSide) {	
-						// Gets the item that the player is holding, should be this item.
-						final int id = GeckoLibUtil.guaranteeIDForStack(stack, (ServerWorld) worldIn);
-						// Tell all nearby clients to trigger this item to animate
-						final PacketDistributor.PacketTarget target = PacketDistributor.TRACKING_ENTITY_AND_SELF
-								.with(() -> playerentity);
-						GeckoLibNetwork.syncAnimation(target, this, id, ANIM_OPEN);
-					}
-				}
-			}
-		}
-	}
-```
-
-**Fabric 1.16.5**
-
-```java
-	public class PistolItem extends Item implements IAnimatable, ISyncable {
-
-		public AnimationFactory factory = new AnimationFactory(this);
-		public String controllerName = "controller";
-		public static final int ANIM_OPEN = 0;
-
-		public PistolItem() {
-			super(new Item.Settings().group(ItemRegistry.geckolibItemGroup).maxCount(1).maxDamage(201));
-			// Registers the item to sync
-			GeckoLibNetwork.registerSyncable(this);
-		}
-
-		public <P extends Item & IAnimatable> PlayState predicate(AnimationEvent<P> event) {
-			// this is set below
-			return PlayState.CONTINUE;
-		}
-
-		@SuppressWarnings({ "unchecked", "rawtypes" })
-		@Override
-		public void registerControllers(AnimationData data) {
-			data.addAnimationController(new AnimationController(this, controllerName, 1, this::predicate));
-		}
-
-		@Override
-		public AnimationFactory getFactory() {
-			return this.factory;
-		}
-
-		//This is where will be set the animation  we want to play for our item.
-		@Override
-		public void onAnimationSync(int id, int state) {
-			if (state == ANIM_OPEN) {
-				final AnimationController<?> controller = GeckoLibUtil.getControllerForID(this.factory, id, controllerName);
-				if (controller.getAnimationState() == AnimationState.Stopped) {
-					controller.markNeedsReload();
-					controller.setAnimation(new AnimationBuilder().addAnimation("firing", false));
-				}
-			}
-		}
-		
-		@Override
-		public void onStoppedUsing(ItemStack stack, World worldIn, LivingEntity entityLiving, int remainingUseTicks) {
-			if (entityLiving instanceof PlayerEntity) {
-				PlayerEntity playerentity = (PlayerEntity) entityLiving;
-				if (stack.getDamage() < (stack.getMaxDamage() - 1)) {
-					playerentity.getItemCooldownManager().set(this, 5);
-					if (!worldIn.isClient) {
-						ArrowEntity abstractarrowentity = createArrow(worldIn, stack, playerentity);
-						abstractarrowentity.setProperties(playerentity, playerentity.pitch, playerentity.yaw, 0.0F,
-								1.0F * 3.0F, 1.0F);
-
-						abstractarrowentity.setDamage(2.5);
-						abstractarrowentity.age = 35;
-						abstractarrowentity.hasNoGravity();
-
-						stack.damage(1, entityLiving, p -> p.sendToolBreakStatus(entityLiving.getActiveHand()));
-						worldIn.spawnEntity(abstractarrowentity);
-					}
-					if (!worldIn.isClient) {
-						// Gets the item that the player is holding, should be this item.
-						final int id = GeckoLibUtil.guaranteeIDForStack(stack, (ServerWorld) worldIn);
-						GeckoLibNetwork.syncAnimation(playerentity, this, id, ANIM_OPEN);
-						// Tell all nearby clients to trigger this item to animate
-						for (PlayerEntity otherPlayer : PlayerLookup.tracking(playerentity)) {
-							GeckoLibNetwork.syncAnimation(otherPlayer, this, id, ANIM_OPEN);
-						}
-					}
-				}
-			}
-		}
-	}
-```
+If you are having trouble with this concept, look at the [JackInTheBoxItem](https://github.com/bernie-g/geckolib/blob/1.18/src/main/java/software/bernie/example/item/JackInTheBoxItem.java) example in GeckoLib's example mod. It's thoroughly commented and should help clear up the concept.
