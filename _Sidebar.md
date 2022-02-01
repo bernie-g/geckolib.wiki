@@ -1,10 +1,14 @@
 # Table of Contents
 
-### Geckolib 4
+<details>
+<summary>Geckolib 4</summary>
 
 - **TBD**
 
-### Geckolib 3
+</details>
+
+<details>
+<summary>Geckolib 3</summary>
 
 - [Home](https://github.com/bernie-g/geckolib/wiki)
 - [Installation](https://github.com/bernie-g/geckolib/wiki/Installation)
@@ -27,9 +31,14 @@
 - [Shadowing](https://github.com/bernie-g/geckolib/wiki/Shadowing)
 - [FAQs](https://github.com/bernie-g/geckolib/wiki/FAQ)
 
-### Geckolib 2
+</details>
+
+<details>
+<summary>Geckolib 2</summary>
 
 - _**NOT SUPPORTED**_
+
+</details>
 
 [![Hosted By: Cloudsmith](https://img.shields.io/badge/OSS%20hosting%20by-cloudsmith-blue?logo=cloudsmith&style=for-the-badge)](https://cloudsmith.com)
 
