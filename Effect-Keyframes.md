@@ -10,4 +10,4 @@ GeckoLib no longer handles sounds automatically. You have to subscribe to the so
 GeckoLib doesn't do any extra work for particles. However, you can still subscribe to the particle listener and do your own particle rendering if you'd like. This process is exactly the same as for sound keyframes. (If you actually use this feature and do something cool with it I'd love to see it in action). 
 
 ## Custom Instruction Keyframes
-Custom instructions are useful for non-sound and non-particle things you want to do to your entity at a specific time in your keyframe. This can be anything, from rendering a hat, to sending a chat message. 
+Custom instructions are useful for non-sound and non-particle things you want to do to your entity at a specific time in your keyframe. This can be anything, from rendering a hat, to sending a chat message. You can see an example of a sound listener in [the Example Bat Entity.](https://github.com/bernie-g/geckolib/blob/1.18/src/main/java/software/bernie/example/entity/GeoExampleEntity.java#L37)
