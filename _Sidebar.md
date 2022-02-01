@@ -1,5 +1,7 @@
 # Table of Contents
 
+### [Home](https://github.com/bernie-g/geckolib/wiki)
+
 <details>
 <summary>Geckolib 4</summary>
 
@@ -10,7 +12,6 @@
 <details>
 <summary>Geckolib 3</summary>
 
-- [Home](https://github.com/bernie-g/geckolib/wiki)
 - [Installation](https://github.com/bernie-g/geckolib/wiki/Installation)
   - [Installation-Architectury](https://github.com/bernie-g/geckolib/wiki/Architectury)
 - [Getting Started](https://github.com/bernie-g/geckolib/wiki/Getting-Started)
