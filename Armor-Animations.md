@@ -5,65 +5,55 @@ To create animated armor you must first create an Item that extends `GeoArmorIte
 
 Similarly to Items, make sure to follow the [guidelines when animating singleton objects](https://github.com/bernie-g/geckolib/wiki/Item-Animations#the-singleton-issue)
 
-**Forge 1.16.5**
+**Forge 1.18.1**
 
 ```java
-    public class PotatoArmorItem extends GeoArmorItem implements IAnimatable
-    {
+    public class PotatoArmorItem extends GeoArmorItem implements IAnimatable {
     	private AnimationFactory factory = new AnimationFactory(this);
     
-    	public PotatoArmorItem(IArmorMaterial materialIn, EquipmentSlotType slot, Properties builder)
-    	{
-    		super(materialIn, slot, builder.group(ItemGroup.COMBAT));
+    	public PotatoArmorItem(ArmorMaterial materialIn, EquipmentSlot slot, Properties builder) {
+    		super(materialIn, slot, builder.tab(GeckoLibMod.geckolibItemGroup));
     	}
     
-    	private <P extends IAnimatable> PlayState predicate(AnimationEvent<P> event)
-    	{
+    	private <P extends IAnimatable> PlayState predicate(AnimationEvent<P> event) {
             event.getController().setAnimation(new AnimationBuilder().addAnimation("animation.potato_armor.new", true));
     	    return PlayState.CONTINUE;
     	}
     
     	@Override
-    	public void registerControllers(AnimationData data)
-    	{
+    	public void registerControllers(AnimationData data) {
     		data.addAnimationController(new AnimationController(this, "controller", 20, this::predicate));
     	}
     
     	@Override
-    	public AnimationFactory getFactory()
-    	{
+    	public AnimationFactory getFactory() {
     		return this.factory;
     	}
     }
 ```
 
-**Fabric 1.16.5**
+**Fabric 1.18.1**
 
 ```java
-    public class PotatoArmorItem extends GeoArmorItem implements IAnimatable 
-    {
+    public class PotatoArmorItem extends ArmorItem implements IAnimatable  {
         private AnimationFactory factory = new AnimationFactory(this);
     
-        public PotatoArmorItem(ArmorMaterial materialIn, EquipmentSlot slot, Item.Settings builder) 
-        {
-            super(materialIn, slot, builder.group(ItemGroup.COMBAT));
+        public PotatoArmorItem(ArmorMaterial materialIn, EquipmentSlot slot, Item.Settings builder)  {
+            super(materialIn, slot, builder.group(geckolibItemGroup));
         }
     
-    	private <P extends IAnimatable> PlayState predicate(AnimationEvent<P> event)
-    	{
+    	private <P extends IAnimatable> PlayState predicate(AnimationEvent<P> event) {
             event.getController().setAnimation(new AnimationBuilder().addAnimation("animation.potato_armor.new", true));
     	    return PlayState.CONTINUE;
     	}
     
         @Override
-        public void registerControllers(AnimationData data) 
-        {
+        public void registerControllers(AnimationData data) {
             data.addAnimationController(new AnimationController(this, "controller", 20, this::predicate));
         }
     
         @Override
-        public AnimationFactory getFactory() 
-        {
+        public AnimationFactory getFactory() {
             return this.factory;
         }
     }
@@ -73,13 +63,11 @@ Similarly to Items, make sure to follow the [guidelines when animating singleton
 
 Out of all the GeoRenderers, `GeoArmorRenderer` requires the most work. After you create your renderer, you need to make sure ever armor bone matches up to the GeckoLib armor bone names. By default, the bones have the same names as the blockbench template, but if you want to modify them, set their names in the constructor.
 
-**Forge 1.16.5**
+**Forge/Fabric 1.18.1**
 
 ```java
-    public class PotatoArmorRenderer extends GeoArmorRenderer<PotatoArmorItem>
-    {
-    	public PotatoArmorRenderer()
-    	{
+    public class PotatoArmorRenderer extends GeoArmorRenderer<PotatoArmorItem> {
+    	public PotatoArmorRenderer() {
     		super(new PotatoArmorModel());
     
     		//These values are what each bone name is in blockbench. So if your head bone is named "bone545", 
@@ -97,51 +85,24 @@ Out of all the GeoRenderers, `GeoArmorRenderer` requires the most work. After yo
     	}
     }
 ```
-
-**Fabric 1.16.5**
-
-```java
-    public class PotatoArmorRenderer extends GeoArmorRenderer<PotatoArmorItem> 
-    {
-        public PotatoArmorRenderer() 
-        {
-            super(new PotatoArmorModel());
-    
-        	//These values are what each bone name is in blockbench. So if your head bone is named "bone545", 
-        	// make sure to do this.headBone = "bone545";
-        	
-        	// The default values are the ones that come with the default armor template in the geckolib blockbench plugin.
-            this.headBone = "helmet";
-            this.bodyBone = "chestplate";
-            this.rightArmBone = "rightArm";
-            this.leftArmBone = "leftArm";
-            this.rightLegBone = "rightLeg";
-            this.leftLegBone = "leftLeg";
-            this.rightBootBone = "rightBoot";
-            this.leftBootBone = "leftBoot";
-        }
-    }
-```
     
 ### Registering the Armor Renderer
 
-**Forge 1.16.5**
+**Forge 1.18.1**
 
 ```java
-    @OnlyIn(Dist.CLIENT)
     @SubscribeEvent
-    public static void registerRenderers(final FMLClientSetupEvent event)
-    {
+    public static void registerRenderers(final EntityRenderersEvent.AddLayers event) {
         GeoArmorRenderer.registerArmorRenderer(PotatoArmorItem.class, new PotatoArmorRenderer());
     }
 ```
 
-**Fabric 1.16.5**
+**Fabric 1.18.1**
 
 ```java
     @Override
-    public void onInitializeClient()
-    {
-        GeoArmorRenderer.registerArmorRenderer(PotatoArmorItem.class, new PotatoArmorRenderer());
+    public void onInitializeClient() {
+        GeoArmorRenderer.registerArmorRenderer(new PotatoArmorRenderer(), ItemRegistry.POTATO_HEAD,
+					ItemRegistry.POTATO_CHEST, ItemRegistry.POTATO_LEGGINGS, ItemRegistry.POTATO_BOOTS);
     }
 ```
