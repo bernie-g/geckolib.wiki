@@ -2,7 +2,7 @@
 
 ### Geckolib 4
 
-- TBD
+- **TBD**
 
 ### Geckolib 3
 
@@ -29,7 +29,7 @@
 
 ### Geckolib 2
 
-- **NOT SUPPORTED**
+- _**NOT SUPPORTED**_
 
 [![Hosted By: Cloudsmith](https://img.shields.io/badge/OSS%20hosting%20by-cloudsmith-blue?logo=cloudsmith&style=for-the-badge)](https://cloudsmith.com)
 
