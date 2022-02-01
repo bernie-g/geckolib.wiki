@@ -7,7 +7,7 @@ In order to create an entity with GeckoLib you need to do several things.
 2. Create the Renderer class (extends `GeoEntityRenderer`)
 3. Create the [Model](models.md) class (extends `AnimatedGeoModel`)
 
-**This wiki almost exclusively uses MCP mappings. If you need to figure out the yarn name for a MCP class/field/method, check out the [`fabric`](https://github.com/bernie-g/geckolib/tree/fabric/1.16) branch of geckolib or use the linkie bot in the GeckoLib [discord](https://discord.com/invite/MNQcKxB).**
+**This wiki almost exclusively uses Mojmapping/Yarn mappings. If you need to figure out the yarn name for a Mojmapping class/field/method, check out the [`fabric`](https://github.com/bernie-g/geckolib/tree/fabric/1.16) branch of geckolib or use the linkie bot in the GeckoLib [discord](https://discord.com/invite/MNQcKxB).**
     
 ## Entity Class
 Any GeckoLib object has to extend [`IAnimatable`](https://github.com/bernie-g/geckolib-core/blob/master/src/main/java/software/bernie/geckolib/core/IAnimatable.java). This exposes two methods you need to override:
@@ -17,67 +17,57 @@ Any GeckoLib object has to extend [`IAnimatable`](https://github.com/bernie-g/ge
 
 ### Entity Class Example
 
-**Forge 1.16.5**
+**Forge 1.18.1**
 
 ```java
-public class GeoExampleEntity extends CreatureEntity implements IAnimatable
-    {
+public class GeoExampleEntity extends PathfinderMob implements IAnimatable {
         private AnimationFactory factory = new AnimationFactory(this);
     
-        public GeoExampleEntity(EntityType<? extends CreatureEntity> type, World worldIn)
-        {
+        public GeoExampleEntity(EntityType<? extends PathfinderMob> type, Level worldIn) {
             super(type, worldIn);
-            this.ignoreFrustumCheck = true;
+            this.noCulling = true;
         }
         
-        private <E extends IAnimatable> PlayState predicate(AnimationEvent<E> event)
-        {
+        private <E extends IAnimatable> PlayState predicate(AnimationEvent<E> event) {
             event.getController().setAnimation(new AnimationBuilder().addAnimation("animation.bat.fly", true));
             return PlayState.CONTINUE;
         }
     
         @Override
-        public void registerControllers(AnimationData data)
-        {
-            data.addAnimationController(new AnimationController(this, "controller", 0, this::predicate));
+        public void registerControllers(AnimationData data) {
+            data.addAnimationController(new AnimationController<GeoExampleEntity>(this, "controller", 0, this::predicate));
         }
     
         @Override
-        public AnimationFactory getFactory()
-        {
+        public AnimationFactory getFactory() {
             return this.factory;
         }
 }
 ```
 
-**Fabric 1.16.5**
+**Fabric 1.18.1**
 
 ```java
-public class GeoExampleEntity extends PathAwareEntity implements IAnimatable
-    {
+public class GeoExampleEntity extends PathAwareEntity implements IAnimatable {
         private AnimationFactory factory = new AnimationFactory(this);
     
-        public GeoExampleEntity(EntityType<? extends PathAwareEntity> type, World worldIn)
-        {
+        public GeoExampleEntity(EntityType<? extends PathAwareEntity> type, World worldIn) {
             super(type, worldIn);
             this.ignoreCameraFrustum = true;
         }
     
-        private <E extends IAnimatable> PlayState predicate(AnimationEvent<E> event)
-        {
+        private <E extends IAnimatable> PlayState predicate(AnimationEvent<E> event) {
             event.getController().setAnimation(new AnimationBuilder().addAnimation("animation.bat.fly", true));
             return PlayState.CONTINUE;
         }
     
         @Override
-        public void registerControllers(AnimationData data)
-        {
-            data.addAnimationController(new AnimationController(this, "controller", 0, this::predicate));
+        public void registerControllers(AnimationData data) {
+            data.addAnimationController(new AnimationController<GeoExampleEntity>(this, "controller", 0, this::predicate));
         }
     
         @Override
-        public AnimationFactory getFactory()
-        {
+        public AnimationFactory getFactory() {
             return this.factory;
         }
 }
@@ -90,28 +80,22 @@ To register the entity, either use [Registry Events](https://mcforge.readthedocs
 ## Renderer
 Entity renderers are fairly simple. All you need to do is create a renderer class that extends `GeoEntityRenderer`, like this:
 
-**Forge 1.16.5**
+**Forge 1.18.1**
 
 ```java
-public class ExampleGeoRenderer extends GeoEntityRenderer<GeoExampleEntity>
-    {
-        public ExampleGeoRenderer(EntityRendererManager renderManager)
-        {
+    public class ExampleGeoRenderer extends GeoEntityRenderer<GeoExampleEntity> {
+        public ExampleGeoRenderer(EntityRendererProvider.Context renderManager) {
             super(renderManager, new ExampleEntityModel());
-			this.shadowSize = 0.7F; //change 0.7 to the desired shadow size.
         }
     }
 ```
 
-**Fabric 1.16.5**
+**Fabric 1.18.1**
 
 ```java
-    public class ExampleGeoRenderer extends GeoEntityRenderer<GeoExampleEntity>
-    {
-    	public ExampleGeoRenderer(EntityRenderDispatcher renderManager)
-    	{
+    public class ExampleGeoRenderer extends GeoEntityRenderer<GeoExampleEntity> {
+    	public ExampleGeoRenderer(EntityRendererFactory.Context renderManager) {
     		super(renderManager, new ExampleEntityModel());
-			this.shadowRadius = 0.7F; //change 0.7 to the desired shadow size.
     	}
     }
 ```
@@ -123,26 +107,21 @@ If you don't register the renderer, your game will crash (in 1.15+) or show as a
 To register your renderer, place this method call in your `FMLClientSetupEvent` event handler (or `onInitializeClient` in Fabric`:
 
 
-**Forge  1.16.5**
+**Forge  1.18.1**
 
 ```java
-    @OnlyIn(Dist.CLIENT)
     @SubscribeEvent
-    public static void registerRenderers(final FMLClientSetupEvent event)
-    {
-        RenderingRegistry.registerEntityRenderingHandler(EntityRegistry.GEO_EXAMPLE_ENTITY.get(),
-        manager -> new ExampleGeoRenderer(manager));
+    public static void registerRenderers(final EntityRenderersEvent.RegisterRenderers event) {
+        event.registerEntityRenderer(EntityRegistry.GEO_EXAMPLE_ENTITY.get(), ExampleGeoRenderer::new);
     }
 ```
 
-**Fabric 1.16.5**
+**Fabric 1.18.1**
 
 ```java
     @Override
-    public void onInitializeClient() 
-    {
-        EntityRendererRegistry.INSTANCE.register(EntityRegistry.GEO_EXAMPLE_ENTITY, 
-        (entityRenderDispatcher, context) -> new ExampleGeoRenderer(entityRenderDispatcher));
+    public void onInitializeClient() {
+        EntityRendererRegistry.register(EntityRegistry.GEO_EXAMPLE_ENTITY, ExampleGeoRenderer::new);
     }
 ```
 
