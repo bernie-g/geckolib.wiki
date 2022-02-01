@@ -104,7 +104,7 @@ Make sure to pass in the correct [model](models.md) class into the super constru
 
 ### Registering the Renderer
 If you don't register the renderer, your game will crash (in 1.15+) or show as a white box (in 1.12). 
-To register your renderer, place this method call in your `EntityRenderersEvent.RegisterRenderers` event handler (or `onInitializeClient` in Fabric`:
+To register your renderer, place this method call in your `EntityRenderersEvent.RegisterRenderers` event handler (or `onInitializeClient` in Fabric):
 
 **Forge  1.18.1**
 
