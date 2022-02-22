@@ -51,8 +51,7 @@ These images are from the article [Minecraft Modeling & Texturing Tips by Master
 You can animate your model in the Animation tab on the right. Geckolib currently supports position, scale, and rotation keyframes. Support for sound, particle, and custom event keyframes is in development. It's also important that you set the loop setting to the appropriate value for each animation in the editor. This will determine if the animation will loop in game. You can set this value by right-clicking the animation in the Animation Pane and selecting loop.
 
 
-!!! info
-    Animating in GeckoLib is almost exactly the same as animating a bedrock entity, so most bedrock animation tutorials also apply to GeckoLib.
+Animating in GeckoLib is almost exactly the same as animating a bedrock entity, so most bedrock animation tutorials also apply to GeckoLib.
 
 
 ## Working with easing curves
