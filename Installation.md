@@ -96,7 +96,7 @@ repositories{
         maven { url 'https://dl.cloudsmith.io/public/geckolib3/geckolib/maven/' }
 }
 dependencies{
-        implementation fg.deobf('software.bernie.geckolib:geckolib-1.18-forge:3.0.11')
+        implementation fg.deobf('software.bernie.geckolib:geckolib-1.18-forge:3.0.12')
 }
 ```
 Example: https://github.com/AzureDoom/MCDoom/blob/forge1.18/build.gradle
