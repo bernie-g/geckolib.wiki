@@ -5,7 +5,7 @@ Occasionally you may run into issues with GeckoLib. Before submitting an issue, 
 
 Check the console for logs, make sure GeckoLib is able to find the path to your animation file and the animation name's you are specifying are *exactly* what they are in the json file. Additionally, make sure you actually registered your AnimationController in `registerAnimationControllers`. Put a breakpoint in your AnimationPredicate and make sure it's actually being run. 
 
-It is also possible the animations where done in a Bedrock project. You can fix this exporting the animations file, deleteing it in BB, and then opening the animations file and changing:
+It is also possible the animations were done in a Bedrock project. You can fix this exporting the animations file, deleteing it in BB, and then opening the animations file and changing:
 
 ```json
 "post": {
