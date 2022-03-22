@@ -11,7 +11,7 @@ Mod Description: Simple but nice gun mod
 ```
 Mod Name: Arachnids 
 Download Link: https://www.curseforge.com/minecraft/mc-mods/arachnids
-Mod Description: Arachnids is a mod based on the first Starship Troopers movie and 2005 game about an alien race of bugs.
+Mod Description: Based on the first Starship Troopers movie and 2005 game about an alien race of bugs.
 ``` 
 ```
 Mod Name: Dark Waters
