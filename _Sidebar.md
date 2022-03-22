@@ -41,6 +41,8 @@
 
 </details>
 
+### [Mods That Use Geckolib](https://github.com/bernie-g/geckolib/wiki/gecko-powered-mods)
+
 [![Hosted By: Cloudsmith](https://img.shields.io/badge/OSS%20hosting%20by-cloudsmith-blue?logo=cloudsmith&style=for-the-badge)](https://cloudsmith.com)
 
 Package repository hosting is graciously provided by  [Cloudsmith](https://cloudsmith.com).
