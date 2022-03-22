@@ -73,6 +73,6 @@ to
 
 then reimporting the animations file to the Geckolib project.
 
-## Bedrock vs Geckolib Animation Features
+## Supported Features
 
-You can see what all animations types that Geckolib supports compared to Bedrock [HERE](https://docs.google.com/spreadsheets/d/1EsbHSsz3LyGnd9Hq7958VBZGla5PexLkQbxNPFG8KXM/view#gid=0)
+You can see all the modeling/animation features that Geckolib supports [HERE](https://docs.google.com/spreadsheets/d/1EsbHSsz3LyGnd9Hq7958VBZGla5PexLkQbxNPFG8KXM/view#gid=0)
