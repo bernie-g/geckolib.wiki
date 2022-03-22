@@ -34,13 +34,6 @@
 
 </details>
 
-<details>
-<summary>Geckolib 2</summary>
-
-- _**NOT SUPPORTED**_
-
-</details>
-
 ### [Mods That Use Geckolib](https://github.com/bernie-g/geckolib/wiki/Geckolib-Powered-Mods)
 
 [![Hosted By: Cloudsmith](https://img.shields.io/badge/OSS%20hosting%20by-cloudsmith-blue?logo=cloudsmith&style=for-the-badge)](https://cloudsmith.com)
