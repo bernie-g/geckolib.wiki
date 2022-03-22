@@ -1,25 +1,6 @@
 # FAQ's
 Occasionally you may run into issues with GeckoLib. Before submitting an issue, please read through this page first.
 
-## Animation isn't playing
-
-Check the console for logs, make sure GeckoLib is able to find the path to your animation file and the animation name's you are specifying are *exactly* what they are in the json file. Additionally, make sure you actually registered your AnimationController in `registerAnimationControllers`. Put a breakpoint in your AnimationPredicate and make sure it's actually being run. 
-
-It is also possible the animations were done in a Bedrock project. You can fix this exporting the animations file, deleteing it in BB, and then opening the animations file and changing:
-
-```json
-"post": {
- "vector": [-10, 0, 0]
-},
-"lerp_mode": "camullrom"
-```
-to 
-```json
-"vector": [-10, 0, 0]
-```
-
-then reimporting the animations file to the Geckolib project.
-
 ## Animation only plays once
 
 Make sure that you set your animation to loop in blockbench. You can always use the overload of `AnimationBuilder#setAnimation()` that takes a loop parameter. This will override the loop value set in blockbench.
