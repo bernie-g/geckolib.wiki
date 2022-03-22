@@ -2,7 +2,7 @@
 |----|-----|----|
 | ![](https://i.geckolib.com/file/softwarelocker/637804878265672342%283%29.png) | [MCDoom](https://www.curseforge.com/minecraft/mc-mods/mcdoom)| Adds content from Doom to Minecraft. |
 | ![](https://i.geckolib.com/file/softwarelocker/637492315508656456.png)| [Happiness (is a) Warm Gun](https://www.curseforge.com/minecraft/mc-mods/happiness-is-a-warm-gun)| Simple but nice gun mod |
-|    |     |    |
+
 
 
 ```
