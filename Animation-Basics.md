@@ -52,3 +52,27 @@ As explained in the getting started article, all GeckoLib keyframes have an easi
 #### Custom Easing Methods
 GeckoLib allows you to provide your own easing function as well as use the presets. Your function should be of type `Function<Double, Double>`, where the input is a number between 0 to 1 indicating how far in a keyframe you are and the output is the "eased" number between 0 and 1. To read more about how this works and for a better explanation, look at [easings.net](https://easings.net). Once you've created your function, simply assign it to `AnimationController.customEasingMethod` and set `AnimationController.easingType` to `EasingType.CUSTOM`.
 
+## Animation isn't playing
+
+Check the console for logs, make sure GeckoLib is able to find the path to your animation file and the animation name's you are specifying are *exactly* what they are in the json file. Additionally, make sure you actually registered your AnimationController in `registerAnimationControllers`. Put a breakpoint in your AnimationPredicate and make sure it's actually being run. 
+
+## Animation is using Bedrock features
+
+It is also possible the animations were done in a Bedrock project which it is likely using Catmullrom, Pre, or Post features of Bedrock. You can fix this exporting the animations file, deleting it in BB, and then opening the animations file and changing:
+
+```json
+"post": {
+ "vector": [-10, 0, 0]
+},
+"lerp_mode": "catmullrom"
+```
+to 
+```json
+"vector": [-10, 0, 0]
+```
+
+then reimporting the animations file to the Geckolib project.
+
+## Bedrock vs Geckolib Animation Features
+
+You can see what all animations types that Geckolib supports compared to Bedrock [HERE](https://docs.google.com/spreadsheets/d/1EsbHSsz3LyGnd9Hq7958VBZGla5PexLkQbxNPFG8KXM/view#gid=0)
