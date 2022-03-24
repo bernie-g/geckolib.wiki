@@ -3,14 +3,6 @@
 ### [Home](https://github.com/bernie-g/geckolib/wiki)
 
 <details>
-<summary>Geckolib 4</summary>
-
-- **TBD**
-- [Upgrading from Geckolib 3.0](https://github.com/bernie-g/geckolib/wiki/Upgrading4.0)
-
-</details>
-
-<details>
 <summary>Geckolib 3</summary>
 
 - [Installation](https://github.com/bernie-g/geckolib/wiki/Installation)
@@ -32,6 +24,14 @@
 - [Examples](https://github.com/bernie-g/geckolib/wiki/Examples)
 - [Shadowing](https://github.com/bernie-g/geckolib/wiki/Shadowing)
 - [FAQs](https://github.com/bernie-g/geckolib/wiki/FAQ)
+
+</details>
+
+<details>
+<summary>Geckolib 4</summary>
+
+- **TBD**
+- [Upgrading from Geckolib 3.0](https://github.com/bernie-g/geckolib/wiki/Upgrading4.0)
 
 </details>
 
