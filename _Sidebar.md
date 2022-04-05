@@ -9,6 +9,7 @@
   - [Installation-Architectury](https://github.com/bernie-g/geckolib/wiki/Architectury)
 - [Getting Started](https://github.com/bernie-g/geckolib/wiki/Getting-Started)
 - [Models](https://github.com/bernie-g/geckolib/wiki/Models)
+  - [Item/Armor Rendering](https://github.com/bernie-g/geckolib/wiki/Item-Armor-Rendering)
 - Animation Types
   - [Entity Animations](https://github.com/bernie-g/geckolib/wiki/Entity-Animations)
   - [Block Animations](https://github.com/bernie-g/geckolib/wiki/Block-Animations)
