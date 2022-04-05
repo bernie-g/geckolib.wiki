@@ -1,0 +1,32 @@
+# **This wiki page assumes you are in the `Entity` setting in your GeckoLib blockbench model. Learn how to change this [here](https://github.com/bernie-g/geckolib/wiki/Getting-Started#creating-a-model)**
+
+# Item and Armor Rendering
+
+## Step 1: Prepare your model
+For that look at your model and think where you want the armor parts (leg L/R, boot L/R, body, head, Arm L/R) to be.
+For those bones you add a subbone to it which's name begins with "armor", without that it won't be detected by the system. Then you add exactly one cube (or more, but it only cares about the first cube in the bone). That cube defines the size of the armor for that armor bone, it will scale the armor part to match the size of the first cube.
+
+![](https://i.imgur.com/QjH4O3i.png)
+
+Standard sizes of armor / biped parts (XYZ): 
+- head (8/8/8)
+- leg / arm / boot: (4/12/4)
+- body: (8/12/4)
+
+The library will also rotate the armor to match the rotation of your armor bone, same with the position, your pivot points should fit to the vanilla pivot points for biped models.
+
+When you're done with your model, remember your armor bone names for Step 2.
+
+## Step 2: Setting up the render
+
+Then extend the [ExtendedGeoEntityRenderer](https://github.com/bernie-g/geckolib/blob/1.18/src/main/java/software/bernie/geckolib3/renderers/geo/ExtendedGeoEntityRenderer.java) and implement these methods:
+
+- [getArmorForBone()](https://github.com/bernie-g/geckolib/blob/1.18/src/main/java/software/bernie/example/client/renderer/entity/ExampleExtendedRendererEntityRenderer.java#L89) returns the armor Item Stack for the armor bone, e.g. for your head-armor-bone you want to return the Item Stack that is equipped on the head slot, the returned Item Stack doesn't have to be of an armor item, if that is the case it just won't render the armor
+- [getEquipmentSlotForArmorBone()](https://github.com/bernie-g/geckolib/blob/1.18/src/main/java/software/bernie/example/client/renderer/entity/ExampleExtendedRendererEntityRenderer.java#L113): returns the equipmentslot associated with the armor bone, e.g. for feet return FEET, for head return Head, etc
+- [getArmorPartForBone()](https://github.com/bernie-g/geckolib/blob/1.18/src/main/java/software/bernie/example/client/renderer/entity/ExampleExtendedRendererEntityRenderer.java#L139): returns the part of the biped model (the armor model) associated with the bone, for head return armorModel.head, arm L/R: armorMode.left/rightArm, etc
+- [getCameraTransformForItemAtBone()](https://github.com/bernie-g/geckolib/blob/1.18/src/main/java/software/bernie/example/client/renderer/entity/ExampleExtendedRendererEntityRenderer.java#L89): Used for item rendering, normally return NONE or ThirdPersonRightHand
+- [getHeldItemForBone()](https://github.com/bernie-g/geckolib/blob/1.18/src/main/java/software/bernie/example/client/renderer/entity/ExampleExtendedRendererEntityRenderer.java#L32): used to get the item associated with a bone, return null if the bone does not have an item (this applies to all bones)
+- [preRenderItem()](https://github.com/bernie-g/geckolib/blob/1.18/src/main/java/software/bernie/example/client/renderer/entity/ExampleExtendedRendererEntityRenderer.java#L57)/[postRenderItem()](https://github.com/bernie-g/geckolib/blob/1.18/src/main/java/software/bernie/example/client/renderer/entity/ExampleExtendedRendererEntityRenderer.java#L84): This is where you want to adjust positions/sclaes for a certain item
+- blocks: Not Yet Implemented; but pretty much the same as with items
+
+### For item/block rendering: I recommend adding a bone with exactly one cube with the size of 0/0/0, it will try to render a item at that bone's position, you'll need to fill out the getHeldItemForBone and getCameraTransformForItemAtBone methods for it to work
