@@ -4,7 +4,7 @@
 
 ## Step 1: Prepare your model
 For that look at your model and think where you want the armor parts (leg L/R, boot L/R, body, head, Arm L/R) to be.
-For those bones you add a subbone to it which's name begins with "armor", without that it won't be detected by the system. Then you add exactly one cube (or more, but it only cares about the first cube in the bone). That cube defines the size of the armor for that armor bone, it will scale the armor part to match the size of the first cube.
+For those bones you add a subbone to it which's name begins with "armor", without that it won't be detected by the system. Then you add exactly one cube (or more, but it only cares about the first cube in the bone). That cube defines the size of the Armor for that armor bone, it will scale the Armor part to match the size of the first cube and isn't constrained to the standard sizes.
 
 ![](https://i.imgur.com/QjH4O3i.png)
 
