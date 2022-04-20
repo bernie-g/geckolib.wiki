@@ -1,6 +1,19 @@
 # Installing the Library
 To install the actual geckolib library, insert this dependency snippet into your build.gradle. 
 
+## For Quilt use:
+
+**Quilt 1.18**
+
+```gradle
+repositories {
+        maven { url 'https://dl.cloudsmith.io/public/geckolib3/geckolib/maven/' }
+}
+dependencies {
+        modImplementation 'software.bernie.geckolib:geckolib-quilt-1.18:3.0.0'
+}
+```
+
 ## For Fabric use:
 
 **Fabric 1.16.5**
