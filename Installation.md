@@ -13,6 +13,7 @@ dependencies {
         modImplementation 'software.bernie.geckolib:geckolib-quilt-1.18:3.0.0'
 }
 ```
+Example: https://github.com/AzureDoom/MCDoom/blob/quilt1.18/build.gradle
 
 ## For Fabric use:
 
