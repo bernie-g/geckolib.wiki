@@ -39,7 +39,7 @@ If you'd like to help support us, feel free to donate to our [patreon](https://w
 Need a server to play with friends? Don't know how to setup one? Just rent an already configured server from BisectHosting!
 
 <p align="center">
-<a href="https://bisecthosting.com/gecko"><img src="https://www.bisecthosting.com/images/logos/dark_text@1538x500.png"></a>
+<a href="https://bisecthosting.com/gecko"><img src="https://www.bisecthosting.com/partners/custom-banners/41106f47-732c-4a02-b19d-cdc8c80c0b81.png"></a>
 </p>
 
 Click on the picture above, select plan(at least 4GB), and use my code gecko to get 25% off your first month and enjoy playing with your friends!
