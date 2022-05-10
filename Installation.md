@@ -130,22 +130,6 @@ Example: https://github.com/AzureDoom/MCDoom/blob/forge1.18/build.gradle
 **FAILURE**
 
 Do not put this in your buildscript section!
-    
-### Initializing GeckoLib
-
-**Important!**
-Since GeckoLib is no longer an actual mod but rather a plain old library, you'll have to do a tiny bit more work to get it started.
-    
-
-If you are using forge, simply put this line in your mod's constructor:
-
-```java   
-GeckoLib.initialize();
-```
-
-**Fabric:**
-
-For Fabric, you'll have to do this in your mod's main `onInitialize()` method.
 
 ## Installing the BB Plugin
 1. To install the plugin, start Blockbench and open file File menu in the top left corner.
