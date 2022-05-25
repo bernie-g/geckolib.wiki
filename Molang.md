@@ -149,6 +149,6 @@ anim_speed = query.anim_time / 2;
   
 </details>
 
-Read about what all these queries do on the [wiki](https://bedrock.dev/docs/stable/MoLang#List%20of%20Entity%20Queries).
+Read about what all these queries do on the [wiki](https://bedrock.dev/docs/1.17.0.0/1.17.30.4/Molang#Math%20Functions).
 
 If GeckoLib is missing a query that you need, ask us in the discord.
