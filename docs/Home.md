@@ -21,7 +21,7 @@ confidence.
 Please see the [Getting Started guide](https://github.com/bernie-g/geckolib/wiki/Getting-Started) for detailed installation instructions per modding framework.
 
 ## Documentation
-GeckoLib provides detailed documentation in the form of a [Wiki](https://github.com/bernie-g/geckolib/wiki/). GeckoLib is currently available for Forge 1.12, 1.15, 1.16, 1.17, 1.18 and Fabric 1.16, 1.17, 1.18.
+GeckoLib provides detailed documentation in the form of a [Wiki](https://github.com/bernie-g/geckolib/wiki/). GeckoLib is currently available for Forge 1.12/1.15/1.16/1.17/1.18, Fabric 1.16/1.17/1.18/1.19, and Quilt 1.18.
 
 ## Support
 If you have questions or need help getting up and running with questions, feel free to [join our discord](https://discord.gg/MNQcKxB)!
@@ -34,7 +34,7 @@ If you have questions or need help getting up and running with questions, feel f
 Pull requests are welcome. For major changes, please open an issue first to discuss what you would like to change.
 
 ## Sponsor Us
-If you'd like to help support us, feel free to donate to our [patreon](https://www.patreon.com/geckosmods). The patreon is also where we post major announcements about the future of GeckoLib. We post smaller announcements in our discord.
+If you'd like to help support us, feel free to donate to our [patreon](https://www.patreon.com/geckosmods). 
 
 Need a server to play with friends? Don't know how to setup one? Just rent an already configured server from BisectHosting!
 
