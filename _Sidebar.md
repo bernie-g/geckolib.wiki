@@ -22,6 +22,7 @@
 - [Custom Model Providers](https://github.com/bernie-g/geckolib/wiki/Custom-Model-Providers)
 - [Miscellaneous Topics](https://github.com/bernie-g/geckolib/wiki/Miscellaneous)
 - [Upgrading from Geckolib 2.0](https://github.com/bernie-g/geckolib/wiki/Upgrading)
+- [Upgrading from Geckolib 3.0 to 3.1](https://github.com/bernie-g/geckolib/wiki/Geckolib-3.1.0-Changes)
 - [Examples](https://github.com/bernie-g/geckolib/wiki/Examples)
 - [Shadowing](https://github.com/bernie-g/geckolib/wiki/Shadowing)
 - [FAQs](https://github.com/bernie-g/geckolib/wiki/FAQ)
