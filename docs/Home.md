@@ -1,4 +1,8 @@
 ![geckolib](https://i.imgur.com/aVpTA3m.png)
+<p align="center">
+<a href="https://discord.gg/rVVRg8T"><img src="https://img.shields.io/discord/730912704776110121?color=green&label=Discord&logo=Discord&logoColor=green&style=for-the-badge"></a>
+<a href="https://www.patreon.com/geckosmods"><img src="https://img.shields.io/endpoint.svg?url=https://shieldsio-patreon.vercel.app/api?username=geckosmods&type=patrons&style=for-the-badge&color=green&logoColor=green"></a>
+</p>
 
 **GeckoLib is an animation engine for Minecraft Mods, with support for complex 3D keyframe-based animations, 30+ easings, concurrent animation support, sound and particle keyframes, event keyframes, and more. Available for Forge, Fabric and Quilt.**
 
@@ -25,10 +29,6 @@ GeckoLib provides detailed documentation in the form of a [Wiki](https://github.
 
 ## Support
 If you have questions or need help getting up and running with questions, feel free to [join our discord](https://discord.gg/MNQcKxB)!
-
-<p align="center">
-<a href="https://discord.gg/MNQcKxB"><img src="https://discord.com/api/guilds/730912704776110121/widget.png?style=banner3"></a>
-</p>
 
 ## Contributing
 Pull requests are welcome. For major changes, please open an issue first to discuss what you would like to change.
