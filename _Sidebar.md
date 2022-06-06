@@ -6,7 +6,6 @@
 <summary>Geckolib 3</summary>
 
 - [Installation](https://github.com/bernie-g/geckolib/wiki/Installation)
-  - [Installation-Architectury](https://github.com/bernie-g/geckolib/wiki/Architectury)
 - [Getting Started](https://github.com/bernie-g/geckolib/wiki/Getting-Started)
 - [Models](https://github.com/bernie-g/geckolib/wiki/Models)
   - [Item/Armor Rendering](https://github.com/bernie-g/geckolib/wiki/Item-Armor-Rendering)
@@ -33,7 +32,7 @@
 <summary>Geckolib 4</summary>
 
 - **TBD**
-- [Upgrading from Geckolib 3.0](https://github.com/bernie-g/geckolib/wiki/Upgrading4.0)
+- [Upgrading from Geckolib 3.1](https://github.com/bernie-g/geckolib/wiki/Upgrading4.0)
 
 </details>
 
