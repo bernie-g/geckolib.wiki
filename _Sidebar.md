@@ -32,7 +32,7 @@
 <summary>Geckolib 4</summary>
 
 - **TBD**
-- [Upgrading from Geckolib 3.1](https://github.com/bernie-g/geckolib/wiki/Upgrading4.0)
+- [Upgrading from Geckolib 3.1](https://github.com/bernie-g/geckolib/wiki/Upgrading-to-Geckolib-4.0)
 
 </details>
 
