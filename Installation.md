@@ -63,7 +63,7 @@ dependencies {
         modImplementation 'software.bernie.geckolib:geckolib-fabric-1.19:3.1.0'
 }
 ```
-Example: https://github.com/AzureDoom/MCDoom/blob/fabric1.18/build.gradle
+Example: https://github.com/AzureDoom/MCDoom/blob/fabric1.19/build.gradle
 
 ## For Forge use:
     
@@ -137,7 +137,7 @@ dependencies{
         implementation fg.deobf('software.bernie.geckolib:geckolib-forge-1.19:3.1.0')
 }
 ```
-Example: https://github.com/AzureDoom/MCDoom/blob/forge1.18/build.gradle
+Example: https://github.com/AzureDoom/MCDoom/blob/forge1.19/build.gradle
 
 **FAILURE**
 
