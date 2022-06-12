@@ -15,6 +15,18 @@ dependencies {
 ```
 Example: https://github.com/AzureDoom/MCDoom/blob/quilt1.18/build.gradle
 
+**Quilt 1.19**
+
+```gradle
+repositories {
+        maven { url 'https://dl.cloudsmith.io/public/geckolib3/geckolib/maven/' }
+}
+dependencies {
+        modImplementation 'software.bernie.geckolib:geckolib-quilt-1.19:3.1.0'
+}
+```
+Example: TBD, see 1.18 
+
 ## For Fabric use:
 
 **Fabric 1.16.5**
