@@ -87,13 +87,17 @@ Out of all the GeoRenderers, `GeoArmorRenderer` requires the most work. After yo
 ```
     
 ### Registering the Armor Renderer
+As of changes to how armor rendering works it is now required to register a supplier and not an instance of a armor renderer.
+However, you can still use the registration using an instance. For this to work the armor renderer class **must** feature a constructor without any arguments, otherwise it won't work.
+
+This registration change only affects forge causet he bug did not exist for fabric.
 
 **Forge 1.18.1**
 
 ```java
     @SubscribeEvent
     public static void registerRenderers(final EntityRenderersEvent.AddLayers event) {
-        GeoArmorRenderer.registerArmorRenderer(PotatoArmorItem.class, new PotatoArmorRenderer());
+        GeoArmorRenderer.registerArmorRenderer(PotatoArmorItem.class, () -> new PotatoArmorRenderer());
     }
 ```
 
