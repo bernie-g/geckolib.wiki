@@ -65,7 +65,7 @@ dependencies {
 ```
 Example: https://github.com/AzureDoom/MCDoom/blob/fabric1.18/build.gradle
 
-**Fabric 1.19 Snapshot**
+**Fabric 1.19**
 
 ```gradle
 repositories {
