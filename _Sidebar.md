@@ -19,7 +19,7 @@
 - [Molang](https://github.com/bernie-g/geckolib/wiki/Molang)
 - [The Bedrock Renderer](https://github.com/bernie-g/geckolib/wiki/Bedrock-Renderer)
 - [Custom Model Providers](https://github.com/bernie-g/geckolib/wiki/Custom-Model-Providers)
-- [Emissive layers](https://github.com/bernie-g/geckolib/wiki/Emissive-Textures-Glow-Layer)
+- [Emissive/Glow Layers](https://github.com/bernie-g/geckolib/wiki/Emissive-Textures-Glow-Layer)
 - [Miscellaneous Topics](https://github.com/bernie-g/geckolib/wiki/Miscellaneous)
 - [GeoAbstractTexture](https://github.com/bernie-g/geckolib/wiki/GeoAbstractTexture)
 - [AbstractLayerGeo](https://github.com/bernie-g/geckolib/wiki/AbstractLayerGeo)
