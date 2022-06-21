@@ -1,7 +1,7 @@
 Geckolib provides automatic glowing textures by using a built in renderlayer. For this to work the texture needs to be prepared
 
 # Render Layer
-The render layer for this is called [LayerGlowingAreasGoe](https://github.com/bernie-g/geckolib/blob/1.16/src/main/java/software/bernie/geckolib3/renderers/geo/layer/LayerGlowingAreasGeo.java). It takes in your renderer instance, a supplier that returns the current texture and another supplier that returns the current model id and additionally a function that returns the rendertype to use to render the glowing texture. The input parameter for that function is the id of the generated glowing texture.
+The render layer for this is called [LayerGlowingAreasGeo](https://github.com/bernie-g/geckolib/blob/1.16/src/main/java/software/bernie/geckolib3/renderers/geo/layer/LayerGlowingAreasGeo.java). It takes in your renderer instance, a supplier that returns the current texture and another supplier that returns the current model id and additionally a function that returns the rendertype to use to render the glowing texture. The input parameter for that function is the id of the generated glowing texture.
 
 To use the standard glowing texture you'd put in `RenderType::eyes` for the rendertype function.
 
