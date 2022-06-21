@@ -21,6 +21,7 @@
 - [Custom Model Providers](https://github.com/bernie-g/geckolib/wiki/Custom-Model-Providers)
 - [Emissive layers](https://github.com/bernie-g/geckolib/wiki/Emissive-textures---Glow-layer)
 - [Miscellaneous Topics](https://github.com/bernie-g/geckolib/wiki/Miscellaneous)
+- [GeoAbstractTexture](https://github.com/bernie-g/geckolib/wiki/GeoAbstractTexture)
 - [Upgrading from Geckolib 2.0](https://github.com/bernie-g/geckolib/wiki/Upgrading)
 - [Upgrading from Geckolib 3.0 to 3.1](https://github.com/bernie-g/geckolib/wiki/Geckolib-3.1.0-Changes)
 - [Examples](https://github.com/bernie-g/geckolib/wiki/Examples)
