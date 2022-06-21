@@ -11,7 +11,7 @@ Example usage: TBD
 The glowing texture automatically gets generated. For that to work the texture needs a .mceta file. In that file one needs to include a "glowsections" section. That section contains all areas that glow. Each area is defined by two corners. The coordinates are defined like pixel coordiantes, 0/0 defines the top left corner.
 
 Example mcmeta file content for a standard biped texture:
-`
+```json
 {
   "glowsections": {
     "sections": [
@@ -30,7 +30,7 @@ Example mcmeta file content for a standard biped texture:
 	]
   }
 }
-`
+```
 
 A mcmeta file can be edited with any text editor. It must be named exactly the same as the texture file it belongs to. 
 For example for the texture "zombie.png", the accompanying mcmeta file would be named "zombie.png.mcmeta".
