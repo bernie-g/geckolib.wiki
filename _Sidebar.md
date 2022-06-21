@@ -19,6 +19,7 @@
 - [Molang](https://github.com/bernie-g/geckolib/wiki/Molang)
 - [The Bedrock Renderer](https://github.com/bernie-g/geckolib/wiki/Bedrock-Renderer)
 - [Custom Model Providers](https://github.com/bernie-g/geckolib/wiki/Custom-Model-Providers)
+- [Emissive layers](https://github.com/bernie-g/geckolib/wiki/Emissive-textures---Glow-layer)
 - [Miscellaneous Topics](https://github.com/bernie-g/geckolib/wiki/Miscellaneous)
 - [Upgrading from Geckolib 2.0](https://github.com/bernie-g/geckolib/wiki/Upgrading)
 - [Upgrading from Geckolib 3.0 to 3.1](https://github.com/bernie-g/geckolib/wiki/Geckolib-3.1.0-Changes)
