@@ -16,6 +16,7 @@ Standard sizes of armor / biped parts (XYZ):
 The library will also rotate the armor to match the rotation of your armor bone, same with the position, your pivot points should fit to the vanilla pivot points for biped models.
 
 When you're done with your model, remember your armor bone names for Step 2.
+
 Also keep in mind that items or blocks **can't** be rendered on armor bones, so make sure your item/block bones won't be considered as armor bones, by default a armor bone is a bone which's name starts with "armor". For convenience name your item bones something like "itemHandRight" and your block bones like "blockHandRight".
 
 ## Step 2: Setting up the render
