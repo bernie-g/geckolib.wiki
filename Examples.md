@@ -20,7 +20,7 @@ The [`PotatoArmorItem`](https://github.com/bernie-g/geckolib/blob/1.18/src/main/
 ## Replaced Entities
 The only replaced entity example is the [`ReplacedCreeperEntity`](https://github.com/bernie-g/geckolib/blob/1.18/src/main/java/software/bernie/example/entity/ReplacedCreeperEntity.java), which is self-explanatory.
 
-#Disabling the examples
+# Disabling the examples
 The examples only appear in the development environment. They can be disabled though.
 
 To disable them simply put the following line underneath `Geckolib.initialize()` in your mod's constructor:
