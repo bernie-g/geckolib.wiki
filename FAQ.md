@@ -17,5 +17,25 @@ If you get this crash, make sure you're actually registering your entity rendere
 
 If you've done this for your entity and you're still getting this crash, try removing any `@OnlyIn`'s or `@SideOnly`'s above your method.
 
+## How can i make attack animations?
+Simply sync data to the client whenever your entity attacks. You can do that using custom packets or SyncedData.
+The important point is that attack and ai logic runs on the server. Geckolib animations and the predicates run on the client.
+
+For an example please look at how the ghast works. The ghast changes it's texture whenever it attacks. The same logic applies to running attack animations.
+
+## Custom hitboxes
+Hitboxes are **not** covered by geckolib. Hitboxes are handled on the server, not on the client.
+To make your mob's hitbox match the model: You can't do that.
+
+The reasons? Well, simply put the hitboxes are limited to axis aligned cubes (only the height and width (depth is the same as width) can be changed and the box can not be rotated).
+
+Also the hitbox doesn't really need to 100% match the model, pretty much all minecraft hitboxes are bigger than the actual model.
+To make a hitbox that consists of more than just one cube you'll need to make a multipart entity. Basically your entity will consists of a "parent" (the actual entity) and a collection of additional hitbox entities that define the rest of the hitbox as multiple smaller parts. The collision box is handled by the parent here. 
+
+On how to do this please ask on servers like mmd, or the modloader discords. **DON'T** ask for this on the geckolib discord.
+Again, this is not geckolib related at all!
+Example: [Chocolate Quest - Exterminator boss (1.16.5)](https://github.com/TeamChocoQuest/ChocolateQuestRepoured/blob/master/src/main/java/team/cqr/cqrepoured/entity/boss/exterminator/EntityCQRExterminator.java)
+
+
 
 If you still have problems, feel free to ask in our [discord](https://discord.com/invite/MNQcKxB) or make a Github issue.
