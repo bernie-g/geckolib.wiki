@@ -17,14 +17,13 @@ If you get this crash, make sure you're actually registering your entity rendere
 
 If you've done this for your entity and you're still getting this crash, try removing any `@OnlyIn`'s or `@SideOnly`'s above your method.
 
+If you still have problems, feel free to ask in our [discord](https://discord.com/invite/MNQcKxB) or make a Github issue.
+
 ## How can i make attack animations?
 Simply sync data to the client whenever your entity attacks. You can do that using custom packets or SyncedData.
 The important point is that attack and ai logic runs on the server. Geckolib animations and the predicates run on the client.
 
 For an example please look at how the ghast works. The ghast changes it's texture whenever it attacks. The same logic applies to running attack animations.
-
-
-If you still have problems, feel free to ask in our [discord](https://discord.com/invite/MNQcKxB) or make a Github issue.
 
 ## Custom hitboxes
 Hitboxes are **not** covered by geckolib. Hitboxes are handled on the server, not on the client.
