@@ -23,6 +23,9 @@ The important point is that attack and ai logic runs on the server. Geckolib ani
 
 For an example please look at how the ghast works. The ghast changes it's texture whenever it attacks. The same logic applies to running attack animations.
 
+
+If you still have problems, feel free to ask in our [discord](https://discord.com/invite/MNQcKxB) or make a Github issue.
+
 ## Custom hitboxes
 Hitboxes are **not** covered by geckolib. Hitboxes are handled on the server, not on the client.
 To make your mob's hitbox match the model: You can't do that.
@@ -35,7 +38,3 @@ To make a hitbox that consists of more than just one cube you'll need to make a 
 On how to do this please ask on servers like mmd, or the modloader discords. **DON'T** ask for this on the geckolib discord.
 Again, this is not geckolib related at all!
 Example: [Chocolate Quest - Exterminator boss (1.16.5)](https://github.com/TeamChocoQuest/ChocolateQuestRepoured/blob/master/src/main/java/team/cqr/cqrepoured/entity/boss/exterminator/EntityCQRExterminator.java)
-
-
-
-If you still have problems, feel free to ask in our [discord](https://discord.com/invite/MNQcKxB) or make a Github issue.
