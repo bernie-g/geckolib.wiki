@@ -1,3 +1,5 @@
+## Thank you to Kaupenjoe for their amazing tutorials on Geckolib! 
+
 # Entities 
 [![IMAGE ALT TEXT](http://img.youtube.com/vi/-TrAz-zJsh8/0.jpg)](http://www.youtube.com/watch?v=-TrAz-zJsh8 "Video Title")
 [![IMAGE ALT TEXT](http://img.youtube.com/vi/KXDXnkv7ZFM/0.jpg)](http://www.youtube.com/watch?v=KXDXnkv7ZFM "Video Title")
