@@ -86,7 +86,7 @@ repositories{
         maven { url 'https://dl.cloudsmith.io/public/geckolib3/geckolib/maven/' }
 }
 dependencies{
-        implementation fg.deobf('software.bernie.geckolib:geckolib-forge-1.12.2:3.0.29')
+        implementation fg.deobf('software.bernie.geckolib:geckolib-forge-1.12.2:3.0.30')
 }
 ```
 Example: https://github.com/TeamChocoQuest/ChocolateQuestRepoured/blob/1.12.2/build.gradle
