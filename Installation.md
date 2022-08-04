@@ -29,7 +29,7 @@ Example: TBD, see 1.18
 
 ## For Fabric use:
 
-**Fabric 1.16.5**
+**Fabric 1.16.5 UNSUPPORTED**
 
 ```gradle
 repositories {
@@ -79,7 +79,7 @@ Example: https://github.com/AzureDoom/MCDoom/blob/fabric1.19/build.gradle
 
 ## For Forge use:
     
-**Forge 1.12.2 CORE CHANGES ONLY**
+**Forge 1.12.2 UNSUPPORTED**
 
 ```gradle
 repositories{
@@ -103,7 +103,7 @@ dependencies{
 ```
 Example: TBD
 
-**Forge 1.16.5**
+**Forge 1.16.5 UNSUPPORTED**
 
 ```gradle
 repositories {
