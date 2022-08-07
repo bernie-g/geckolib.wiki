@@ -15,14 +15,14 @@ dependencies {
 ```
 Example: https://github.com/AzureDoom/MCDoom/blob/quilt1.18/build.gradle
 
-**Quilt 1.19.1**
+**Quilt 1.19.1/2**
 
 ```gradle
 repositories {
         maven { url 'https://dl.cloudsmith.io/public/geckolib3/geckolib/maven/' }
 }
 dependencies {
-        modImplementation 'software.bernie.geckolib:geckolib-quilt-1.19:3.1.11'
+        modImplementation 'software.bernie.geckolib:geckolib-quilt-1.19:3.1.12'
 }
 ```
 Example: TBD, see 1.18 
@@ -65,14 +65,14 @@ dependencies {
 ```
 Example: https://github.com/AzureDoom/MCDoom/blob/fabric1.18/build.gradle
 
-**Fabric 1.19.1**
+**Fabric 1.19.1/2**
 
 ```gradle
 repositories {
         maven { url 'https://dl.cloudsmith.io/public/geckolib3/geckolib/maven/' }
 }
 dependencies {
-        modImplementation 'software.bernie.geckolib:geckolib-fabric-1.19:3.1.11'
+        modImplementation 'software.bernie.geckolib:geckolib-fabric-1.19:3.1.12'
 }
 ```
 Example: https://github.com/AzureDoom/MCDoom/blob/fabric1.19/build.gradle
@@ -139,7 +139,7 @@ dependencies{
 ```
 Example: https://github.com/AzureDoom/MCDoom/blob/forge1.18/build.gradle
 
-**Forge 1.19.1**
+**Forge 1.19.1/2**
 
 ```gradle
 repositories{
