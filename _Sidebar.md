@@ -20,7 +20,6 @@
 - [Miscellaneous Topics](https://github.com/bernie-g/geckolib/wiki/Miscellaneous)
 - [GeoAbstractTexture](https://github.com/bernie-g/geckolib/wiki/GeoAbstractTexture)
 - [AbstractLayerGeo](https://github.com/bernie-g/geckolib/wiki/AbstractLayerGeo)
-- [Upgrading from Geckolib 2.0](https://github.com/bernie-g/geckolib/wiki/Upgrading)
 - [Upgrading from Geckolib 3.0 to 3.1](https://github.com/bernie-g/geckolib/wiki/Geckolib-3.1.0-Changes)
 - [Examples](https://github.com/bernie-g/geckolib/wiki/Examples)
 - [Shadowing](https://github.com/bernie-g/geckolib/wiki/Shadowing)
