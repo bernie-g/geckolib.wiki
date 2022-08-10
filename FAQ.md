@@ -31,6 +31,10 @@ Forge: https://github.com/AzureDoom/MCDoom/blob/forge1.18/src/main/java/mod/azur
 
 Fabric: https://github.com/AzureDoom/MCDoom/blob/fabric1.18/src/main/java/mod/azure/doom/entity/ai/goal/DemonAttackGoal.java#L60
 
+## I can't find ExtendedGeoEntityRenderer on 1.12.2 (or any other unsupported version)!?!?
+The version you are using is no longer supported. It will no longer receive any updates.
+Either backport the features on your own or recreate your own version.
+
 ## Custom hitboxes
 Hitboxes are **not** covered by Geckolib. Hitboxes are handled on the server, not on the client.
 To make your mob's hitbox match the model: You can't do that.
