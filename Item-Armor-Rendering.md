@@ -33,3 +33,8 @@ Then extend the [ExtendedGeoEntityRenderer](https://github.com/bernie-g/geckolib
 - [preRenderBlock()](https://github.com/bernie-g/geckolib/blob/1.18/src/main/java/software/bernie/example/client/renderer/entity/ExampleExtendedRendererEntityRenderer.java#L171)/[postRenderBlock()](https://github.com/bernie-g/geckolib/blob/1.18/src/main/java/software/bernie/example/client/renderer/entity/ExampleExtendedRendererEntityRenderer.java#L176): same as pre/postRenderItem but for blocks
 
 ### For item/block rendering: I recommend adding a bone with exactly one cube with the size of 0/0/0, it will try to render a item at that bone's position, you'll need to fill out the getHeldItemForBone and getCameraTransformForItemAtBone methods for it to work
+
+## Arm pivot points
+For standard biped arms the pivot has to be located on the arms inner side (the side next to the body).
+For the standard sized arm (12 units long on the y axis) the pivot has to be moved 2 units down from the top plane of the arm bone.
+For arms that are any other size on the y axis it needs to be moved 2*(<your arm's y length>/12) units down.
