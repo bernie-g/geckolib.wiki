@@ -19,6 +19,12 @@ If you've done this for your entity and you're still getting this crash, try rem
 
 If you still have problems, feel free to ask in our [discord](https://discord.com/invite/MNQcKxB) or make a Github issue.
 
+## How can i make player animations / custom player model / player replacer?
+At first: Geckolib is **NOT** a dedicated player animation library.
+If you want player animations please really think about it if it is absolutely necessary. Player animations in general are pretty good at breaking other mod's rendering, they should be avoided if possible.
+The less-breaking approach would be to not use geckolib for that task and instead one should use mixins to manipulate the player model and renderer.
+For a geckolib solution you can look at this repository: https://github.com/KosmX/fabricPlayerAnimation
+
 ## How can I make attack animations?
 Simply sync data to the client whenever your entity attacks. You can do that using custom packets or SyncedData.
 The important point is that attack and AI logic runs on the server. Geckolib animations and the predicates run on the client.
