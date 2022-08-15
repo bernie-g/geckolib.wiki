@@ -23,6 +23,9 @@ If you still have problems, feel free to ask in our [discord](https://discord.co
 At first: Geckolib is **NOT** a dedicated player animation library.
 If you want player animations, please look into [playerAnimator](https://github.com/KosmX/minecraftPlayerAnimator), which is built just for this use and is used in mods such as [Better Combat](https://www.curseforge.com/minecraft/mc-mods/better-combat-by-daedelus) and [Emotecraft](https://www.curseforge.com/minecraft/mc-mods/emotecraft).
 
+
+See the discord for it here!: [![Discord](https://img.shields.io/discord/737216980095991838?color=blue&label=Discord&logo=Discord&logoColor=blue&style=for-the-badge)](https://discord.gg/x22jkxRpsD)
+
 ## How can I make attack animations?
 Sync data to the client whenever your entity attacks. You can do that using custom packets or SyncedData.
 The critical point is that attack and AI logic runs on the server. Geckolib animations and the predicates run on the client.
