@@ -1,13 +1,13 @@
 # Effect Keyframes
-GeckoLib supports more than just model animation. You can add sound keyframes to trigger sounds at specific points in an animation, particles to display effects, and custom instruction keyframes to add your own custom event data to animations.
+GeckoLib supports more than just model animation. You can add sound keyframes to trigger sounds at specific points in an animation, particles to display effects, and custom instruction keyframes to add your custom event data to animations.
 
 To enable this feature in BlockBench, click **Animation -> Animate Effects**. You'll see a new animation panel pop up in the animator. From here, you can add global keyframes to your model.
 
 ## Sound Keyframes
-GeckoLib no longer handles sounds automatically. You have to subscribe to the sound listener using `AnimationController#registerSoundListener()` play the soundevent yourself. You can see an example of a sound listener in [the Jack in the Box item.](https://github.com/bernie-g/geckolib/blob/1.16/src/main/java/software/bernie/example/item/JackInTheBoxItem.java#L54)
+GeckoLib no longer handles sounds automatic. You must subscribe to the sound listener using `AnimationController#registerSoundListener()` to play the sound event yourself. You can see an example of a sound listener in [the Jack in the Box item.](https://github.com/bernie-g/geckolib/blob/1.16/src/main/java/software/bernie/example/item/JackInTheBoxItem.java#L54)
 
 ## Particle Keyframes 
-GeckoLib doesn't do any extra work for particles. However, you can still subscribe to the particle listener and do your own particle rendering if you'd like. This process is exactly the same as for sound keyframes. (If you actually use this feature and do something cool with it I'd love to see it in action). 
+GeckoLib doesn't do any extra work for particles. However, you can still subscribe to the particle listener and do your particle rendering if you'd like. This process is precisely the same as for sound keyframes. (If you use this feature and do something cool with it, I'd love to see it in action). 
 
 ## Custom Instruction Keyframes
-Custom instructions are useful for non-sound and non-particle things you want to do to your entity at a specific time in your keyframe. This can be anything, from rendering a hat, to sending a chat message. You can see an example of a sound listener in [the Example Bat Entity.](https://github.com/bernie-g/geckolib/blob/1.18/src/main/java/software/bernie/example/entity/GeoExampleEntity.java#L37)
+Custom instructions are helpful for non-sound and non-particle things you want to do to your entity at a specific time in your keyframe. This can be anything, from rendering a hat to sending a chat message. You can see an example of a sound listener in [the Example Bat Entity.](https://github.com/bernie-g/geckolib/blob/1.18/src/main/java/software/bernie/example/entity/GeoExampleEntity.java#L37)
