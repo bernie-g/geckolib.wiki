@@ -4,26 +4,29 @@
 
 - [Installation](https://github.com/bernie-g/geckolib/wiki/Installation)
 - [Getting Started](https://github.com/bernie-g/geckolib/wiki/Getting-Started)
-- [Models](https://github.com/bernie-g/geckolib/wiki/Models)
-  - [Item/Armor Rendering](https://github.com/bernie-g/geckolib/wiki/Item-Armor-Rendering)
-- Animation Types
+- Basic
+  - [Models](https://github.com/bernie-g/geckolib/wiki/Models)
   - [Entity Animations](https://github.com/bernie-g/geckolib/wiki/Entity-Animations)
   - [Block Animations](https://github.com/bernie-g/geckolib/wiki/Block-Animations)
   - [Item Animations](https://github.com/bernie-g/geckolib/wiki/Item-Animations)
   - [Armor Animations](https://github.com/bernie-g/geckolib/wiki/Armor-Animations)
-- [Animation Basics](https://github.com/bernie-g/geckolib/wiki/Animation-Basics)
-- [Effect Keyframes](https://github.com/bernie-g/geckolib/wiki/Effect-Keyframes)
-- [Molang](https://github.com/bernie-g/geckolib/wiki/Molang)
-- [The Bedrock Renderer](https://github.com/bernie-g/geckolib/wiki/Bedrock-Renderer)
-- [Custom Model Providers](https://github.com/bernie-g/geckolib/wiki/Custom-Model-Providers)
-- [Emissive/Glow Layers](https://github.com/bernie-g/geckolib/wiki/Emissive-Textures-Glow-Layer)
-- [Miscellaneous Topics](https://github.com/bernie-g/geckolib/wiki/Miscellaneous)
-- [GeoAbstractTexture](https://github.com/bernie-g/geckolib/wiki/GeoAbstractTexture)
-- [AbstractLayerGeo](https://github.com/bernie-g/geckolib/wiki/AbstractLayerGeo)
+  - [Animation Basics](https://github.com/bernie-g/geckolib/wiki/Animation-Basics)
+  - [Examples](https://github.com/bernie-g/geckolib/wiki/Examples)
+- Advanced
+  - [Item/Armor Rendering](https://github.com/bernie-g/geckolib/wiki/Item-Armor-Rendering)
+  - [Effect Keyframes](https://github.com/bernie-g/geckolib/wiki/Effect-Keyframes)
+  - [Molang](https://github.com/bernie-g/geckolib/wiki/Molang)
+  - [Shadowing](https://github.com/bernie-g/geckolib/wiki/Shadowing)
+- Miscellaneous
+  - [Miscellaneous Topics](https://github.com/bernie-g/geckolib/wiki/Miscellaneous)
+  - [FAQs](https://github.com/bernie-g/geckolib/wiki/FAQ)
+- Various Build-in Features
+  - [The Bedrock Renderer](https://github.com/bernie-g/geckolib/wiki/Bedrock-Renderer)
+  - [Custom Model Providers](https://github.com/bernie-g/geckolib/wiki/Custom-Model-Providers)
+  - [Emissive/Glow Layers](https://github.com/bernie-g/geckolib/wiki/Emissive-Textures-Glow-Layer)
+  - [GeoAbstractTexture](https://github.com/bernie-g/geckolib/wiki/GeoAbstractTexture)
+  - [AbstractLayerGeo](https://github.com/bernie-g/geckolib/wiki/AbstractLayerGeo)
 - [Upgrading from Geckolib 3.0 to 3.1](https://github.com/bernie-g/geckolib/wiki/Geckolib-3.1.0-Changes)
-- [Examples](https://github.com/bernie-g/geckolib/wiki/Examples)
-- [Shadowing](https://github.com/bernie-g/geckolib/wiki/Shadowing)
-- [FAQs](https://github.com/bernie-g/geckolib/wiki/FAQ)
 
 ### [Mods That Use Geckolib](https://github.com/bernie-g/geckolib/wiki/Geckolib-Powered-Mods)
 
