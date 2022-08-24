@@ -1,6 +1,10 @@
 # Getting Started
 **This wiki presumes a basic understanding of Java, Minecraft, and Forge or Fabric. You'll need to understand how to register objects, read the Minecraft source code, and debug issues on your own. If you don't have these, consider watching [McJty's](https://wiki.mcjty.eu/modding/index.php?title=YouTube-Tutorials) tutorials.**
 
+## Video Guide
+
+[![IMAGE ALT TEXT](http://img.youtube.com/vi/VlUwLXkwb2c/0.jpg)](http://www.youtube.com/watch?v=VlUwLXkwb2c "Video Title")
+
 ## Creating a Model
 To create a new GeckoLib Model, go to `File` -> `New` -> `GeckoLib Animated Model`
 
