@@ -1,5 +1,9 @@
 # **This wiki page assumes you are in the `Block/Item` setting in your GeckoLib blockbench model. Learn how to change this [here](https://github.com/bernie-g/geckolib/wiki/Getting-Started#creating-a-model)**
 
+## Video Guides
+<a href="http://www.youtube.com/watch?v=E_M_wRHATdY"><img src="http://img.youtube.com/vi/E_M_wRHATdY/0.jpg" width="240"></a>
+<a href="http://www.youtube.com/watch?v=JlXMXE_qwgY"><img src="http://img.youtube.com/vi/JlXMXE_qwgY/0.jpg" width="240"></a>
+    
 # Item Animations
 Item animations in GeckoLib are a bit tricky. Unlike Entities and TileEntities, Items are effectively singletons. The non-singleton wrapper object for Items is `ItemStack`s, but unfortunately we don't have much control over this. Therefore, pay close attention to how GeckoLib handles item differentiation, unless you want all your items animating at the same time.
 
