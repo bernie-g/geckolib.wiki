@@ -1,8 +1,8 @@
 # **This wiki page assumes you are in the `Entity` setting in your GeckoLib blockbench model. Learn how to change this [here](https://github.com/bernie-g/geckolib/wiki/Getting-Started#creating-a-model)**
 
 ## Video Guides
-[![IMAGE ALT TEXT](http://img.youtube.com/vi/-TrAz-zJsh8/0.jpg)](http://www.youtube.com/watch?v=-TrAz-zJsh8 "Video Title")
-[![IMAGE ALT TEXT](http://img.youtube.com/vi/KXDXnkv7ZFM/0.jpg)](http://www.youtube.com/watch?v=KXDXnkv7ZFM "Video Title")
+<a href="http://www.youtube.com/watch?v=-TrAz-zJsh8"><img src="http://img.youtube.com/vi/-TrAz-zJsh8/0.jpg" alt="Video Title" style="width:480px;height:360px;"></a>
+<a href="http://www.youtube.com/watch?v=KXDXnkv7ZFM"><img src="http://img.youtube.com/vi/KXDXnkv7ZFM/0.jpg" alt="Video Title" style="width:480px;height:360px;"></a>
 
 # Entity Animations
 In order to create an entity with GeckoLib you need to do several things.
