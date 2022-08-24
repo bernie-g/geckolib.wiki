@@ -1,7 +1,7 @@
 # Getting Started
 **This wiki presumes a basic understanding of Java, Minecraft, and Forge or Fabric. You'll need to understand how to register objects, read the Minecraft source code, and debug issues on your own. If you don't have these, consider watching [McJty's](https://wiki.mcjty.eu/modding/index.php?title=YouTube-Tutorials) tutorials.**
 
-## Video Guide
+## Video Guides
 <a href="http://www.youtube.com/watch?v=VlUwLXkwb2c"><img src="http://img.youtube.com/vi/VlUwLXkwb2c/0.jpg" width="240"></a>
 
 ## Creating a Model
