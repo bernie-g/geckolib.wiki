@@ -1,4 +1,8 @@
 # **This wiki page assumes you are in the `Block/Item` setting in your GeckoLib blockbench model. Learn how to change this [here](https://github.com/bernie-g/geckolib/wiki/Getting-Started#creating-a-model)**
+
+## Video Guides
+<a href="http://www.youtube.com/watch?v=EpGenTQthvY"><img src="http://img.youtube.com/vi/EpGenTQthvY/0.jpg" width="240"></a>
+<a href="http://www.youtube.com/watch?v=s9r4PrcmWI8"><img src="http://img.youtube.com/vi/s9r4PrcmWI8/0.jpg" width="240"></a>
     
 # Block Animations
 Blocks can only be animated with GeckoLib if they have a `TileEntity` (or `BlockEntity` in Yarn).
