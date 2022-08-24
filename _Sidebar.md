@@ -24,7 +24,6 @@
 - [Examples](https://github.com/bernie-g/geckolib/wiki/Examples)
 - [Shadowing](https://github.com/bernie-g/geckolib/wiki/Shadowing)
 - [FAQs](https://github.com/bernie-g/geckolib/wiki/FAQ)
-- [Video Guides](https://github.com/bernie-g/geckolib/wiki/Video-Guides)
 
 ### [Mods That Use Geckolib](https://github.com/bernie-g/geckolib/wiki/Geckolib-Powered-Mods)
 
