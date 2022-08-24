@@ -1,5 +1,9 @@
 # **This wiki page assumes you are in the `Armor` setting in your GeckoLib blockbench model. Learn how to change this [here](https://github.com/bernie-g/geckolib/wiki/Getting-Started#creating-a-model). This model type is special in the fact that it generates an armor template for you automatically. Please do not rename any of the default included bones unless you really need to.**
-    
+  
+## Video Guides
+<a href="http://www.youtube.com/watch?v=aYHkKm4As6Y"><img src="http://img.youtube.com/vi/aYHkKm4As6Y/0.jpg" width="240"></a>
+<a href="http://www.youtube.com/watch?v=sKYxOSiINuw"><img src="http://img.youtube.com/vi/sKYxOSiINuw/0.jpg" width="240"></a>
+      
 # Armor Animations
 To create animated armor you must first create an Item that extends `GeoArmorItem` and implements [`IAnimatable`](https://github.com/bernie-g/geckolib-core/blob/master/src/main/java/software/bernie/geckolib/core/IAnimatable.java)
 
