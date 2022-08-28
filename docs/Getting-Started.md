@@ -3,6 +3,7 @@
 
 ## Video Guides
 <a href="http://www.youtube.com/watch?v=VlUwLXkwb2c"><img src="http://img.youtube.com/vi/VlUwLXkwb2c/0.jpg" width="240"></a>
+<a href="http://www.youtube.com/watch?v=lR4Mhd90Wj4"><img src="http://img.youtube.com/vi/lR4Mhd90Wj4/0.jpg" width="240"></a>
 
 ## Creating a Model
 To create a new GeckoLib Model, go to `File` -> `New` -> `GeckoLib Animated Model`
