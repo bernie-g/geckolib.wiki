@@ -3,7 +3,7 @@
 ### [Home](https://github.com/bernie-g/geckolib/wiki)
 
 - [Installation](https://github.com/bernie-g/geckolib/wiki/Installation)
-  - [MultiLoader Installation](https://github.com/Witixin1512/GeckoLib-MultiLoader-Template#readme)
+  - [MultiLoader 1.19.2+ Installation](https://github.com/Witixin1512/GeckoLib-MultiLoader-Template#readme)
 - [Getting Started](https://github.com/bernie-g/geckolib/wiki/Getting-Started)
 - Basic
   - [Models](https://github.com/bernie-g/geckolib/wiki/Models)
