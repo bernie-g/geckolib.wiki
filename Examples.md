@@ -12,6 +12,10 @@ GeckoLib has three example entities, a [Bat](https://github.com/bernie-g/geckoli
 <a href="http://www.youtube.com/watch?v=LqjpfAEzaOE"><img src="http://img.youtube.com/vi/LqjpfAEzaOE/0.jpg" width="240"></a>
 <a href="http://www.youtube.com/watch?v=UZMvB_5Man0"><img src="http://img.youtube.com/vi/UZMvB_5Man0/0.jpg" width="240"></a>
 
+### Attack Animations
+<a href="http://www.youtube.com/watch?v=LqjpfAEzaOE"><img src="http://img.youtube.com/vi/LqjpfAEzaOE/0.jpg" width="240"></a>
+<a href="https://youtube.com/watch?v=_Ob2XCsfboI"><img src="http://img.youtube.com/vi/LqjpfAEzaOE/0.jpg" width="240"></a>
+
 
 ## Blocks
 GeckoLib has the [Botarium](https://github.com/bernie-g/geckolib/blob/1.18/src/main/java/software/bernie/example/block/tile/BotariumTileEntity.java) and [Fertilizer](https://github.com/bernie-g/geckolib/blob/1.18/src/main/java/software/bernie/example/block/tile/FertilizerTileEntity.java) example block models. The Botariumsimply opens up over and over again and the Fertilizerswitches models, textures, and animations based on the current rain state. 
