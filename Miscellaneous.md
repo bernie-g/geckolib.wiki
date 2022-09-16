@@ -35,7 +35,7 @@ Predefined ItemStacks:
 
 To render the item with your entity, simply override `renderRecursively` in your entity's renderer like so.
 
-### Forge 1.18.1
+### Forge 1.18.2
 
 [EXAMPLE](https://github.com/AzureDoom/MCDoom/blob/forge1.18/src/main/java/mod/azure/doom/client/render/ChaingunnerRender.java)
 
@@ -61,7 +61,7 @@ To render the item with your entity, simply override `renderRecursively` in your
 	}
 ```
 
-### Fabric 1.18.1 
+### Fabric 1.18.2
 
 [EXAMPLE](https://github.com/AzureDoom/MCDoom/blob/fabric1.18/src/main/java/mod/azure/doom/client/render/ChaingunnerRender.java)
 
