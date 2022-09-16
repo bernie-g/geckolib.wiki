@@ -24,7 +24,7 @@ Any GeckoLib object has to extend [`IAnimatable`](https://github.com/bernie-g/ge
 
 ### Entity Class Example
 
-**Forge 1.18.1**
+**Forge 1.18.2/1.19.2**
 
 ```java
 public class GeoExampleEntity extends PathfinderMob implements IAnimatable {
