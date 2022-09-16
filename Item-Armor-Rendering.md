@@ -1,5 +1,4 @@
-# **This wiki page assumes you are in the `Entity` setting in your GeckoLib blockbench model. Learn how to change this [here](https://github.com/bernie-g/geckolib/wiki/Getting-Started#creating-a-model). 
-This also assumes you are using the [ExtendedGeoEntityRenderer](https://github.com/bernie-g/geckolib/blob/1.18/Forge/src/main/java/software/bernie/geckolib3/renderers/geo/ExtendedGeoEntityRenderer.java).**
+# **This wiki page assumes you are in the `Entity` setting in your GeckoLib blockbench model. Learn how to change this [here](https://github.com/bernie-g/geckolib/wiki/Getting-Started#creating-a-model). This also assumes you are using the [ExtendedGeoEntityRenderer](https://github.com/bernie-g/geckolib/blob/1.18/Forge/src/main/java/software/bernie/geckolib3/renderers/geo/ExtendedGeoEntityRenderer.java).**
 
 # Item and Armor Rendering
 
