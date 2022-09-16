@@ -6,11 +6,11 @@
 
       
 # Armor Animations
-To create animated armor you must first create an Item that extends `GeoArmorItem` and implements [`IAnimatable`](https://github.com/bernie-g/geckolib-core/blob/master/src/main/java/software/bernie/geckolib/core/IAnimatable.java)
+To create animated armor you must first create an Item that extends `GeoArmorItem` and implements [`IAnimatable`](https://github.com/bernie-g/geckolib-core/blob/master/src/main/java/software/bernie/geckolib3/core/IAnimatable.java)
 
 Similarly to Items, make sure to follow the [guidelines when animating singleton objects](https://github.com/bernie-g/geckolib/wiki/Item-Animations#the-singleton-issue)
 
-**Forge 1.18.1**
+**Forge 1.18.2/1.19.2**
 
 ```java
     public class PotatoArmorItem extends GeoArmorItem implements IAnimatable {
@@ -37,14 +37,14 @@ Similarly to Items, make sure to follow the [guidelines when animating singleton
     }
 ```
 
-**Fabric 1.18.1**
+**Fabric 1.18.2/1.19.2**
 
 ```java
     public class PotatoArmorItem extends ArmorItem implements IAnimatable  {
         private AnimationFactory factory = new AnimationFactory(this);
     
         public PotatoArmorItem(ArmorMaterial materialIn, EquipmentSlot slot, Item.Settings builder)  {
-            super(materialIn, slot, builder.group(geckolibItemGroup));
+            super(materialIn, slot, builder.group(GeckoLibMod.geckolibItemGroup));
         }
     
     	private <P extends IAnimatable> PlayState predicate(AnimationEvent<P> event) {
@@ -68,7 +68,7 @@ Similarly to Items, make sure to follow the [guidelines when animating singleton
 
 Out of all the GeoRenderers, `GeoArmorRenderer` requires the most work. After you create your renderer, you need to make sure ever armor bone matches up to the GeckoLib armor bone names. By default, the bones have the same names as the blockbench template, but if you want to modify them, set their names in the constructor.
 
-**Forge/Fabric 1.18.1**
+**Forge/Fabric 1.18.2/1.19.2**
 
 ```java
     public class PotatoArmorRenderer extends GeoArmorRenderer<PotatoArmorItem> {
@@ -97,7 +97,7 @@ However, you can still use the registration using an instance. For this to work 
 
 This registration change only affects forge cause the bug did not exist for fabric.
 
-**Forge 1.18.1**
+**Forge 1.18.2/1.19.2**
 
 ```java
     @SubscribeEvent
@@ -106,7 +106,7 @@ This registration change only affects forge cause the bug did not exist for fabr
     }
 ```
 
-**Fabric 1.18.1**
+**Fabric 1.18.2/1.19.2**
 
 ```java
     @Override
