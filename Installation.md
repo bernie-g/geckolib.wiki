@@ -101,7 +101,7 @@ dependencies{
         compile fg.deobf('software.bernie.geckolib:geckolib-forge-1.15.2:3.0.46')
 }
 ```
-Example: TBD
+Example: https://github.com/RealYusufIsmail/Ben-10-Mod/blob/1.15.x/build.gradle
 
 **Forge 1.16.5 UNSUPPORTED**
 
