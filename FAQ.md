@@ -27,7 +27,14 @@ If you want player animations, please look into [playerAnimator](https://github.
 See the discord for it here!: [![Discord](https://img.shields.io/discord/737216980095991838?color=blue&label=Discord&logo=Discord&logoColor=blue&style=for-the-badge)](https://discord.gg/x22jkxRpsD)
 
 ## How can I make attack animations?
-Sync data to the client whenever your entity attacks. You can do that using custom packets or SyncedData.
+### Basic Attacks
+Please see the following guides
+
+<a href="https://www.youtube.com/watch?v=p5DHJHBevPM"><img src="http://img.youtube.com/vi/p5DHJHBevPM/0.jpg" width="240"></a>
+<a href="https://www.youtube.com/watch?v=_Ob2XCsfboI"><img src="http://img.youtube.com/vi/_Ob2XCsfboI/0.jpg" width="240"></a>
+
+### Advanced Attacks/Longer then 0.5 seconds
+Sync data with the client whenever your entity attacks. You can do that using custom packets or SyncedData.
 The critical point is that attack and AI logic runs on the server. Geckolib animations and the predicates run on the client.
 
 For an example, please look at how the Ghast works. The Ghast changes its texture whenever it attacks. The same logic applies to running attack animations.
@@ -42,7 +49,7 @@ Fabric: https://github.com/AzureDoom/MCDoom/blob/fabric1.18/src/main/java/mod/az
 The version you are using is no longer supported. It will no longer receive any updates.
 Either backport the features on your own or recreate your own version.
 
-## Custom hitboxes
+## Custom HitBoxes
 Hitboxes are **not** covered by Geckolib. Hitboxes are handled on the server, not on the client.
 To make your mob's hitbox match the model: You can't do that.
 
