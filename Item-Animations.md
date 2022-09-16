@@ -8,11 +8,11 @@
 Item animations in GeckoLib are a bit tricky. Unlike Entities and TileEntities, Items are effectively singletons. The non-singleton wrapper object for Items is `ItemStack`s, but unfortunately we don't have much control over this. Therefore, pay close attention to how GeckoLib handles item differentiation, unless you want all your items animating at the same time.
 
 ## Creating An Animated Item
-The process of creating an animated item is straightforward enough. Just make your item class implement [`IAnimatable`](https://github.com/bernie-g/geckolib-core/blob/master/src/main/java/software/bernie/geckolib/core/IAnimatable.java) and [`ISyncable`](https://github.com/bernie-g/geckolib/blob/1.18/src/main/java/software/bernie/geckolib3/network/ISyncable.java). Then, override the necessary methods [like usual](https://github.com/bernie-g/geckolib/wiki/Entity-Animations#entity-class).
+The process of creating an animated item is straightforward enough. Just make your item class implement [`IAnimatable`](https://github.com/bernie-g/geckolib-core/blob/master/src/main/java/software/bernie/geckolib3/core/IAnimatable.java) and [`ISyncable`](https://github.com/bernie-g/geckolib/blob/1.18/Forge/src/main/java/software/bernie/geckolib3/network/ISyncable.java). Then, override the necessary methods [like usual](https://github.com/bernie-g/geckolib/wiki/Entity-Animations#entity-class).
 
 An example animated item class:
 
-**Forge 1.18.1**
+**Forge 1.18.2/1.19.2**
 
 ```java
     public class JackInTheBoxItem extends Item implements IAnimatable, ISyncable {
@@ -77,7 +77,7 @@ An example animated item class:
     }
 ```
 
-**Fabric 1.18.1**
+**Fabric 1.18.2/1.19.2**
 
 ```java
     public class JackInTheBoxItem extends Item implements IAnimatable, ISyncable {
@@ -145,7 +145,7 @@ An example animated item class:
 ## Creating an Item Renderer
 Simply make a class that extends `GeoItemRenderer`, like so:
 
-**Forge/Fabric 1.18.1**
+**Forge/Fabric 1.18.2/1.19.2**
 
 ```java
     public class JackInTheBoxRenderer extends GeoItemRenderer<JackInTheBoxItem> {
@@ -159,7 +159,7 @@ Simply make a class that extends `GeoItemRenderer`, like so:
 
 To register the renderer, simply call the `initializeClient` method in your item class.
 
-**Forge 1.18.1**
+**Forge 1.18.2**
 
 ```java
 	@Override
@@ -176,9 +176,26 @@ To register the renderer, simply call the `initializeClient` method in your item
 	}
 ```
 
+**Forge 1.19.2**
+
+```java
+	@Override
+	public void initializeClient(Consumer<IClientItemExtensions> consumer) {
+		super.initializeClient(consumer);
+		consumer.accept(new IClientItemExtensions() {
+			private final BlockEntityWithoutLevelRenderer renderer = new JackInTheBoxRenderer();
+
+			@Override
+			public BlockEntityWithoutLevelRenderer getCustomRenderer() {
+				return renderer;
+			}
+		});
+	}
+```
+
 In fabric, you have to register the Renderer in your `onInitializeClient` method, like so:
 
-**Fabric 1.18.1**
+**Fabric 1.18.2/1.19.2**
 
 ```java
     @Override
@@ -203,4 +220,4 @@ Since Items are essentially singletons, we have to do some extra work to make th
 - When you have access to an `AnimationEvent` or a `KeyframeEvent`, you can get access to that itemstack's controller using `#!java getController()`
 - If you do not have access to either of those objects, such as when you're in `onItemRightClick()`, you can get the right `AnimationController` using `GeckoLibUtil.getControllerForStack(this.factory, stack, controllerName);`
 
-If you are having trouble with this concept, look at the [JackInTheBoxItem](https://github.com/bernie-g/geckolib/blob/1.18/src/main/java/software/bernie/example/item/JackInTheBoxItem.java) example in GeckoLib's example mod. It's thoroughly commented and should help clear up the concept.
+If you are having trouble with this concept, look at the [JackInTheBoxItem](https://github.com/bernie-g/geckolib/blob/1.18/Forge/src/main/java/software/bernie/example/item/JackInTheBoxItem.java) example in GeckoLib's example mod. It's thoroughly commented and should help clear up the concept.
