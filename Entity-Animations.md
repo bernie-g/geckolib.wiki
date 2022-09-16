@@ -17,7 +17,7 @@ In order to create an entity with GeckoLib you need to do several things.
 **This wiki almost exclusively uses Mojmapping/Yarn mappings. If you need to figure out the yarn name for a Mojmapping class/field/method, check out the [`fabric`](https://github.com/bernie-g/geckolib/tree/fabric/1.16) branch of geckolib or use the linkie bot in the GeckoLib [discord](https://discord.com/invite/MNQcKxB).**
     
 ## Entity Class
-Any GeckoLib object has to extend [`IAnimatable`](https://github.com/bernie-g/geckolib-core/blob/master/src/main/java/software/bernie/geckolib/core/IAnimatable.java). This exposes two methods you need to override:
+Any GeckoLib object has to extend [`IAnimatable`](https://github.com/bernie-g/geckolib-core/blob/master/src/main/java/software/bernie/geckolib3/core/IAnimatable.java). This exposes two methods you need to override:
 
 - `getFactory()` - All you need to here is return a member field of type `AnimationFactory`. This needs to be passed in an instance of your entity (usually done by passing in `this`)
 - `registerControllers` - This method is called everytime a new instance of your animatable object (in this case your entity) is created. So, you should create your animation controllers, register listeners, and do any initial setup here. Take a look at the example below for a more obvious example. Although not recommended, you can store a reference to any animation controllers created in this method **only for entities**.
@@ -36,7 +36,7 @@ public class GeoExampleEntity extends PathfinderMob implements IAnimatable {
         }
         
         private <E extends IAnimatable> PlayState predicate(AnimationEvent<E> event) {
-            event.getController().setAnimation(new AnimationBuilder().addAnimation("animation.bat.fly", true));
+            event.getController().setAnimation(new AnimationBuilder().addAnimation("animation.bat.fly", EDefaultLoopTypes.LOOP));
             return PlayState.CONTINUE;
         }
     
@@ -52,7 +52,7 @@ public class GeoExampleEntity extends PathfinderMob implements IAnimatable {
 }
 ```
 
-**Fabric 1.18.1**
+**Fabric 1.18.2/1.19.2**
 
 ```java
 public class GeoExampleEntity extends PathAwareEntity implements IAnimatable {
@@ -64,7 +64,7 @@ public class GeoExampleEntity extends PathAwareEntity implements IAnimatable {
         }
     
         private <E extends IAnimatable> PlayState predicate(AnimationEvent<E> event) {
-            event.getController().setAnimation(new AnimationBuilder().addAnimation("animation.bat.fly", true));
+            event.getController().setAnimation(new AnimationBuilder().addAnimation("animation.bat.fly", EDefaultLoopTypes.LOOP));
             return PlayState.CONTINUE;
         }
     
@@ -81,13 +81,13 @@ public class GeoExampleEntity extends PathAwareEntity implements IAnimatable {
 ```
     
 ### Registering the Entity
-To register the entity, either use [Registry Events](https://mcforge.readthedocs.io/en/latest/concepts/registries/#deferredregister) or preferably [Deferred Registries](https://mcforge.readthedocs.io/en/latest/concepts/registries/#deferredregister).
+To register the entity, use [Deferred Registries](https://mcforge.readthedocs.io/en/latest/concepts/registries/#deferredregister) for Forge and for Fabric see [HERE](https://fabricmc.net/wiki/tutorial:entity).
 
 
 ## Renderer
 Entity renderers are fairly simple. All you need to do is create a renderer class that extends `GeoEntityRenderer`, like this:
 
-**Forge 1.18.1**
+**Forge 1.18.2/1.19.2**
 
 ```java
     public class ExampleGeoRenderer extends GeoEntityRenderer<GeoExampleEntity> {
@@ -97,7 +97,7 @@ Entity renderers are fairly simple. All you need to do is create a renderer clas
     }
 ```
 
-**Fabric 1.18.1**
+**Fabric 1.18.2/1.19.2**
 
 ```java
     public class ExampleGeoRenderer extends GeoEntityRenderer<GeoExampleEntity> {
@@ -113,7 +113,7 @@ Make sure to pass in the correct [model](models.md) class into the super constru
 If you don't register the renderer, your game will crash (in 1.15+) or show as a white box (in 1.12). 
 To register your renderer, place this method call in your `EntityRenderersEvent.RegisterRenderers` event handler (or `onInitializeClient` in Fabric):
 
-**Forge  1.18.1**
+**Forge  1.18.2/1.19.2**
 
 ```java
     @SubscribeEvent
@@ -122,7 +122,7 @@ To register your renderer, place this method call in your `EntityRenderersEvent.
     }
 ```
 
-**Fabric 1.18.1**
+**Fabric 1.18.2/1.19.2**
 
 ```java
     @Override
