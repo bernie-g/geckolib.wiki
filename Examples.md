@@ -5,16 +5,16 @@ GeckoLib comes packaged with an examplemod. It is not built in the final jar, bu
 GeckoLib has three example entities, a [Bat](https://github.com/bernie-g/geckolib/blob/1.18/src/main/java/software/bernie/example/entity/GeoExampleEntity.java) that uses molang for all it's animations, a [Bike](https://github.com/bernie-g/geckolib/blob/1.18/src/main/java/software/bernie/example/entity/BikeEntity.java) that showcases some more advanced molang queries and a [Layer Entity](https://github.com/bernie-g/geckolib/blob/1.18/src/main/java/software/bernie/example/entity/LEEntity.java) that showcases how to use GeoLayers with Geckolib models. 
 
 ### Baby Mobs
-<a href="http://www.youtube.com/watch?v=OMuaxSKz-M8"><img src="http://img.youtube.com/vi/OMuaxSKz-M8/0.jpg" width="240"></a>
-<a href="http://www.youtube.com/watch?v=dTdlpImqYAE"><img src="http://img.youtube.com/vi/dTdlpImqYAE/0.jpg" width="240"></a>
+<a href="https://www.youtube.com/watch?v=OMuaxSKz-M8"><img src="http://img.youtube.com/vi/OMuaxSKz-M8/0.jpg" width="240"></a>
+<a href="https://www.youtube.com/watch?v=dTdlpImqYAE"><img src="http://img.youtube.com/vi/dTdlpImqYAE/0.jpg" width="240"></a>
 
 ### Variant Mobs
-<a href="http://www.youtube.com/watch?v=LqjpfAEzaOE"><img src="http://img.youtube.com/vi/LqjpfAEzaOE/0.jpg" width="240"></a>
-<a href="http://www.youtube.com/watch?v=UZMvB_5Man0"><img src="http://img.youtube.com/vi/UZMvB_5Man0/0.jpg" width="240"></a>
+<a href="https://www.youtube.com/watch?v=LqjpfAEzaOE"><img src="http://img.youtube.com/vi/LqjpfAEzaOE/0.jpg" width="240"></a>
+<a href="https://www.youtube.com/watch?v=UZMvB_5Man0"><img src="http://img.youtube.com/vi/UZMvB_5Man0/0.jpg" width="240"></a>
 
 ### Attack Animations
-<a href="http://www.youtube.com/watch?v=LqjpfAEzaOE"><img src="http://img.youtube.com/vi/LqjpfAEzaOE/0.jpg" width="240"></a>
-<a href="https://youtube.com/watch?v=_Ob2XCsfboI"><img src="http://img.youtube.com/vi/LqjpfAEzaOE/0.jpg" width="240"></a>
+<a href="https://www.youtube.com/watch?v=p5DHJHBevPM"><img src="http://img.youtube.com/vi/p5DHJHBevPM/0.jpg" width="240"></a>
+<a href="https://www.youtube.com/watch?v=_Ob2XCsfboI"><img src="http://img.youtube.com/vi/_Ob2XCsfboI/0.jpg" width="240"></a>
 
 
 ## Blocks
