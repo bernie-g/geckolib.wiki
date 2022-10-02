@@ -1,6 +1,20 @@
 # Miscellaneous
 This wiki page will be full of miscellaneous topics that don't really fit into any other category and aren't large enough to have their own page.
 
+## Disabling Geckolib Dev Mode Only Examples
+
+### Fabric/Quilt
+To disable in Fabric or Quilt, in your build.gradle edit the loom section with your runs and add
+```
+vmArg "-Dgeckolib.disable_examples=true"
+```
+
+### Forge
+To disable in Forge, in your build.gradle edit the runs section and add to each run
+```
+args '-Dgeckolib.disable_examples=true'
+```
+
 ## Hot Reloading Models
 Since GeckoLib models are all resource-packable, you can easily reload models and animations by pressing:
 
