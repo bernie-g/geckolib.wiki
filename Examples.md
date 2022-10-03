@@ -26,7 +26,7 @@ The [`JackInTheBoxItem`](https://github.com/bernie-g/geckolib/blob/1.18/Forge/sr
 
 
 ## Armor
-The [`PotatoArmorItem`](https://github.com/bernie-g/geckolib/blob/1.18/Forge/src/main/java/software/bernie/example/item/PotatoArmorItem.java) is the second most detailed example. It plays the armor animation only when all 4 armor pieces are put on.
+The [`GeckoArmorItem`](https://github.com/bernie-g/geckolib/blob/1.18/Forge/src/main/java/software/bernie/example/item/GeckoArmorItem.java) is the second most detailed example. It plays the armor animation only when all 4 armor pieces are put on.
 
 
 ## Replaced Entities
