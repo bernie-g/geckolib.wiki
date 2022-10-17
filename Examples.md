@@ -31,11 +31,3 @@ The [`GeckoArmorItem`](https://github.com/bernie-g/geckolib/blob/1.18/Forge/src/
 
 ## Replaced Entities
 The only replaced entity example is the [`ReplacedCreeperEntity`](https://github.com/bernie-g/geckolib/blob/1.18/Forge/src/main/java/software/bernie/example/entity/ReplacedCreeperEntity.java), which is self-explanatory.
-
-# Disabling the examples
-The examples only appear in the development environment. They can be disabled though.
-
-To disable them simply put the following line above `Geckolib.initialize()` in your mod's constructor:
-```JAVA
-GeckolibMod.DISABLE_IN_DEV = true;
-```
