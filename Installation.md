@@ -10,7 +10,7 @@ repositories {
         maven { url 'https://dl.cloudsmith.io/public/geckolib3/geckolib/maven/' }
 }
 dependencies {
-        modImplementation 'software.bernie.geckolib:geckolib-quilt-1.18:3.0.34'
+        modImplementation 'software.bernie.geckolib:geckolib-quilt-1.18:3.0.35'
 }
 ```
 Example: https://github.com/AzureDoom/MCDoom/blob/quilt1.18/build.gradle
@@ -22,7 +22,7 @@ repositories {
         maven { url 'https://dl.cloudsmith.io/public/geckolib3/geckolib/maven/' }
 }
 dependencies {
-        modImplementation 'software.bernie.geckolib:geckolib-quilt-1.19:3.1.28'
+        modImplementation 'software.bernie.geckolib:geckolib-quilt-1.19:3.1.29'
 }
 ```
 Example: https://github.com/AzureDoom/MCDoom/blob/quilt1.19/build.gradle
@@ -36,7 +36,7 @@ repositories {
         maven { url 'https://dl.cloudsmith.io/public/geckolib3/geckolib/maven/' }
 }
 dependencies {
-        modImplementation 'software.bernie.geckolib:geckolib-fabric-1.16.5:3.0.100:dev'
+        modImplementation 'software.bernie.geckolib:geckolib-fabric-1.16.5:3.0.101:dev'
 }
 ```
 Example: https://github.com/AzureDoom/MCDoom/blob/fabric1.16/build.gradle
@@ -60,7 +60,7 @@ repositories {
         maven { url 'https://dl.cloudsmith.io/public/geckolib3/geckolib/maven/' }
 }
 dependencies {
-        modImplementation 'software.bernie.geckolib:geckolib-fabric-1.18:3.0.70'
+        modImplementation 'software.bernie.geckolib:geckolib-fabric-1.18:3.0.71'
 }
 ```
 Example: https://github.com/AzureDoom/MCDoom/blob/fabric1.18/build.gradle
@@ -72,7 +72,7 @@ repositories {
         maven { url 'https://dl.cloudsmith.io/public/geckolib3/geckolib/maven/' }
 }
 dependencies {
-        modImplementation 'software.bernie.geckolib:geckolib-fabric-1.19:3.1.28'
+        modImplementation 'software.bernie.geckolib:geckolib-fabric-1.19:3.1.29'
 }
 ```
 Example: https://github.com/AzureDoom/MCDoom/blob/fabric1.19/build.gradle
@@ -84,7 +84,7 @@ repositories {
         maven { url 'https://dl.cloudsmith.io/public/geckolib3/geckolib/maven/' }
 }
 dependencies {
-        modImplementation 'software.bernie.geckolib:geckolib-fabric-22w42a:3.1.29'
+        modImplementation 'software.bernie.geckolib:geckolib-fabric-22w42a:3.1.30'
 }
 ```
 Example: N/A
@@ -122,7 +122,7 @@ repositories {
         maven { url 'https://dl.cloudsmith.io/public/geckolib3/geckolib/maven/' }
 }
 dependencies {
-        implementation fg.deobf('software.bernie.geckolib:geckolib-forge-1.16.5:3.0.99')
+        implementation fg.deobf('software.bernie.geckolib:geckolib-forge-1.16.5:3.0.100')
 }
 ```
 Example: https://github.com/AzureDoom/MCDoom/blob/forge1.16/build.gradle
@@ -146,7 +146,7 @@ repositories{
         maven { url 'https://dl.cloudsmith.io/public/geckolib3/geckolib/maven/' }
 }
 dependencies{
-        implementation fg.deobf('software.bernie.geckolib:geckolib-forge-1.18:3.0.48')
+        implementation fg.deobf('software.bernie.geckolib:geckolib-forge-1.18:3.0.49')
 }
 ```
 Example: https://github.com/AzureDoom/MCDoom/blob/forge1.18/build.gradle
@@ -158,7 +158,7 @@ repositories{
         maven { url 'https://dl.cloudsmith.io/public/geckolib3/geckolib/maven/' }
 }
 dependencies{
-        implementation fg.deobf('software.bernie.geckolib:geckolib-forge-1.19:3.1.30')
+        implementation fg.deobf('software.bernie.geckolib:geckolib-forge-1.19:3.1.31')
 }
 ```
 Example: https://github.com/AzureDoom/MCDoom/blob/forge1.19/build.gradle
