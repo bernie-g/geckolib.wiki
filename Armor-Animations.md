@@ -21,7 +21,7 @@ Similarly to Items, make sure to follow the [guidelines when animating singleton
     	}
     
     	private <P extends IAnimatable> PlayState predicate(AnimationEvent<P> event) {
-            event.getController().setAnimation(new AnimationBuilder().addAnimation("animation.potato_armor.new", true));
+            event.getController().setAnimation(new AnimationBuilder().addAnimation("animation.potato_armor.new", EDefaultLoopTypes.LOOP));
     	    return PlayState.CONTINUE;
     	}
     
@@ -48,7 +48,7 @@ Similarly to Items, make sure to follow the [guidelines when animating singleton
         }
     
     	private <P extends IAnimatable> PlayState predicate(AnimationEvent<P> event) {
-            event.getController().setAnimation(new AnimationBuilder().addAnimation("animation.potato_armor.new", true));
+            event.getController().setAnimation(new AnimationBuilder().addAnimation("animation.potato_armor.new", EDefaultLoopTypes.LOOP));
     	    return PlayState.CONTINUE;
     	}
     
