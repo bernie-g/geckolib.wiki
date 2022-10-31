@@ -28,7 +28,7 @@ Any GeckoLib object has to extend [`IAnimatable`](https://github.com/bernie-g/ge
 
 ```java
 public class GeoExampleEntity extends PathfinderMob implements IAnimatable {
-        private AnimationFactory factory = new AnimationFactory(this);
+        private AnimationFactory factory = GeckoLibUtil.createFactory(this);
     
         public GeoExampleEntity(EntityType<? extends PathfinderMob> type, Level worldIn) {
             super(type, worldIn);
@@ -56,7 +56,7 @@ public class GeoExampleEntity extends PathfinderMob implements IAnimatable {
 
 ```java
 public class GeoExampleEntity extends PathAwareEntity implements IAnimatable {
-        private AnimationFactory factory = new AnimationFactory(this);
+        private AnimationFactory factory = GeckoLibUtil.createFactory(this);
     
         public GeoExampleEntity(EntityType<? extends PathAwareEntity> type, World worldIn) {
             super(type, worldIn);
