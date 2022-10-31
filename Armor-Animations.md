@@ -14,7 +14,7 @@ Similarly to Items, make sure to follow the [guidelines when animating singleton
 
 ```java
     public class PotatoArmorItem extends GeoArmorItem implements IAnimatable {
-    	private AnimationFactory factory = new AnimationFactory(this);
+    	private AnimationFactory factory = GeckoLibUtil.createFactory(this);
     
     	public PotatoArmorItem(ArmorMaterial materialIn, EquipmentSlot slot, Properties builder) {
     		super(materialIn, slot, builder.tab(GeckoLibMod.geckolibItemGroup));
@@ -41,7 +41,7 @@ Similarly to Items, make sure to follow the [guidelines when animating singleton
 
 ```java
     public class PotatoArmorItem extends ArmorItem implements IAnimatable  {
-        private AnimationFactory factory = new AnimationFactory(this);
+        private AnimationFactory factory = GeckoLibUtil.createFactory(this);
     
         public PotatoArmorItem(ArmorMaterial materialIn, EquipmentSlot slot, Item.Settings builder)  {
             super(materialIn, slot, builder.group(GeckoLibMod.geckolibItemGroup));
