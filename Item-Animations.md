@@ -17,7 +17,7 @@ An example animated item class:
 ```java
     public class JackInTheBoxItem extends Item implements IAnimatable, ISyncable {
         private static final int ANIM_OPEN = 0;
-    	public AnimationFactory factory = new AnimationFactory(this);
+    	public AnimationFactory factory = GeckoLibUtil.createFactory(this);
     
     	public JackInTheBoxItem(Properties properties) {
     		super(properties);
@@ -82,7 +82,7 @@ An example animated item class:
 ```java
     public class JackInTheBoxItem extends Item implements IAnimatable, ISyncable {
         private static final int ANIM_OPEN = 0;
-        public AnimationFactory factory = new AnimationFactory(this);
+        public AnimationFactory factory = GeckoLibUtil.createFactory(this);
     
         public JackInTheBoxItem(Settings properties) {
             super(properties);
