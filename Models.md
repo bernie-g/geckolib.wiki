@@ -6,24 +6,24 @@ To create a model class, extend `AnimatedGeoModel` and implement all the require
 
 The class should look like this:
 ```java
-public class JackInTheBoxModel extends AnimatedGeoModel<JackInTheBoxItem>
-{
+public class JackInTheBoxModel extends AnimatedGeoModel<JackInTheBoxItem> {
+	private static final ResourceLocation modelResource = new ResourceLocation(GeckoLib.ModID, "geo/jack.geo.json");
+	private static final ResourceLocation textureResource = new ResourceLocation(GeckoLib.ModID, "textures/item/jack.png");
+	private static final ResourceLocation animationResource = new ResourceLocation(GeckoLib.ModID, "animations/jackinthebox.animation.json");
+
 	@Override
-	public ResourceLocation getModelLocation(JackInTheBoxItem object)
-	{
-		return new ResourceLocation(GeckoLib.ModID, "geo/jack.geo.json");
+	public ResourceLocation getModelLocation(JackInTheBoxItem object) {
+		return modelResource;
 	}
 
 	@Override
-	public ResourceLocation getTextureLocation(JackInTheBoxItem object)
-	{
-		return new ResourceLocation(GeckoLib.ModID, "textures/item/jack.png");
+	public ResourceLocation getTextureLocation(JackInTheBoxItem object) {
+		return textureResource;
 	}
 
 	@Override
-	public ResourceLocation getAnimationFileLocation(JackInTheBoxItem object)
-	{
-		return new ResourceLocation(GeckoLib.ModID, "animations/jackinthebox.animation.json");
+	public ResourceLocation getAnimationFileLocation(JackInTheBoxItem object) {
+		return animationResource;
 	}
 }
 ```
@@ -47,19 +47,23 @@ To create a model class, extend `AnimatedGeoModel` and implement all the require
 The class should look like this:
 ```java
 public class JackInTheBoxModel extends AnimatedGeoModel<JackInTheBoxItem> {
+	private static final ResourceLocation modelResource = new ResourceLocation(GeckoLib.ModID, "geo/jack.geo.json");
+	private static final ResourceLocation textureResource = new ResourceLocation(GeckoLib.ModID, "textures/item/jack.png");
+	private static final ResourceLocation animationResource = new ResourceLocation(GeckoLib.ModID, "animations/jackinthebox.animation.json");
+
 	@Override
 	public Identifier getModelResource(JackInTheBoxItem object) {
-		return new ResourceLocation(GeckoLib.ModID, "geo/jack.geo.json");
+		return modelResource;
 	}
 
 	@Override
 	public Identifier getTextureResource(JackInTheBoxItem object) {
-		return new ResourceLocation(GeckoLib.ModID, "textures/item/jack.png");
+		return textureResource;
 	}
 
 	@Override
 	public Identifier getAnimationResource(JackInTheBoxItem animatable) {
-		return new ResourceLocation(GeckoLib.ModID, "animations/jackinthebox.animation.json");
+		return animationResource;
 	}
 }
 ```
