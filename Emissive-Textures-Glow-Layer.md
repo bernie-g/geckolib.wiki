@@ -8,7 +8,7 @@ To use the standard glowing texture, you'd put in `RenderType::eyes` (note that 
 Example usage: TBD
 
 # Texture
-The glowing texture automatically gets generated. For that the texture needs a .mceta file. In that file, one needs to include a "glowsections" section. That section contains all areas that glow. Two corners define each space. The coordinates are defined like pixel coordinates; 0/0 represents the top left corner.
+The glowing texture automatically gets generated. For that the texture needs a .mceta file. In that file, one needs to include a "glowsections" section. That section contains all areas that glow. A corner-coordinate and the dimensions of the square define each space. The coordinates are defined like pixel coordinates; 0/0 represents the top left corner.
 
 Example mcmeta file content for a standard biped texture (eyes will glow):
 ```json
@@ -16,16 +16,16 @@ Example mcmeta file content for a standard biped texture (eyes will glow):
   "glowsections": {
     "sections": [
 	  {
-		"x1": 9,
-		"y1": 12,
-		"x2": 11,
-		"y2": 13
+		"x": 9,
+		"y": 12,
+		"w": 2,
+		"h": 1
 	  },
 	  {
-		"x1": 13,
-		"y1": 12,
-		"x2": 15,
-		"y2": 13
+		"x": 13,
+		"y": 12,
+		"w": 2,
+		"h": 1
 	  }
 	]
   }
