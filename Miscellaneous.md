@@ -12,7 +12,7 @@ vmArg "-Dgeckolib.disable_examples=true"
 ### Forge
 To disable in Forge, in your build.gradle edit the runs section and add to each run
 ```
-args '-Dgeckolib.disable_examples=true'
+property 'geckolib.disable_examples', 'true'
 ```
 
 ## Hot Reloading Models
