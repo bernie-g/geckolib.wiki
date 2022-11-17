@@ -2,6 +2,8 @@
 
 ### [Home](https://github.com/bernie-g/geckolib/wiki)
 
+<details><summary>Geckolib 3.x</summary>
+
 - [Installation](https://github.com/bernie-g/geckolib/wiki/Installation)
   - [MultiLoader 1.19.2+ Installation](https://github.com/Witixin1512/GeckoLib-MultiLoader-Template#readme)
 - [Getting Started](https://github.com/bernie-g/geckolib/wiki/Getting-Started)
@@ -28,6 +30,14 @@
   - [GeoAbstractTexture](https://github.com/bernie-g/geckolib/wiki/GeoAbstractTexture)
   - [AbstractLayerGeo](https://github.com/bernie-g/geckolib/wiki/AbstractLayerGeo)
 - [Upgrading from Geckolib 3.0 to 3.1](https://github.com/bernie-g/geckolib/wiki/Geckolib-3.1.0-Changes)
+
+</details>
+
+<details><summary>Geckolib 4.x</summary>
+
+- [Installation](https://github.com/bernie-g/geckolib/wiki/Installation_4.x)
+
+</details>
 
 ### [Mods That Use Geckolib](https://github.com/bernie-g/geckolib/wiki/Geckolib-Powered-Mods)
 
