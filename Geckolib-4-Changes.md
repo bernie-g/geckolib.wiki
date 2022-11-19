@@ -77,6 +77,9 @@ private static final RawAnimation SPIN_ANIM = RawAnimation.begin().thenPlay("mis
 ```
 
 ## Other notable changes
+### Custom RenderType for animatables
+GeckoLib4 allows for animatables to define the default `RenderType` for their object in the `GeoModel`. This means that you do not need to extend or anonymously override the renderer to change the render type.
+
 ### Custom LoopTypes
 LoopType now supports custom loop types, allowing developers to handle looping in their own specific way.
 This is done by registering a new instance of `LoopType` to GeckoLib via `GeckoLibUtil.addCustomLoopType(String, LoopType)`. This **must** be called during your mod constructor, otherwise the loop type will not be registered in time for GeckoLib to use it when deserialization the animation jsons
@@ -96,8 +99,39 @@ In GeckoLib4, about half of that functionality has been split into various `GeoR
 `ExtendedGeoEntityRenderer` is now primarily used for per-bone render overrides, such as custom textures or render types.
 
 ### Defaulted GeoModels
+GeckoLib4+ provides several [built-in](https://github.com/bernie-g/geckolib/tree/tslat/4.0/Forge/src/main/java/software/bernie/geckolib/model) animatable model subclasses. These defaulted classes allow for easy and consistent handling of animatable asset paths.
+These are completely optional to use, but it is recommended to use them as they encourage consistency of use.
+
+Example entity usage:
+```java
+public class MyEntityModel extends DefaultedEntityGeoModel<MyEntity> {
+	public MyEntity() {
+		super(new ResourceLocation(MyMod.MOD_ID, "monster/my_entity"));
+	}
+
+        // This creates a new GeoModel with the following asset paths:
+        // Animation Json: assets/mymod/animations/entity/monster/my_entity.animation.json
+        // Model Json: assets/mymod/geo/entity/monster/my_entity.geo.json
+        // Texture: assets/mymod/textures/entity/monster/my_entity.png
+}
+```
+
+As an added bonus, the `DefaultedEntityGeoModel` class can also automatically handle head rotation for you, by simply using the alternate constructor with a boolean in it.
+This will then automatically rotate the entity's "head" bone to the position it should be facing.
 
 ### Default Animations
+GeckoLib4 comes bundled with a suite of example/template animations. These can all be found in the [DefaultAnimations](https://github.com/bernie-g/geckolib/blob/tslat/4.0/Forge/src/main/java/software/bernie/geckolib/constant/DefaultAnimations.java) class.
+They are completely optional to use, but they do encourage consistency of animation naming, as well as saving you from needing to instantiate new `RawAnimations` for basic animations.
+It also contains several generic animation controller factories, allowing you to quickly instantiate a basic controller with minimal additional effort
+
+E.G.
+```java
+// Here we register two controllers that automatically handles walking, idling, and attacking for us
+public void registerControllers(AnimatableManager<?> manager) {
+	manager.addController(DefaultAnimations.genericWalkIdleController(this));
+	manager.addController(DefaultAnimations.genericAttackAnimation(this, DefaultAnimations.ATTACK_STRIKE));
+}
+```
 
 ### DataTickets
 GeckoLib4 makes use of a functionality called `DataTickets`. These are generified objects that act as 'keys' for transient data in GeckoLib.
