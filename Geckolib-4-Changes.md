@@ -286,7 +286,6 @@ public class ExampleEntity extends PathfinderMob implements GeoEntity {
         super(type, level);
     }
 
-    // Add a generic idle controller, with a 5-tick transition time
 	@Override
     public void registerControllers(AnimatableManager<?> manager) {
         manager.addController(new AnimationController<>(this, "idle", 5, event -> {
