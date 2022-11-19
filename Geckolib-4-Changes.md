@@ -118,6 +118,23 @@ E.G.
 setAnimData(DataTickets.ACTIVE, true);
 ```
 
+Note that for singleton animatables (Items and replaced geo entities), you must additionally register your syncable animatable with GeckoLib in your class constructor via `SingletonGeoAnimatable.registerSyncedAnimatable`
+
+E.G.
+```java
+public ExampleItem(Properties properties) {
+  super(properties);
+
+  SingletonGeoAnimatable.registerSyncedAnimatable(this);
+}
+```
+
+### Server-triggerable animations
+New to GeckoLib4 is the ability to trigger animations in an animatable, from the server! This opens a lot of interesting options for more complex objects and animations.
+Triggered animations will override the `AnimationEvent` calls for the `AnimationController` that is running it for the duration that it is being run, so it is recommended that you only trigger non-looping animations, but it can still be stopped by calling `stop()` on the controller at any stage.
+
+To use 
+
 ## Example Entity in GeckoLib4
 ```java
 public class ExampleEntity extends PathfinderMob implements GeoEntity {
