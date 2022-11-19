@@ -10,24 +10,24 @@ Instead we can give a quick summary of the things that are most likely to impact
 The below list is **not** an exhaustive list of changes, these are just the ones that are likely to be the most important ones
 
 ### Class Renames
-* AnimationData -> AnimatableManager
-* IGeoRenderer -> GeoRenderer
-* GeoLayerRenderer -> GeoRenderLayer
-* LayerGlowingAreasGeo -> AutoGlowingGeoLayer
-* AnimatedGeoModel -> GeoModel
-* GeckoLibIdTracker -> AnimatableIdCache
-* AnimationBuilder -> RawAnimation
-* IAnimatable -> GeoAnimatable
-* IBone -> CoreGeoBone
-* ILoopType -> Animation$LoopType
+* `AnimationData` -> `AnimatableManager`
+* `IGeoRenderer` -> `GeoRenderer`
+* `GeoLayerRenderer` -> `GeoRenderLayer`
+* `LayerGlowingAreasGeo` -> `AutoGlowingGeoLayer`
+* `AnimatedGeoModel` -> `GeoModel`
+* `GeckoLibIdTracker` -> `AnimatableIdCache`
+* `AnimationBuilder` -> `RawAnimation`
+* `IAnimatable` -> `GeoAnimatable`
+* `IBone` -> `CoreGeoBone`
+* `ILoopType` -> `Animation$LoopType`
 
 ### Class Merges/Removals
-* AbstractLayerGeo -> Merged into GeoRenderLayer
-* IAnimatableModelProvider -> Removed, functionality moved into renderers
-* GeoModelProvider -> Removed, functionality moved into renderers
-* AnimatedTickingGeoModel -> Removed, functionality moved into renderers
-* EasingManager -> Merged into EasingType
-* EasingFunctionArgs -> Merged into EasingType
-* IAnimationTickable -> Removed, functionality moved into renderers
-* IAnimatableModel -> Merged into GeoModel
-* EDefaultLoopTypes -> Merged into Animation$LoopType
+* `AbstractLayerGeo` -> Merged into `GeoRenderLayer`
+* `IAnimatableModelProvider` -> Removed, functionality moved into renderers
+* `GeoModelProvider` -> Removed, functionality moved into renderers
+* `AnimatedTickingGeoModel` -> Removed, functionality moved into renderers
+* `EasingManager` -> Merged into `EasingType`
+* `EasingFunctionArgs` -> Merged into `EasingType`
+* `IAnimationTickable` -> Removed, functionality moved into renderers
+* `IAnimatableModel` -> Merged into `GeoModel`
+* `EDefaultLoopTypes` -> Merged into `Animation$LoopType`
