@@ -77,6 +77,14 @@ private static final RawAnimation SPIN_ANIM = RawAnimation.begin().thenPlay("mis
 ```
 
 ## Other notable changes
+### Custom LoopTypes
+LoopType now supports custom loop types, allowing developers to handle looping in their own specific way.
+This is done by registering a new instance of `LoopType` to GeckoLib via `GeckoLibUtil.addCustomLoopType(String, LoopType)`. This **must** be called during your mod constructor, otherwise the loop type will not be registered in time for GeckoLib to use it when deserialization the animation jsons
+
+### Custom EasingTypes
+EasingType now supports custom easings, allowing developers to apply custom easings to animations if needed.
+This is done by registering a new instance of `EasingType` to GeckoLib via `GeckoLibUtil.addCustomEasingType(String, EasingType)`. This **must** be called during your mod constructor, otherwise the easing type will not be registered in time for GeckoLib to use it when deserialization the animation jsons
+
 ### Render Layers
 Render Layers have been expanded greatly in GeckoLib4. Not only does the base layer have much [more information](https://github.com/bernie-g/geckolib/blob/0b3417f664cf7059b0b104824fcdd0427e8392ec/Forge/src/main/java/software/bernie/geckolib/renderer/layer/GeoRenderLayer.java#L68) provided to you at render time, it also comes with additional hooks that allow for [pre-render operations](https://github.com/bernie-g/geckolib/blob/0b3417f664cf7059b0b104824fcdd0427e8392ec/Forge/src/main/java/software/bernie/geckolib/renderer/layer/GeoRenderLayer.java#L60), as well as a [hook](https://github.com/bernie-g/geckolib/blob/0b3417f664cf7059b0b104824fcdd0427e8392ec/Forge/src/main/java/software/bernie/geckolib/renderer/layer/GeoRenderLayer.java#L83) to render right in the middle of when a bone is being rendered.
 
