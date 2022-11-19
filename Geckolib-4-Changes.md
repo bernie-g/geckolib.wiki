@@ -76,6 +76,18 @@ E.G.
 private static final RawAnimation SPIN_ANIM = RawAnimation.begin().thenPlay("misc.spin");
 ```
 
+## Other notable changes
+### Render Layers
+Render Layers have been expanded greatly in GeckoLib4. Not only does the base layer have much [more information](https://github.com/bernie-g/geckolib/blob/0b3417f664cf7059b0b104824fcdd0427e8392ec/Forge/src/main/java/software/bernie/geckolib/renderer/layer/GeoRenderLayer.java#L68) provided to you at render time, it also comes with additional hooks that allow for [pre-render operations](https://github.com/bernie-g/geckolib/blob/0b3417f664cf7059b0b104824fcdd0427e8392ec/Forge/src/main/java/software/bernie/geckolib/renderer/layer/GeoRenderLayer.java#L60), as well as a [hook](https://github.com/bernie-g/geckolib/blob/0b3417f664cf7059b0b104824fcdd0427e8392ec/Forge/src/main/java/software/bernie/geckolib/renderer/layer/GeoRenderLayer.java#L83) to render right in the middle of when a bone is being rendered.
+
+In addition to this, [several additional layers](https://github.com/bernie-g/geckolib/tree/tslat/4.0/Forge/src/main/java/software/bernie/geckolib/renderer/layer) have been bundled in for use, such as a layer for [dynamically hiding/showing bones](https://github.com/bernie-g/geckolib/blob/tslat/4.0/Forge/src/main/java/software/bernie/geckolib/renderer/layer/FastBoneFilterGeoLayer.java), or one to [render items or blocks](https://github.com/bernie-g/geckolib/blob/tslat/4.0/Forge/src/main/java/software/bernie/geckolib/renderer/layer/BlockAndItemGeoLayer.java) alongside the model.
+
+### `ExtendedGeoEntityRenderer`
+Previously in GeckoLib3, `ExtendedGeoEntityRenderer` bundled several additional rendering functions for more advanced animatable rendering.
+In GeckoLib4, about half of that functionality has been split into various `GeoRenderLayers` allowing for any animatable to take advantage of the functionality.
+`ExtendedGeoEntityRenderer` is now primarily used for per-bone render overrides, such as custom textures or render types.
+
+
 ## Example Entity in GeckoLib4
 ```java
 public class ExampleEntity extends PathfinderMob implements GeoEntity {
