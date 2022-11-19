@@ -45,9 +45,36 @@ These are important because they hold useful builtin methods that will likely be
 | Armor | `GeoItem` |
 | Existing Entity | `GeoReplacedEntity` |
 
+E.G.
+```java
+public class ExampleEntity extends PathfinderMob implements GeoEntity
+```
+
 ## Creating your `AnimationFactory`
 With exception to the very newest of the GeckoLib3 versions, you previously instantiated your `AnimationFactory` with its constructor. In GeckoLib4, you instantiate your factory with `GeckoLibUtil.createFactory(Animatable)`.
 This allows GeckoLib to create a factory of an appropriate type for your animatable
+
+E.G.
+```java
+private final AnimationFactory factory = GeckoLibUtil.createFactory(this);
+```
+
+## Creating your `RawAnimation` (Previously `AnimationBuilder`)
+In GeckoLib3, animations to pass to the `AnimationController` were created by using the class's constructor, then chaining `addAnimation`.
+As of GeckoLib4, this is a little different.
+
+You now create your `RawAnimation` via `RawAnimation.begin()`, followed by chaining one of the various methods available in the `RawAnimation` class.
+
+### Default loop type
+One notable change is that by default; animations will now use the loop type defined in the animation json.
+This means that if you use the `thenPlay` method in `RawAnimation`, your animation will loop in whatever manner your animation json defined, allowing for users to customise animations in resourcepacks to a greater degree.
+
+As always, you should cache your `RawAnimation` instances in a static field so you're not recreating the instance every render frame.
+
+E.G.
+```java
+private static final RawAnimation SPIN_ANIM = RawAnimation.begin().thenPlay("misc.spin");
+```
 
 ## Example Entity in GeckoLib4
 ```java
