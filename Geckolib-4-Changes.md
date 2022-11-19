@@ -7,7 +7,7 @@ Because of this, there will be some things you will need to change in your mod t
 - [Change Summary](https://github.com/bernie-g/geckolib/wiki/Geckolib-4-Changes#change-summary)
   - [Class Renames](https://github.com/bernie-g/geckolib/wiki/Geckolib-4-Changes#class-renames)
   - [Class Merges/Removals](https://github.com/bernie-g/geckolib/wiki/Geckolib-4-Changes#class-mergesremovals)
-  - [Conceptual Changes](https://github.com/bernie-g/geckolib/wiki/Geckolib-4-Changes#class-conceptual-changes)
+  - [Conceptual Changes](https://github.com/bernie-g/geckolib/wiki/Geckolib-4-Changes#conceptual-changes)
 - [Creating your Animatable class](https://github.com/bernie-g/geckolib/wiki/Geckolib-4-Changes#creating-your-animatable-class)
 - [Creating your AnimationFactory](https://github.com/bernie-g/geckolib/wiki/Geckolib-4-Changes#creating-your-animationfactory)
 - [Creating your RawAnimation (Previously AnimationBuilder)](https://github.com/bernie-g/geckolib/wiki/Geckolib-4-Changes#creating-your-rawanimation-previously-animationbuilder)
