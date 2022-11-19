@@ -37,6 +37,7 @@
 
 - [Installation](https://github.com/bernie-g/geckolib/wiki/Installation_4.x)
 - [Getting Started](https://github.com/bernie-g/geckolib/wiki/Getting-Started)
+- [Upgrading from GeckoLib 3.1.x to 4.0](https://github.com/bernie-g/geckolib/wiki/Geckolib-4-Changes)
 
 </details>
 
