@@ -76,6 +76,32 @@ E.G.
 private static final RawAnimation SPIN_ANIM = RawAnimation.begin().thenPlay("misc.spin");
 ```
 
+## Making a GeoArmor
+In GeckoLib4, we make use of some inline render providers for armor rendering, instead of arbitrarily registering classes to the armor renderer.
+
+### Forge
+```java
+public void initializeClient(Consumer<IClientItemExtensions> consumer) {
+		consumer.accept(new IClientItemExtensions() {
+			private GeoArmorRenderer<?> renderer;
+
+			@Override
+			public @NotNull HumanoidModel<?> getHumanoidArmorModel(LivingEntity livingEntity, ItemStack itemStack, EquipmentSlot equipmentSlot, HumanoidModel<?> original) {
+				if (this.renderer == null)
+					this.renderer = new MyArmorRenderer();
+
+				// This prepares our GeoArmorRenderer for the current render frame.
+				// These parameters may be null however, so we don't do anything further with them
+				this.renderer.prepForRender(livingEntity, itemStack, equipmentSlot, original);
+
+				return this.renderer;
+			}
+		});
+}
+```
+### Fabric/Quilt
+TBA
+
 ## Other notable changes
 ### Custom RenderType for animatables
 GeckoLib4 allows for animatables to define the default `RenderType` for their object in the `GeoModel`. This means that you do not need to extend or anonymously override the renderer to change the render type.
