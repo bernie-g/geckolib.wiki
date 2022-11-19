@@ -32,7 +32,7 @@ The below list is **not** an exhaustive list of changes, these are just the ones
 * `IAnimatableModel` -> Merged into `GeoModel`
 * `EDefaultLoopTypes` -> Merged into `Animation$LoopType`
 
-## Creating your `Animatable` class
+## Creating your Animatable class
 Previously in GeckoLib3, you would implement `IAnimatable`. In GeckoLib4, there are a handful of specific interfaces that you select from depending on your animatable type.
 These are important because they hold useful builtin methods that will likely be critical for your interaction with GeckoLib
 
@@ -50,7 +50,7 @@ E.G.
 public class ExampleEntity extends PathfinderMob implements GeoEntity
 ```
 
-## Creating your `AnimationFactory`
+## Creating your AnimationFactory
 With exception to the very newest of the GeckoLib3 versions, you previously instantiated your `AnimationFactory` with its constructor. In GeckoLib4, you instantiate your factory with `GeckoLibUtil.createFactory(Animatable)`.
 This allows GeckoLib to create a factory of an appropriate type for your animatable
 
@@ -59,7 +59,7 @@ E.G.
 private final AnimationFactory factory = GeckoLibUtil.createFactory(this);
 ```
 
-## Creating your `RawAnimation` (Previously `AnimationBuilder`)
+## Creating your RawAnimation (Previously AnimationBuilder)
 In GeckoLib3, animations to pass to the `AnimationController` were created by using the class's constructor, then chaining `addAnimation`.
 As of GeckoLib4, this is a little different.
 
@@ -82,11 +82,41 @@ Render Layers have been expanded greatly in GeckoLib4. Not only does the base la
 
 In addition to this, [several additional layers](https://github.com/bernie-g/geckolib/tree/tslat/4.0/Forge/src/main/java/software/bernie/geckolib/renderer/layer) have been bundled in for use, such as a layer for [dynamically hiding/showing bones](https://github.com/bernie-g/geckolib/blob/tslat/4.0/Forge/src/main/java/software/bernie/geckolib/renderer/layer/FastBoneFilterGeoLayer.java), or one to [render items or blocks](https://github.com/bernie-g/geckolib/blob/tslat/4.0/Forge/src/main/java/software/bernie/geckolib/renderer/layer/BlockAndItemGeoLayer.java) alongside the model.
 
-### `ExtendedGeoEntityRenderer`
+### ExtendedGeoEntityRenderer
 Previously in GeckoLib3, `ExtendedGeoEntityRenderer` bundled several additional rendering functions for more advanced animatable rendering.
 In GeckoLib4, about half of that functionality has been split into various `GeoRenderLayers` allowing for any animatable to take advantage of the functionality.
 `ExtendedGeoEntityRenderer` is now primarily used for per-bone render overrides, such as custom textures or render types.
 
+### Defaulted GeoModels
+
+### Default Animations
+
+### DataTickets
+GeckoLib4 makes use of a functionality called `DataTickets`. These are generified objects that act as 'keys' for transient data in GeckoLib.
+For example, the `AnimationEvent` class no longer has a `getExtraDataOfType` method. Instead, it's replaced with a `getData` method that takes a `DataTicket` key. This returns the exact data that has been stored either by you or GeckoLib previously, without requiring you to filter out potential unwanted values.
+
+GeckoLib stores a handful of default `DataTicket` implementations in the [DataTickets](https://github.com/bernie-g/geckolib/blob/tslat/4.0/Forge/src/main/java/software/bernie/geckolib/constant/DataTickets.java) class, but you can create your own at any time without any registration required.
+
+E.G.
+```java
+Entity entity = event.getData(DataTickets.ENTITY);
+```
+
+### Serializable DataTickets
+New to GeckoLib4 is native data-syncing for animatables. This allows for mod devs to efficiently send quick data bites to relevant clients for handling on the client side without needing to register synched entity data or custom packets.
+
+This is done through [SerializableDataTickets](https://github.com/bernie-g/geckolib/blob/tslat/4.0/Forge/src/main/java/software/bernie/geckolib/network/SerializableDataTicket.java). Unlike normal `DataTickets`, the serializable variants _do_ require registration with GeckoLib to function.
+This can be done through `GeckoLibUtil.addDataTicket` at any time.
+
+GeckoLib itself pre-registers several potentially useful `SerializableDataTickets` however, so you may not need to register one of your own.
+These can be found in the [DataTickets](https://github.com/bernie-g/geckolib/blob/0b3417f664cf7059b0b104824fcdd0427e8392ec/Forge/src/main/java/software/bernie/geckolib/constant/DataTickets.java#L30) class
+
+To use this system, simply call `setAnimData` in your animatable class, providing the ticket and the data you want to send. GeckoLib will handle the rest for you. You can also call this on the client side to set and store data there if wanted
+
+E.G.
+```java
+setAnimData(DataTickets.ACTIVE, true);
+```
 
 ## Example Entity in GeckoLib4
 ```java
