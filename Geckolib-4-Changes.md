@@ -7,6 +7,7 @@ Because of this, there will be some things you will need to change in your mod t
 - [Change Summary](https://github.com/bernie-g/geckolib/wiki/Geckolib-4-Changes#change-summary)
   - [Class Renames](https://github.com/bernie-g/geckolib/wiki/Geckolib-4-Changes#class-renames)
   - [Class Merges/Removals](https://github.com/bernie-g/geckolib/wiki/Geckolib-4-Changes#class-mergesremovals)
+  - [Conceptual Changes](https://github.com/bernie-g/geckolib/wiki/Geckolib-4-Changes#class-conceptual-changes)
 - [Creating your Animatable class](https://github.com/bernie-g/geckolib/wiki/Geckolib-4-Changes#creating-your-animatable-class)
 - [Creating your AnimationFactory](https://github.com/bernie-g/geckolib/wiki/Geckolib-4-Changes#creating-your-animationfactory)
 - [Creating your RawAnimation (Previously AnimationBuilder)](https://github.com/bernie-g/geckolib/wiki/Geckolib-4-Changes#creating-your-rawanimation-previously-animationbuilder)
@@ -27,6 +28,7 @@ Because of this, there will be some things you will need to change in your mod t
   - [Example Entity](https://github.com/bernie-g/geckolib/wiki/Geckolib-4-Changes#example-entity)
   - [Example Item](https://github.com/bernie-g/geckolib/wiki/Geckolib-4-Changes#example-item)
   - [Example Armor](https://github.com/bernie-g/geckolib/wiki/Geckolib-4-Changes#example-armor)
+  - [Example BlockEntity](https://github.com/bernie-g/geckolib/wiki/Geckolib-4-Changes#example-blockentity)
 
 ## Change Summary
 Due to the extent of the overhaul in 4.0, there's not really any point in listing out all changes.
@@ -56,6 +58,21 @@ The below list is **not** an exhaustive list of changes, these are just the ones
 * `IAnimationTickable` -> Removed, functionality moved into renderers
 * `IAnimatableModel` -> Merged into `GeoModel`
 * `EDefaultLoopTypes` -> Merged into `Animation$LoopType`
+* `GeoProjectilesRenderer` -> Merged into `GeoEntityRenderer`
+
+### Conceptual Changes
+* Animatable classes now specify the subtype they belong to via interface (GeoEntity, etc)
+* GeoModels now define the default render type for themselves, not the renderer
+* The numerous model classes have all been collapsed into one
+* Native data syncing now exists
+* Server-triggerable animations now exists
+* Render layers have expanded functionality and are now supported on all geo renderers
+* Defaulted model classes now exist
+* Animation controller/manager extra data is now generified and specific
+* Glowlayers now supports pre-made mask images instead of using mcmeta (optional, can still use mcmeta)
+* LoopTypes now support json-defined loop types
+* Custom LoopTypes and EasingTypes now supported natively
+* AnimationFactory split into two classes, uses factory method to get new instance
 
 ## Creating your Animatable class
 Previously in GeckoLib3, you would implement `IAnimatable`. In GeckoLib4, there are a handful of specific interfaces that you select from depending on your animatable type.
@@ -364,6 +381,36 @@ public final class ExampleArmor extends ArmorItem implements GeoItem {
 	@Override
 	public void registerControllers(AnimatableManager<?> manager) {
 		manager.addController(DefaultAnimations.genericIdleController(this));
+	}
+
+	@Override
+	public AnimationFactory getFactory() {
+		return this.factory;
+	}
+}
+```
+
+## Example BlockEntity
+```java
+public class ExampleBlockEntity extends BlockEntity implements GeoBlockEntity {
+	private final AnimationFactory factory = GeckoLibUtil.createFactory(this);
+
+	public ExampleBlockEntity(BlockPos pos, BlockState state) {
+		super(TileRegistry.EXAMPLE_BLOCK_ENTITY.get(), pos, state);
+	}
+
+	@Override
+	public void registerControllers(AnimatableManager<?> manager) {
+		manager.addController(new AnimationController<>(this, event -> {
+			if (getLevel().getDayTime() > 23000 || getLevel().getDayTime() < 13000) {
+				event.getController().setAnimation(DefaultAnimations.REST);
+			}
+			else {
+				event.getController().setAnimation(DefaultAnimations.IDLE);
+			}
+
+			return PlayState.CONTINUE;
+		}));
 	}
 
 	@Override
