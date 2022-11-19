@@ -36,6 +36,7 @@
 <details><summary>Geckolib 4.x</summary>
 
 - [Installation](https://github.com/bernie-g/geckolib/wiki/Installation_4.x)
+- [Getting Started](https://github.com/bernie-g/geckolib/wiki/Getting-Started)
 
 </details>
 
