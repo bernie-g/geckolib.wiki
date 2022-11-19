@@ -48,3 +48,29 @@ These are important because they hold useful builtin methods that will likely be
 ## Creating your `AnimationFactory`
 With exception to the very newest of the GeckoLib3 versions, you previously instantiated your `AnimationFactory` with its constructor. In GeckoLib4, you instantiate your factory with `GeckoLibUtil.createFactory(Animatable)`.
 This allows GeckoLib to create a factory of an appropriate type for your animatable
+
+## Example Entity in GeckoLib4
+```java
+public class ExampleEntity extends PathfinderMob implements GeoEntity {
+    private final AnimationFactory factory = GeckoLibUtil.createFactory(this);
+
+    public ExampleEntity (EntityType<? extends ExampleEntity> type, Level level) {
+        super(type, level);
+    }
+
+    // Add a generic idle controller, with a 5-tick transition time
+	@Override
+    public void registerControllers(AnimatableManager<?> manager) {
+        manager.addController(new AnimationController<>(this, "idle", 5, event -> {
+            event.getController().setAnimation(DefaultAnimations.IDLE);
+
+            return PlayState.CONTINUE;
+        }));
+    }
+
+    @Override
+    public AnimationFactory getFactory() {
+        return this.factory;
+    }
+}
+```
