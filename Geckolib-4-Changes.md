@@ -31,3 +31,20 @@ The below list is **not** an exhaustive list of changes, these are just the ones
 * `IAnimationTickable` -> Removed, functionality moved into renderers
 * `IAnimatableModel` -> Merged into `GeoModel`
 * `EDefaultLoopTypes` -> Merged into `Animation$LoopType`
+
+## Creating your `Animatable` class
+Previously in GeckoLib3, you would implement `IAnimatable`. In GeckoLib4, there are a handful of specific interfaces that you select from depending on your animatable type.
+These are important because they hold useful builtin methods that will likely be critical for your interaction with GeckoLib
+
+| Animatable Type  | Interface |
+| ------------- | ------------- |
+| Entity | `GeoEntity` |
+| Projectile | `GeoEntity` |
+| BlockEntity | `GeoBlockEntity` |
+| Item | `GeoItem` |
+| Armor | `GeoItem` |
+| Existing Entity | `GeoReplacedEntity` |
+
+## Creating your `AnimationFactory`
+With exception to the very newest of the GeckoLib3 versions, you previously instantiated your `AnimationFactory` with its constructor. In GeckoLib4, you instantiate your factory with `GeckoLibUtil.createFactory(Animatable)`.
+This allows GeckoLib to create a factory of an appropriate type for your animatable
