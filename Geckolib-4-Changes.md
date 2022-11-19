@@ -24,7 +24,9 @@ Because of this, there will be some things you will need to change in your mod t
   - [Native data syncing](https://github.com/bernie-g/geckolib/wiki/Geckolib-4-Changes#native-data-syncing)
   - [Server-triggerable animations](https://github.com/bernie-g/geckolib/wiki/Geckolib-4-Changes#server-triggerable-animations)
 - Examples
-  - [Example Entity in GeckoLib4](https://github.com/bernie-g/geckolib/wiki/Geckolib-4-Changes#example-entity-in-geckolib4)
+  - [Example Entity](https://github.com/bernie-g/geckolib/wiki/Geckolib-4-Changes#example-entity)
+  - [Example Item](https://github.com/bernie-g/geckolib/wiki/Geckolib-4-Changes#example-item)
+  - [Example Armor](https://github.com/bernie-g/geckolib/wiki/Geckolib-4-Changes#example-armor)
 
 ## Change Summary
 Due to the extent of the overhaul in 4.0, there's not really any point in listing out all changes.
@@ -324,6 +326,44 @@ public final class ExampleItem extends Item implements GeoItem {
 			triggerAnim(player, GeoItem.getOrAssignId(player.getItemInHand(hand), serverLevel), "shoot_controller", "shoot");
 
 		return super.use(level, player, hand);
+	}
+
+	@Override
+	public AnimationFactory getFactory() {
+		return this.factory;
+	}
+}
+```
+
+## Example Armor
+```java
+public final class ExampleArmor extends ArmorItem implements GeoItem {
+	private final AnimationFactory factory = GeckoLibUtil.createFactory(this);
+
+	public ExampleArmor(ArmorMaterial armorMaterial, EquipmentSlot slot, Properties properties) {
+		super(armorMaterial, slot, properties);
+	}
+
+	@Override
+	public void initializeClient(Consumer<IClientItemExtensions> consumer) {
+		consumer.accept(new IClientItemExtensions() {
+			private ExampleArmorRenderer<?> renderer;
+
+			@Override
+			public @NotNull HumanoidModel<?> getHumanoidArmorModel(LivingEntity livingEntity, ItemStack itemStack, EquipmentSlot equipmentSlot, HumanoidModel<?> original) {
+				if (this.renderer == null)
+					this.renderer = new ExampleArmorRenderer();
+
+				this.renderer.prepForRender(livingEntity, itemStack, equipmentSlot, original);
+
+				return this.renderer;
+			}
+		});
+	}
+
+	@Override
+	public void registerControllers(AnimatableManager<?> manager) {
+		manager.addController(DefaultAnimations.genericIdleController(this));
 	}
 
 	@Override
