@@ -3,6 +3,29 @@
 GeckoLib 4.0 was a substantial overhaul of the entire library and all of its associated classes.
 Because of this, there will be some things you will need to change in your mod to update your mod to work with GeckoLib 4.0+
 
+# Table of Contents
+- [Change Summary](https://github.com/bernie-g/geckolib/wiki/Geckolib-4-Changes#change-summary)
+  - [Class Renames](https://github.com/bernie-g/geckolib/wiki/Geckolib-4-Changes#class-renames)
+  - [Class Merges/Removals](https://github.com/bernie-g/geckolib/wiki/Geckolib-4-Changes#class-mergesremovals)
+- [Creating your Animatable class](https://github.com/bernie-g/geckolib/wiki/Geckolib-4-Changes#creating-your-animatable-class)
+- [Creating your AnimationFactory](https://github.com/bernie-g/geckolib/wiki/Geckolib-4-Changes#creating-your-animationfactory)
+- [Creating your RawAnimation (Previously AnimationBuilder)](https://github.com/bernie-g/geckolib/wiki/Geckolib-4-Changes#creating-your-rawanimation-previously-animationbuilder)
+  - [Default loop type](https://github.com/bernie-g/geckolib/wiki/Geckolib-4-Changes#default-loop-type)
+- [Making a GeoArmor](https://github.com/bernie-g/geckolib/wiki/Geckolib-4-Changes#making-a-geoarmor)
+- Other notable changes
+  - [Custom RenderType for animatables](https://github.com/bernie-g/geckolib/wiki/Geckolib-4-Changes#custom-rendertype-for-animatables)
+  - [Custom LoopTypes](https://github.com/bernie-g/geckolib/wiki/Geckolib-4-Changes#custom-looptypes)
+  - [Custom EasingTypes](https://github.com/bernie-g/geckolib/wiki/Geckolib-4-Changes#custom-easingtypes)
+  - [Render Layers](https://github.com/bernie-g/geckolib/wiki/Geckolib-4-Changes#render-layers)
+  - [ExtendedGeoEntityRenderer](https://github.com/bernie-g/geckolib/wiki/Geckolib-4-Changes#extendedgeoentityrenderer)
+  - [Defaulted GeoModels](https://github.com/bernie-g/geckolib/wiki/Geckolib-4-Changes#defaulted-geomodels)
+  - [Default Animations](https://github.com/bernie-g/geckolib/wiki/Geckolib-4-Changes#default-animations)
+  - [DataTickets](https://github.com/bernie-g/geckolib/wiki/Geckolib-4-Changes#datatickets)
+  - [Native data syncing](https://github.com/bernie-g/geckolib/wiki/Geckolib-4-Changes#native-data-syncing)
+  - [Server-triggerable animations](https://github.com/bernie-g/geckolib/wiki/Geckolib-4-Changes#server-triggerable-animations)
+- Examples
+  - [Example Entity in GeckoLib4](https://github.com/bernie-g/geckolib/wiki/Geckolib-4-Changes#example-entity-in-geckolib4)
+
 ## Change Summary
 Due to the extent of the overhaul in 4.0, there's not really any point in listing out all changes.
 Instead we can give a quick summary of the things that are most likely to impact you as a mod dev.
@@ -170,7 +193,7 @@ E.G.
 Entity entity = event.getData(DataTickets.ENTITY);
 ```
 
-### Serializable DataTickets
+### Native data syncing
 New to GeckoLib4 is native data-syncing for animatables. This allows for mod devs to efficiently send quick data bites to relevant clients for handling on the client side without needing to register synched entity data or custom packets.
 
 This is done through [SerializableDataTickets](https://github.com/bernie-g/geckolib/blob/tslat/4.0/Forge/src/main/java/software/bernie/geckolib/network/SerializableDataTicket.java). Unlike normal `DataTickets`, the serializable variants _do_ require registration with GeckoLib to function.
@@ -234,7 +257,8 @@ public ExampleItem(Properties properties) {
 }
 ```
 
-## Example Entity in GeckoLib4
+# Examples
+## Example Entity
 ```java
 public class ExampleEntity extends PathfinderMob implements GeoEntity {
     private final AnimationFactory factory = GeckoLibUtil.createFactory(this);
@@ -257,5 +281,54 @@ public class ExampleEntity extends PathfinderMob implements GeoEntity {
     public AnimationFactory getFactory() {
         return this.factory;
     }
+}
+```
+
+## Example Item
+```java
+public final class ExampleItem extends Item implements GeoItem {
+	private final AnimationFactory factory = GeckoLibUtil.createFactory(this);
+
+	public ExampleItem(Properties properties) {
+		super(properties);
+
+		// Register our item as server-side handled.
+		// This enables both animation data syncing and server-side animation triggering
+		SingletonGeoAnimatable.registerSyncedAnimatable(this);
+	}
+
+	@Override
+	public void initializeClient(Consumer<IClientItemExtensions> consumer) {
+		consumer.accept(new IClientItemExtensions() {
+			private ExampleItemRenderer renderer;
+
+			@Override
+			public BlockEntityWithoutLevelRenderer getCustomRenderer() {
+				if (this.renderer == null)
+					this.renderer = new ExampleItemRenderer();
+
+				return this.renderer;
+			}
+		});
+	}
+
+	@Override
+	public void registerControllers(AnimatableManager<?> manager) {
+		manager.addController(new AnimationController<>(this, "shoot_controller", event -> PlayState.STOP)
+				.triggerableAnim("shoot", DefaultAnimations.ATTACK_SHOOT));
+	}
+
+	@Override
+	public InteractionResultHolder<ItemStack> use(Level level, Player player, InteractionHand hand) {
+		if (level instanceof ServerLevel serverLevel)
+			triggerAnim(player, GeoItem.getOrAssignId(player.getItemInHand(hand), serverLevel), "shoot_controller", "shoot");
+
+		return super.use(level, player, hand);
+	}
+
+	@Override
+	public AnimationFactory getFactory() {
+		return this.factory;
+	}
 }
 ```
