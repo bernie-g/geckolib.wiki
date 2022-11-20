@@ -282,7 +282,7 @@ public ExampleItem(Properties properties) {
 public class ExampleEntity extends PathfinderMob implements GeoEntity {
     private final AnimationFactory factory = GeckoLibUtil.createFactory(this);
 
-    public ExampleEntity (EntityType<? extends ExampleEntity> type, Level level) {
+    public ExampleEntity(EntityType<? extends ExampleEntity> type, Level level) {
         super(type, level);
     }
 
