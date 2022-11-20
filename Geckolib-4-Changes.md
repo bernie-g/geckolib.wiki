@@ -173,7 +173,7 @@ These are completely optional to use, but it is recommended to use them as they 
 Example entity usage:
 ```java
 public class MyEntityModel extends DefaultedEntityGeoModel<MyEntity> {
-	public MyEntity() {
+	public MyEntityModel() {
 		super(new ResourceLocation(MyMod.MOD_ID, "monster/my_entity"));
 	}
 
