@@ -38,7 +38,7 @@ repositories {
         maven { url 'https://dl.cloudsmith.io/public/geckolib3/geckolib/maven/' }
 }
 dependencies {
-        modImplementation fg.deobf('software.bernie.geckolib:geckolib-TBD:TBD')
+        modImplementation fg.deobf('software.bernie.geckolib:geckolib-forge-1.19.3:TBD')
 }
 ```
 Example: TBD
