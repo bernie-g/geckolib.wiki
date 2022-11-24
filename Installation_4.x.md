@@ -24,7 +24,7 @@ repositories {
         maven { url 'https://dl.cloudsmith.io/public/geckolib3/geckolib/maven/' }
 }
 dependencies {
-        modImplementation 'software.bernie.geckolib:geckolib-TBD:TBD'
+        modImplementation 'software.bernie.geckolib:geckolib-quilt-1.19.3:TBD'
 }
 ```
 Example: TBD
