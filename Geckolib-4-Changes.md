@@ -9,7 +9,7 @@ Because of this, there will be some things you will need to change in your mod t
   - [Class Merges/Removals](https://github.com/bernie-g/geckolib/wiki/Geckolib-4-Changes#class-mergesremovals)
   - [Conceptual Changes](https://github.com/bernie-g/geckolib/wiki/Geckolib-4-Changes#conceptual-changes)
 - [Creating your Animatable class](https://github.com/bernie-g/geckolib/wiki/Geckolib-4-Changes#creating-your-animatable-class)
-- [Creating your AnimationFactory](https://github.com/bernie-g/geckolib/wiki/Geckolib-4-Changes#creating-your-animationfactory)
+- [Creating your AnimatableInstanceCache](https://github.com/bernie-g/geckolib/wiki/Geckolib-4-Changes#creating-your-animatableinstancecache)
 - [Creating your RawAnimation (Previously AnimationBuilder)](https://github.com/bernie-g/geckolib/wiki/Geckolib-4-Changes#creating-your-rawanimation-previously-animationbuilder)
   - [Default loop type](https://github.com/bernie-g/geckolib/wiki/Geckolib-4-Changes#default-loop-type)
 - [Making a GeoArmor](https://github.com/bernie-g/geckolib/wiki/Geckolib-4-Changes#making-a-geoarmor)
@@ -38,6 +38,7 @@ The below list is **not** an exhaustive list of changes, these are just the ones
 
 ### Class Renames
 * `AnimationData` -> `AnimatableManager`
+* `AnimationFactory` -> `AnimatableInstanceCache`
 * `IGeoRenderer` -> `GeoRenderer`
 * `GeoLayerRenderer` -> `GeoRenderLayer`
 * `LayerGlowingAreasGeo` -> `AutoGlowingGeoLayer`
@@ -72,7 +73,7 @@ The below list is **not** an exhaustive list of changes, these are just the ones
 * Glowlayers now supports pre-made mask images instead of using mcmeta (optional, can still use mcmeta)
 * LoopTypes now support json-defined loop types
 * Custom LoopTypes and EasingTypes now supported natively
-* AnimationFactory split into two classes, uses factory method to get new instance
+* AnimationFactory split into two classes after being renamed, uses factory method to get new instance
 
 ## Creating your Animatable class
 Previously in GeckoLib3, you would implement `IAnimatable`. In GeckoLib4, there are a handful of specific interfaces that you select from depending on your animatable type.
@@ -92,13 +93,13 @@ E.G.
 public class ExampleEntity extends PathfinderMob implements GeoEntity
 ```
 
-## Creating your AnimationFactory
-With exception to the very newest of the GeckoLib3 versions, you previously instantiated your `AnimationFactory` with its constructor. In GeckoLib4, you instantiate your factory with `GeckoLibUtil.createFactory(Animatable)`.
-This allows GeckoLib to create a factory of an appropriate type for your animatable
+## Creating your AnimatableInstanceCache
+With exception to the very newest of the GeckoLib3 versions, you previously instantiated your `AnimationFactory` with its constructor. In GeckoLib4, this class has been renamed, and you instantiate your cache with `GeckoLibUtil.createInstanceCache(Animatable)`.
+This allows GeckoLib to create a cache of an appropriate type for your animatable
 
 E.G.
 ```java
-private final AnimationFactory factory = GeckoLibUtil.createFactory(this);
+private final AnimatableInstanceCache cache = GeckoLibUtil.createInstanceCache(this);
 ```
 
 ## Creating your RawAnimation (Previously AnimationBuilder)
@@ -280,7 +281,7 @@ public ExampleItem(Properties properties) {
 ## Example Entity
 ```java
 public class ExampleEntity extends PathfinderMob implements GeoEntity {
-    private final AnimationFactory factory = GeckoLibUtil.createFactory(this);
+    private final AnimatableInstanceCache cache = GeckoLibUtil.createInstanceCache(this);
 
     public ExampleEntity(EntityType<? extends ExampleEntity> type, Level level) {
         super(type, level);
@@ -296,8 +297,8 @@ public class ExampleEntity extends PathfinderMob implements GeoEntity {
     }
 
     @Override
-    public AnimationFactory getFactory() {
-        return this.factory;
+    public AnimatableInstanceCache getAnimatableInstanceCache() {
+        return this.cache;
     }
 }
 ```
@@ -305,7 +306,7 @@ public class ExampleEntity extends PathfinderMob implements GeoEntity {
 ## Example Item
 ```java
 public final class ExampleItem extends Item implements GeoItem {
-	private final AnimationFactory factory = GeckoLibUtil.createFactory(this);
+	private final AnimatableInstanceCache cache = GeckoLibUtil.createInstancecache(this);
 
 	public ExampleItem(Properties properties) {
 		super(properties);
@@ -345,8 +346,8 @@ public final class ExampleItem extends Item implements GeoItem {
 	}
 
 	@Override
-	public AnimationFactory getFactory() {
-		return this.factory;
+	public AnimatableInstanceCache getAnimatableInstanceCache() {
+		return this.cache;
 	}
 }
 ```
@@ -354,7 +355,7 @@ public final class ExampleItem extends Item implements GeoItem {
 ## Example Armor
 ```java
 public final class ExampleArmor extends ArmorItem implements GeoItem {
-	private final AnimationFactory factory = GeckoLibUtil.createFactory(this);
+	private final AnimatableInstanceCache cache = GeckoLibUtil.createInstanceCache(this);
 
 	public ExampleArmor(ArmorMaterial armorMaterial, EquipmentSlot slot, Properties properties) {
 		super(armorMaterial, slot, properties);
@@ -383,8 +384,8 @@ public final class ExampleArmor extends ArmorItem implements GeoItem {
 	}
 
 	@Override
-	public AnimationFactory getFactory() {
-		return this.factory;
+	public AnimatableInstanceCache getAnimatableInstanceCache() {
+		return this.cache;
 	}
 }
 ```
@@ -392,7 +393,7 @@ public final class ExampleArmor extends ArmorItem implements GeoItem {
 ## Example BlockEntity
 ```java
 public class ExampleBlockEntity extends BlockEntity implements GeoBlockEntity {
-	private final AnimationFactory factory = GeckoLibUtil.createFactory(this);
+	private final AnimatableInstanceCache cache= GeckoLibUtil.createInstanceCache(this);
 
 	public ExampleBlockEntity(BlockPos pos, BlockState state) {
 		super(TileRegistry.EXAMPLE_BLOCK_ENTITY.get(), pos, state);
@@ -413,8 +414,8 @@ public class ExampleBlockEntity extends BlockEntity implements GeoBlockEntity {
 	}
 
 	@Override
-	public AnimationFactory getFactory() {
-		return this.factory;
+	public AnimatableInstanceCache getAnimatableInstanceCache() {
+		return this.cache;
 	}
 }
 ```
