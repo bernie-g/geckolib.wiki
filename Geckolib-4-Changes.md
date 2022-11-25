@@ -18,7 +18,7 @@ Because of this, there will be some things you will need to change in your mod t
   - [Custom LoopTypes](https://github.com/bernie-g/geckolib/wiki/Geckolib-4-Changes#custom-looptypes)
   - [Custom EasingTypes](https://github.com/bernie-g/geckolib/wiki/Geckolib-4-Changes#custom-easingtypes)
   - [Render Layers](https://github.com/bernie-g/geckolib/wiki/Geckolib-4-Changes#render-layers)
-  - [ExtendedGeoEntityRenderer](https://github.com/bernie-g/geckolib/wiki/Geckolib-4-Changes#extendedgeoentityrenderer)
+  - [DynamicGeoEntityRenderer](https://github.com/bernie-g/geckolib/wiki/Geckolib-4-Changes#dynamicgeoentityrenderer)
   - [Defaulted GeoModels](https://github.com/bernie-g/geckolib/wiki/Geckolib-4-Changes#defaulted-geomodels)
   - [Default Animations](https://github.com/bernie-g/geckolib/wiki/Geckolib-4-Changes#default-animations)
   - [DataTickets](https://github.com/bernie-g/geckolib/wiki/Geckolib-4-Changes#datatickets)
@@ -162,10 +162,11 @@ Render Layers have been expanded greatly in GeckoLib4. Not only does the base la
 
 In addition to this, [several additional layers](https://github.com/bernie-g/geckolib/tree/tslat/4.0/Forge/src/main/java/software/bernie/geckolib/renderer/layer) have been bundled in for use, such as a layer for [dynamically hiding/showing bones](https://github.com/bernie-g/geckolib/blob/tslat/4.0/Forge/src/main/java/software/bernie/geckolib/renderer/layer/FastBoneFilterGeoLayer.java), or one to [render items or blocks](https://github.com/bernie-g/geckolib/blob/tslat/4.0/Forge/src/main/java/software/bernie/geckolib/renderer/layer/BlockAndItemGeoLayer.java) alongside the model.
 
-### ExtendedGeoEntityRenderer
+### DynamicGeoEntityRenderer
 Previously in GeckoLib3, `ExtendedGeoEntityRenderer` bundled several additional rendering functions for more advanced animatable rendering.
 In GeckoLib4, about half of that functionality has been split into various `GeoRenderLayers` allowing for any animatable to take advantage of the functionality.
-`ExtendedGeoEntityRenderer` is now primarily used for per-bone render overrides, such as custom textures or render types.
+Additionally, the class has been renamed to `DynamicGeoEntityRenderer`.
+`DynamicGeoEntityRenderer` is now primarily used for per-bone render overrides, such as custom textures or render types.
 
 ### Defaulted GeoModels
 GeckoLib4+ provides several [built-in](https://github.com/bernie-g/geckolib/tree/tslat/4.0/Forge/src/main/java/software/bernie/geckolib/model) animatable model subclasses. These defaulted classes allow for easy and consistent handling of animatable asset paths.
