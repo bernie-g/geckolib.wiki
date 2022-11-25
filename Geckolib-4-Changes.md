@@ -41,6 +41,7 @@ The below list is **not** an exhaustive list of changes, these are just the ones
 * `AnimationFactory` -> `AnimatableInstanceCache`
 * `IGeoRenderer` -> `GeoRenderer`
 * `GeoLayerRenderer` -> `GeoRenderLayer`
+* `ExtendedGeoEntityRenderer` -> `DynamicGeoEntityRenderer`
 * `LayerGlowingAreasGeo` -> `AutoGlowingGeoLayer`
 * `AnimatedGeoModel` -> `GeoModel`
 * `GeckoLibIdTracker` -> `AnimatableIdCache`
