@@ -75,6 +75,7 @@ The below list is **not** an exhaustive list of changes, these are just the ones
 * LoopTypes now support json-defined loop types
 * Custom LoopTypes and EasingTypes now supported natively
 * AnimationFactory split into two classes after being renamed, uses factory method to get new instance
+* Bedrock Animation Format is now supported, along with with catmullRom/smooth easing.
 
 ## Creating your Animatable class
 Previously in GeckoLib3, you would implement `IAnimatable`. In GeckoLib4, there are a handful of specific interfaces that you select from depending on your animatable type.
