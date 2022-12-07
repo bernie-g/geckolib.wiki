@@ -49,6 +49,7 @@ The below list is **not** an exhaustive list of changes, these are just the ones
 * `IAnimatable` -> `GeoAnimatable`
 * `IBone` -> `CoreGeoBone`
 * `ILoopType` -> `Animation$LoopType`
+* `AnimationEvent` -> `AnimationState`
 
 ### Class Merges/Removals
 * `AbstractLayerGeo` -> Merged into `GeoRenderLayer`
@@ -75,7 +76,8 @@ The below list is **not** an exhaustive list of changes, these are just the ones
 * LoopTypes now support json-defined loop types
 * Custom LoopTypes and EasingTypes now supported natively
 * AnimationFactory split into two classes after being renamed, uses factory method to get new instance
-* Bedrock Animation Format is now supported, along with with catmullRom/smooth easing.
+* Bedrock Animation Format is now supported, along with with catmullRom/smooth easing
+* AnimationControllers are now registered to a registrar, as opposed to directly to the AnimatableManager, and animation controllers are now reliably ordered in operation
 
 ## Creating your Animatable class
 Previously in GeckoLib3, you would implement `IAnimatable`. In GeckoLib4, there are a handful of specific interfaces that you select from depending on your animatable type.
@@ -199,21 +201,23 @@ It also contains several generic animation controller factories, allowing you to
 E.G.
 ```java
 // Here we register two controllers that automatically handles walking, idling, and attacking for us
-public void registerControllers(AnimatableManager<?> manager) {
-	manager.addController(DefaultAnimations.genericWalkIdleController(this));
-	manager.addController(DefaultAnimations.genericAttackAnimation(this, DefaultAnimations.ATTACK_STRIKE));
+public void registerControllers(AnimatableManager.ControllerRegistrar controllers) {
+	controllers.add(
+		DefaultAnimations.genericWalkIdleController(this),
+		DefaultAnimations.genericAttackAnimation(this, DefaultAnimations.ATTACK_STRIKE)
+	);
 }
 ```
 
 ### DataTickets
 GeckoLib4 makes use of a functionality called `DataTickets`. These are generified objects that act as 'keys' for transient data in GeckoLib.
-For example, the `AnimationEvent` class no longer has a `getExtraDataOfType` method. Instead, it's replaced with a `getData` method that takes a `DataTicket` key. This returns the exact data that has been stored either by you or GeckoLib previously, without requiring you to filter out potential unwanted values.
+For example, the `AnimationState` class no longer has a `getExtraDataOfType` method. Instead, it's replaced with a `getData` method that takes a `DataTicket` key. This returns the exact data that has been stored either by you or GeckoLib previously, without requiring you to filter out potential unwanted values.
 
 GeckoLib stores a handful of default `DataTicket` implementations in the [DataTickets](https://github.com/bernie-g/geckolib/blob/tslat/4.0/Forge/src/main/java/software/bernie/geckolib/constant/DataTickets.java) class, but you can create your own at any time without any registration required.
 
 E.G.
 ```java
-Entity entity = event.getData(DataTickets.ENTITY);
+Entity entity = state.getData(DataTickets.ENTITY);
 ```
 
 ### Native data syncing
@@ -245,14 +249,14 @@ public ExampleItem(Properties properties) {
 
 ### Server-triggerable animations
 New to GeckoLib4 is the ability to trigger animations in an animatable, from the server! This opens a lot of interesting options for more complex objects and animations.
-Triggered animations will override the `AnimationEvent` calls for the `AnimationController` that is running it for the duration that it is being run, so it is recommended that you only trigger non-looping animations, but it can still be stopped by calling `stop()` on the controller at any stage.
+Triggered animations will override the `AnimationState` calls for the `AnimationController` that is running it for the duration that it is being run, so it is recommended that you only trigger non-looping animations, but it can still be stopped by calling `stop()` on the controller at any stage.
 
 To use this system, we must first tell our controller that they have a triggerable animation. This is done by calling `.triggerableAnim` on the controller when we instantiate it, giving it a trigger name, and the `RawAnimation` associated with the trigger
 
 E.G.
 ```java
-public void registerControllers(AnimatableManager<?> manager) {
-    manager.addController(new AnimationController<>(this, "shoot_controller", event -> PlayState.STOP)
+public void registerControllers(AnimatableManager.ControllerRegistrar controllers) {
+    controllers.add(new AnimationController<>(this, "shoot_controller", state -> PlayState.STOP)
         .triggerableAnim("shoot", SHOOT_ANIM);
 }
 ```
@@ -291,12 +295,8 @@ public class ExampleEntity extends PathfinderMob implements GeoEntity {
     }
 
 	@Override
-    public void registerControllers(AnimatableManager<?> manager) {
-        manager.addController(new AnimationController<>(this, "idle", 5, event -> {
-            event.getController().setAnimation(DefaultAnimations.IDLE);
-
-            return PlayState.CONTINUE;
-        }));
+    public void registerControllers(AnimatableManager.ControllerRegistrar controllers) {
+        controllers.add(new AnimationController<>(this, "idle", 5, state -> state.setAndContinue(DefaultAnimations.IDLE)));
     }
 
     @Override
@@ -335,8 +335,8 @@ public final class ExampleItem extends Item implements GeoItem {
 	}
 
 	@Override
-	public void registerControllers(AnimatableManager<?> manager) {
-		manager.addController(new AnimationController<>(this, "shoot_controller", event -> PlayState.STOP)
+	public void registerControllers(AnimatableManager.ControllerRegistrar controllers) {
+		controllers.add(new AnimationController<>(this, "shoot_controller", state -> PlayState.STOP)
 				.triggerableAnim("shoot", DefaultAnimations.ATTACK_SHOOT));
 	}
 
@@ -382,8 +382,8 @@ public final class ExampleArmor extends ArmorItem implements GeoItem {
 	}
 
 	@Override
-	public void registerControllers(AnimatableManager<?> manager) {
-		manager.addController(DefaultAnimations.genericIdleController(this));
+	public void registerControllers(AnimatableManager.ControllerRegistrar controllers) {
+		controllers.add(DefaultAnimations.genericIdleController(this));
 	}
 
 	@Override
@@ -403,16 +403,14 @@ public class ExampleBlockEntity extends BlockEntity implements GeoBlockEntity {
 	}
 
 	@Override
-	public void registerControllers(AnimatableManager<?> manager) {
-		manager.addController(new AnimationController<>(this, event -> {
+	public void (AnimatableManager.ControllerRegistrar controllers) {
+		controllers.add(new AnimationController<>(this, state -> {
 			if (getLevel().getDayTime() > 23000 || getLevel().getDayTime() < 13000) {
-				event.getController().setAnimation(DefaultAnimations.REST);
+				return state.setAndContinue(DefaultAnimations.REST);
 			}
 			else {
-				event.getController().setAnimation(DefaultAnimations.IDLE);
+				return state.setAndContinue(DefaultAnimations.IDLE);
 			}
-
-			return PlayState.CONTINUE;
 		}));
 	}
 
