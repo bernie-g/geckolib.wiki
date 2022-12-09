@@ -10,7 +10,7 @@ repositories {
         maven { url 'https://dl.cloudsmith.io/public/geckolib3/geckolib/maven/' }
 }
 dependencies {
-        modImplementation 'software.bernie.geckolib:geckolib-fabric-1.19.3:4.0.0'
+        modImplementation 'software.bernie.geckolib:geckolib-fabric-1.19.3:4.0.1'
 }
 ```
 Example: TBD
@@ -24,7 +24,7 @@ repositories {
         maven { url 'https://dl.cloudsmith.io/public/geckolib3/geckolib/maven/' }
 }
 dependencies {
-        modImplementation 'software.bernie.geckolib:geckolib-quilt-1.19.3:4.0.0'
+        modImplementation 'software.bernie.geckolib:geckolib-quilt-1.19.3:4.0.1'
 }
 ```
 Example: TBD
@@ -38,7 +38,7 @@ repositories {
         maven { url 'https://dl.cloudsmith.io/public/geckolib3/geckolib/maven/' }
 }
 dependencies {
-        modImplementation fg.deobf('software.bernie.geckolib:geckolib-forge-1.19.3:TBD')
+        modImplementation fg.deobf('software.bernie.geckolib:geckolib-forge-1.19.3:4.0.1')
 }
 ```
 Example: TBD
