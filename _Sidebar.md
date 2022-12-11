@@ -5,7 +5,7 @@
 <details><summary>Geckolib 3.x</summary>
 
 - [Installation](https://github.com/bernie-g/geckolib/wiki/Installation)
-  - [MultiLoader 1.19.2+ Installation](https://github.com/Witixin1512/GeckoLib-MultiLoader-Template#readme)
+  - [MultiLoader 1.19.2 Installation](https://github.com/Witixin1512/GeckoLib-MultiLoader-Template/tree/gl3-vanillagradle#readme)
 - [Getting Started](https://github.com/bernie-g/geckolib/wiki/Getting-Started)
 - Basic
   - [Models](https://github.com/bernie-g/geckolib/wiki/Models)
@@ -36,6 +36,7 @@
 <details><summary>Geckolib 4.x</summary>
 
 - [Installation](https://github.com/bernie-g/geckolib/wiki/Installation_4.x)
+  - [MultiLoader 1.19.3+ Installation](https://github.com/Witixin1512/GeckoLib-MultiLoader-Template/tree/gl4-vanillagradle#readme)
 - [Getting Started](https://github.com/bernie-g/geckolib/wiki/Getting-Started)
 - [Upgrading from GeckoLib 3.1.x to 4.0](https://github.com/bernie-g/geckolib/wiki/Geckolib-4-Changes)
 
