@@ -6,6 +6,10 @@ Occasionally you may run into issues with GeckoLib. Before submitting an issue, 
 Make sure that you set your animation to loop in BlockBench. You can always use the overload of `AnimationBuilder#setAnimation()` that takes a loop parameter. This will override the loop value set in BlockBench.
 
 
+## Animations don't play with Shaders!
+
+This is likely the animation using transition ticks in it's controller, due to the changes that Optifine and Iris does to the render of Minecraft, this breaks the transitions and the animation doesn't play. This would be on Optifine and Iris to fix as it's an external change.
+
 ## Animations take too long/too short to transition
 
 Make sure your transition length is in ticks. You can change this value in the `AnimationController` constructor or by setting the field directly.
