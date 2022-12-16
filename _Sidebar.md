@@ -38,6 +38,21 @@
 - [Installation](https://github.com/bernie-g/geckolib/wiki/Installation_4.x)
   - [MultiLoader 4.0 Installation](https://github.com/Witixin1512/GeckoLib-MultiLoader-Template/tree/gl4-vanillagradle#readme)
 - [Getting Started](https://github.com/bernie-g/geckolib/wiki/Getting-Started)
+- Basic
+  - [Models](https://github.com/bernie-g/geckolib/wiki/Models4.0)
+  - [Entity Animations](https://github.com/bernie-g/geckolib/wiki/Entity-Animations4.0)
+  - [Block Animations](https://github.com/bernie-g/geckolib/wiki/Block-Animations4.0)
+  - [Item Animations](https://github.com/bernie-g/geckolib/wiki/Item-Animations4.0)
+  - [Armor Animations](https://github.com/bernie-g/geckolib/wiki/Armor-Animations4.0)
+  - [Animation Basics](https://github.com/bernie-g/geckolib/wiki/Animation-Basics4.0)
+  - [Examples](https://github.com/bernie-g/geckolib/wiki/Examples4.0)
+- Advanced
+  - [Item/Armor Rendering](https://github.com/bernie-g/geckolib/wiki/Item-Armor-Rendering4.0)
+  - [Effect Keyframes](https://github.com/bernie-g/geckolib/wiki/Effect-Keyframes)
+  - [Molang](https://github.com/bernie-g/geckolib/wiki/Molang)
+- Miscellaneous
+  - [Miscellaneous Topics](https://github.com/bernie-g/geckolib/wiki/Miscellaneous4.0)
+  - [FAQs](https://github.com/bernie-g/geckolib/wiki/FAQ4.0)
 - [Upgrading from GeckoLib 3.1.x to 4.0](https://github.com/bernie-g/geckolib/wiki/Geckolib-4-Changes)
 
 </details>
