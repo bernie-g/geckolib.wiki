@@ -47,7 +47,7 @@
   - [Animation Basics](https://github.com/bernie-g/geckolib/wiki/Animation-Basics4.0)
   - [Examples](https://github.com/bernie-g/geckolib/wiki/Examples4.0)
 - Advanced
-  - [Item/Armor Rendering](https://github.com/bernie-g/geckolib/wiki/Item-Armor-Rendering4.0)
+  - [Layers](https://github.com/bernie-g/geckolib/wiki/Layers)
   - [Effect Keyframes](https://github.com/bernie-g/geckolib/wiki/Effect-Keyframes)
   - [Molang](https://github.com/bernie-g/geckolib/wiki/Molang)
 - Miscellaneous
