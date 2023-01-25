@@ -13,7 +13,6 @@ dependencies {
         modImplementation 'software.bernie.geckolib:geckolib-quilt-1.18:3.0.45'
 }
 ```
-Example: https://github.com/AzureDoom/MCDoom/blob/quilt1.18/build.gradle
 
 **Quilt 1.19.2**
 
@@ -25,7 +24,6 @@ dependencies {
         modImplementation 'software.bernie.geckolib:geckolib-quilt-1.19:3.1.39'
 }
 ```
-Example: https://github.com/AzureDoom/MCDoom/blob/quilt1.19/build.gradle
 
 ## For Fabric use:
 
@@ -39,7 +37,6 @@ dependencies {
         modImplementation 'software.bernie.geckolib:geckolib-fabric-1.16.5:3.0.107:dev'
 }
 ```
-Example: https://github.com/AzureDoom/MCDoom/blob/fabric1.16/build.gradle
 
 **Fabric 1.17 UNSUPPORTED**
 
@@ -51,7 +48,6 @@ dependencies {
         modImplementation 'software.bernie.geckolib:geckolib-fabric-1.17:3.0.32'
 }
 ```
-Example: https://github.com/AzureDoom/MCDoom/blob/fabric1.17/build.gradle
 
 **Fabric 1.18**
 
@@ -63,7 +59,6 @@ dependencies {
         modImplementation 'software.bernie.geckolib:geckolib-fabric-1.18:3.0.80'
 }
 ```
-Example: https://github.com/AzureDoom/MCDoom/blob/fabric1.18/build.gradle
 
 **Fabric 1.19.2**
 
@@ -75,7 +70,6 @@ dependencies {
         modImplementation 'software.bernie.geckolib:geckolib-fabric-1.19:3.1.38'
 }
 ```
-Example: https://github.com/AzureDoom/MCDoom/blob/fabric1.19/build.gradle
 
 ## For Forge use:
     
@@ -113,7 +107,6 @@ dependencies {
         implementation fg.deobf('software.bernie.geckolib:geckolib-forge-1.16.5:3.0.106')
 }
 ```
-Example: https://github.com/AzureDoom/MCDoom/blob/forge1.16/build.gradle
 
 **Forge 1.17.1 UNSUPPORTED**
 
@@ -125,7 +118,6 @@ dependencies{
         implementation fg.deobf('software.bernie.geckolib:geckolib-1.17.1-forge:3.0.15')
 }
 ```
-Example: https://github.com/AzureDoom/MCDoom/blob/forge1.17/build.gradle
 
 **Forge 1.18**
 
@@ -137,7 +129,6 @@ dependencies{
         implementation fg.deobf('software.bernie.geckolib:geckolib-forge-1.18:3.0.57')
 }
 ```
-Example: https://github.com/AzureDoom/MCDoom/blob/forge1.18/build.gradle
 
 **Forge 1.19.2**
 
@@ -149,7 +140,6 @@ dependencies{
         implementation fg.deobf('software.bernie.geckolib:geckolib-forge-1.19:3.1.39')
 }
 ```
-Example: https://github.com/AzureDoom/MCDoom/blob/forge1.19/build.gradle
 
 **FAILURE**
 
