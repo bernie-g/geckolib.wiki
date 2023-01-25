@@ -13,7 +13,6 @@ dependencies {
         modImplementation 'software.bernie.geckolib:geckolib-fabric-1.19.3:4.0.3'
 }
 ```
-Example: [Fabric](https://github.com/AzureDoom/MCDoom/blob/fabric1.19/build.gradle#L28-L42)
 
 ## For Quilt use:
 
@@ -27,7 +26,6 @@ dependencies {
         modImplementation 'software.bernie.geckolib:geckolib-quilt-1.19.3:4.0.3'
 }
 ```
-Example: TBD
 
 ## For Forge use:
 
@@ -41,7 +39,6 @@ dependencies {
         implementation fg.deobf('software.bernie.geckolib:geckolib-forge-1.19.3:4.0.3')
 }
 ```
-Example: [Forge](https://github.com/AzureDoom/MCDoom/blob/forge1.19/build.gradle#L78-L90)
 
 **FAILURE**
 
