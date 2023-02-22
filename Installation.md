@@ -21,7 +21,7 @@ repositories {
         maven { url 'https://dl.cloudsmith.io/public/geckolib3/geckolib/maven/' }
 }
 dependencies {
-        modImplementation 'software.bernie.geckolib:geckolib-quilt-1.19:3.1.39'
+        modImplementation 'software.bernie.geckolib:geckolib-quilt-1.19:3.1.41'
 }
 ```
 
@@ -67,7 +67,7 @@ repositories {
         maven { url 'https://dl.cloudsmith.io/public/geckolib3/geckolib/maven/' }
 }
 dependencies {
-        modImplementation 'software.bernie.geckolib:geckolib-fabric-1.19:3.1.38'
+        modImplementation 'software.bernie.geckolib:geckolib-fabric-1.19:3.1.40'
 }
 ```
 
@@ -137,7 +137,7 @@ repositories{
         maven { url 'https://dl.cloudsmith.io/public/geckolib3/geckolib/maven/' }
 }
 dependencies{
-        implementation fg.deobf('software.bernie.geckolib:geckolib-forge-1.19:3.1.39')
+        implementation fg.deobf('software.bernie.geckolib:geckolib-forge-1.19:3.1.40')
 }
 ```
 
