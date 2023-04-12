@@ -1,4 +1,4 @@
-![geckolib](https://geckolib.com/assets/images/bh_GL_header.png)
+![geckolib](https://f000.backblazeb2.com/file/softwarelocker/bh_GL_header.png)
 <p align="center">
   <a href="https://discord.gg/pPEqBgJtZW"align="center"><img src="https://img.shields.io/discord/730912704776110121?color=green&label=Discord&logo=Discord&logoColor=green&style=for-the-badge" alt="discord"/></a> <a href="https://www.patreon.com/geckosmods"><img src="https://img.shields.io/endpoint.svg?url=https://shieldsio-patreon.vercel.app/api?username=geckosmods&type=patrons&style=for-the-badge&color=green&logoColor=green" alt="patreon"/> </a>
 </p>
