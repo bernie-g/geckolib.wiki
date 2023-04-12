@@ -5,7 +5,7 @@
 
 <h1 style="font-size:10vw" align="center">GeckoLib is an animation engine for Minecraft Mods, with support for complex 3D keyframe-based animations, 30+ easings, concurrent animation support, sound and particle keyframes, event keyframes, and more. Available for Forge 1.12/1.15/1.16/1.17/1.18/1.19, Fabric 1.16/1.17/1.18/1.19, and Quilt 1.18/1.19.</h1>
 
-<img src="hhttps://f000.backblazeb2.com/file/softwarelocker/bh_GL_2.png" alt="logo"/> 
+<img src="https://f000.backblazeb2.com/file/softwarelocker/bh_GL_2.png" alt="logo"/> 
 
 <h3 align="center">
 <b>Please see the <a href="https://github.com/bernie-g/geckolib/wiki/Getting-Started">Getting Started guide</a> for detailed installation instructions per modding framework.
