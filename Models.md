@@ -59,6 +59,8 @@ public class JackInTheBoxModel extends AnimatedGeoModel<JackInTheBoxItem> {
 }
 ```
 
+</details>
+
 ## Defaulted Models
 New to GeckoLib4 are 'Defaulted' GeoModels.
 These are pre-designed model classes that allow you to make your model with next to no effort.
