@@ -39,7 +39,7 @@
   - [MultiLoader 4.0 Installation](https://github.com/Witixin1512/GeckoLib-MultiLoader-Template/tree/gl4-vanillagradle#readme)
 - [Getting Started](https://github.com/bernie-g/geckolib/wiki/Getting-Started)
 - Basic
-  - [Models](https://github.com/bernie-g/geckolib/wiki/Models4.0)
+  - [Models](https://github.com/bernie-g/geckolib/wiki/Models)
   - [Entity Animations](https://github.com/bernie-g/geckolib/wiki/Entity-Animations4.0)
   - [Block Animations](https://github.com/bernie-g/geckolib/wiki/Block-Animations4.0)
   - [Item Animations](https://github.com/bernie-g/geckolib/wiki/Item-Animations4.0)
