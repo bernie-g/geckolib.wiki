@@ -8,7 +8,7 @@
 <img src="https://f000.backblazeb2.com/file/softwarelocker/bh_GL_2.png" alt="logo"/> 
 
 <h3 align="center">
-<b>Please see the <a href="https://github.com/bernie-g/geckolib/wiki/Getting-Started">Getting Started guide</a> for detailed installation instructions per modding framework.
+<b>Please see the <a href="https://github.com/bernie-g/geckolib/wiki/Getting-Started">Getting Started</a> guide for detailed installation instructions per modding framework.
 </h3>
 
 <img src="https://f000.backblazeb2.com/file/softwarelocker/bh_GL_4.png" alt="logo"/> 
