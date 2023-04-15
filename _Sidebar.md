@@ -8,7 +8,7 @@
   - [MultiLoader 3.1 1.19.2 Installation](https://github.com/Witixin1512/GeckoLib-MultiLoader-Template/tree/gl3-vanillagradle#readme)
 - [Getting Started](https://github.com/bernie-g/geckolib/wiki/Getting-Started)
 - Basic
-  - [Models](https://github.com/bernie-g/geckolib/wiki/Models)
+  - [Models](https://github.com/bernie-g/geckolib/wiki/Models-(Geckolib3))
   - [Entity Animations](https://github.com/bernie-g/geckolib/wiki/Entity-Animations)
   - [Block Animations](https://github.com/bernie-g/geckolib/wiki/Block-Animations)
   - [Item Animations](https://github.com/bernie-g/geckolib/wiki/Item-Animations)
