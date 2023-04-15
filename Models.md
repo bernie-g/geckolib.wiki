@@ -16,17 +16,17 @@ public class JackInTheBoxModel extends GeoModel<JackInTheBoxItem> {
 
 	@Override
 	public ResourceLocation getModelResource(JackInTheBoxItem animatable) {
-		return this.modelPath;
+		return modelPath;
 	}
 
 	@Override
 	public ResourceLocation getTextureResource(JackInTheBoxItem animatable) {
-		return this.texturePath;
+		return texturePath;
 	}
 
 	@Override
 	public ResourceLocation getAnimationResource(JackInTheBoxItem animatable) {
-		return this.animationsPath;
+		return animationsPath;
 	}
 }
 ```
@@ -44,20 +44,39 @@ public class JackInTheBoxModel extends AnimatedGeoModel<JackInTheBoxItem> {
 
 	@Override
 	public Identifier getModelResource(JackInTheBoxItem animatable) {
-		return this.modelPath;
+		return modelPath;
 	}
 
 	@Override
 	public Identifier getTextureResource(JackInTheBoxItem animatable) {
-		return this.texturePath;
+		return texturePath;
 	}
 
 	@Override
 	public Identifier getAnimationResource(JackInTheBoxItem animatable) {
-		return this.animationsPath;
+		return animationsPath;
 	}
 }
 ```
+
+## Defaulted Models
+New to GeckoLib4 are 'Defaulted' GeoModels.
+These are pre-designed model classes that allow you to make your model with next to no effort.
+They also encourage consistency of file organisation, and efficient model handling.
+
+It is **__highly__** recommended that you use one of the defaulted model classes.
+
+<details>
+<summary>Click here for example</summary>
+
+```java
+new DefaultedGeoEntityModel(new ResourceLocation(GeckoLib.MOD_ID, "bat"));
+```
+
+This creates a new GeoModel, and sets the following paths automagically:
+* Texture: `textures/entity/bat.png`
+* Model: `geo/entity/bat.geo.json`
+* Animation: `animations/entity/bat.animation.json`
 
 </details>
 
