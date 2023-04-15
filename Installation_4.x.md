@@ -1,5 +1,7 @@
 # Installing the Library
-To install the actual Geckolib library, insert this dependency snippet into your build.gradle. 
+To install the actual GeckoLib library, insert this dependency snippet into your build.gradle. 
+
+NOTE: This does not go in the buildscript section of your build.gradle!
 
 ## For Fabric use:
 
@@ -10,7 +12,7 @@ repositories {
         maven { url 'https://dl.cloudsmith.io/public/geckolib3/geckolib/maven/' }
 }
 dependencies {
-        modImplementation 'software.bernie.geckolib:geckolib-fabric-1.19.3:4.0.4'
+        modImplementation 'software.bernie.geckolib:geckolib-fabric-1.19.4:4.1.3'
 }
 ```
 
@@ -23,7 +25,7 @@ repositories {
         maven { url 'https://dl.cloudsmith.io/public/geckolib3/geckolib/maven/' }
 }
 dependencies {
-        modImplementation 'software.bernie.geckolib:geckolib-quilt-1.19.3:4.0.4'
+        modImplementation 'software.bernie.geckolib:geckolib-quilt-1.19.4:4.1.3'
 }
 ```
 
@@ -36,15 +38,11 @@ repositories {
         maven { url 'https://dl.cloudsmith.io/public/geckolib3/geckolib/maven/' }
 }
 dependencies {
-        implementation fg.deobf('software.bernie.geckolib:geckolib-forge-1.19.3:4.0.4')
+        implementation fg.deobf('software.bernie.geckolib:geckolib-forge-1.19.4:4.1.3')
 }
 ```
 
-**FAILURE**
-
-Do not put this in your build script section!
-
-## Installing the BB Plugin
+## Installing the Blockbench plugin
 1. To install the plugin, start Blockbench and open the file File menu in the top left corner.
 2. Select Plugins... to open the built-in plugin browser.
 3. Make sure you are in the Available tab, then search for the plugin. Ex: `GeckoLib Animation Utils`
