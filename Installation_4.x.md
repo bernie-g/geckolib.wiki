@@ -5,7 +5,7 @@ NOTE: This does not go in the buildscript section of your build.gradle!
 
 ## For Fabric use:
 
-**Fabric 1.19.3**
+**Fabric 1.19.4**
 
 ```gradle
 repositories {
@@ -18,7 +18,7 @@ dependencies {
 
 ## For Quilt use:
 
-**Quilt 1.19.3**
+**Quilt 1.19.4**
 
 ```gradle
 repositories {
@@ -31,7 +31,7 @@ dependencies {
 
 ## For Forge use:
 
-**Forge 1.19.3**
+**Forge 1.19.4**
 
 ```gradle
 repositories {
