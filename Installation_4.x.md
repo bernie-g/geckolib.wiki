@@ -4,9 +4,6 @@ To install the actual GeckoLib library, insert this dependency snippet into your
 NOTE: This does not go in the buildscript section of your build.gradle!
 
 ## For Fabric use:
-
-**Fabric 1.19.4**
-
 ```gradle
 repositories {
         maven { url 'https://dl.cloudsmith.io/public/geckolib3/geckolib/maven/' }
@@ -17,9 +14,6 @@ dependencies {
 ```
 
 ## For Quilt use:
-
-**Quilt 1.19.4**
-
 ```gradle
 repositories {
         maven { url 'https://dl.cloudsmith.io/public/geckolib3/geckolib/maven/' }
@@ -30,9 +24,6 @@ dependencies {
 ```
 
 ## For Forge use:
-
-**Forge 1.19.4**
-
 ```gradle
 repositories {
         maven { url 'https://dl.cloudsmith.io/public/geckolib3/geckolib/maven/' }
