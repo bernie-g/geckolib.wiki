@@ -3,23 +3,13 @@ To install the actual GeckoLib library, insert this dependency snippet into your
 
 NOTE: This does not go in the buildscript section of your build.gradle!
 
-## For Fabric use:
+## For Fabric/Quilt use:
 ```gradle
 repositories {
         maven { url 'https://dl.cloudsmith.io/public/geckolib3/geckolib/maven/' }
 }
 dependencies {
         modImplementation "software.bernie.geckolib:geckolib-fabric-${minecraft_version}:${geckolib_version}"
-}
-```
-
-## For Quilt use:
-```gradle
-repositories {
-        maven { url 'https://dl.cloudsmith.io/public/geckolib3/geckolib/maven/' }
-}
-dependencies {
-        modImplementation "software.bernie.geckolib:geckolib-quilt-${minecraft_version}:${geckolib_version}"
 }
 ```
 
