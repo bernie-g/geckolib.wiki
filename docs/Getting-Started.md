@@ -37,7 +37,7 @@ The rig for a model is like a skeleton. Groups are the bones, pivots are the joi
 
 ![009-Parenting](https://user-images.githubusercontent.com/110764/88625203-22a50f00-d05d-11ea-9324-27bc82905482.png)
 
-These images are from the article [Minecraft Modeling & Texturing Tips by MasterianoX](https://blockbench.net/2019/10/02/minecraft-modeling-texturing-tips/). You can read it for more detail and lots more helpful modeling tips.
+These images are from the article [Minecraft Modeling & Texturing Tips by MasterianoX](https://web.archive.org/web/20210419144859/https://www.blockbench.net/2019/10/02/minecraft-modeling-texturing-tips/). You can read it for more detail and lots more helpful modeling tips.
   
 </details>
     
