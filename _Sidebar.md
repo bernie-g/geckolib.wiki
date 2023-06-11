@@ -5,7 +5,6 @@
 <details><summary>Geckolib 3.x</summary>
 
 - [Installation](https://github.com/bernie-g/geckolib/wiki/Installation)
-  - [MultiLoader 3.1 1.19.2 Installation](https://github.com/Witixin1512/GeckoLib-MultiLoader-Template/tree/gl3-vanillagradle#readme)
 - [Getting Started](https://github.com/bernie-g/geckolib/wiki/Getting-Started)
 - Basic
   - [Models](https://github.com/bernie-g/geckolib/wiki/Models-(Geckolib3))
