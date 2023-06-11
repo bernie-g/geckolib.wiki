@@ -4,7 +4,7 @@
 
 <details><summary>Geckolib 3.x</summary>
 
-- [Installation](https://github.com/bernie-g/geckolib/wiki/Installation)
+- [Installation](https://github.com/bernie-g/geckolib/wiki/GeckoLib-3-Installation)
 - [Getting Started](https://github.com/bernie-g/geckolib/wiki/Getting-Started)
 - Basic
   - [Models](https://github.com/bernie-g/geckolib/wiki/Models-(Geckolib3))
