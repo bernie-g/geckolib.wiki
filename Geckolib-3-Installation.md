@@ -141,9 +141,11 @@ dependencies{
 }
 ```
 
-**FAILURE**
+## Multiloader:
+GeckoLib does not explicitly support a multiloader setup, as it does not have a common sources to publish.
+To use GeckoLib in a multiloader environment, simply add GeckoLib's Forge or Fabric sources as your dependency in common
 
-Do not put this in your build script section!
+An example of this can be found [here](https://github.com/Witixin1512/GeckoLib-MultiLoader-Template/tree/gl3-vanillagradle)
 
 ## Installing the BB Plugin
 1. To install the plugin, start Blockbench and open the file File menu in the top left corner.
