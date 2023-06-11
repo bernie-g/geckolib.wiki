@@ -3,6 +3,7 @@ To install the GeckoLib library in your development environment, you will need t
 
 ## Fabric/Quilt:
 Add the following to your `build.gradle` file, then refresh gradle for your project
+**NOTE:** This does not go in the buildscript section of your build.gradle!
 
 ```gradle
 repositories {
@@ -12,10 +13,10 @@ dependencies {
         modImplementation "software.bernie.geckolib:geckolib-fabric-${minecraft_version}:${geckolib_version}"
 }
 ```
-**NOTE:** This does not go in the buildscript section of your build.gradle!
 
 ## Forge:
 Add the following to your `build.gradle` file
+**NOTE:** This does not go in the buildscript section of your build.gradle!
 
 ```gradle
 repositories {
