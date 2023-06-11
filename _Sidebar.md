@@ -35,7 +35,7 @@
 
 <details><summary>Geckolib 4.x</summary>
 
-- [Installation](https://github.com/bernie-g/geckolib/wiki/Installation_4.x)
+- [Installation](https://github.com/bernie-g/geckolib/wiki/GeckoLib-4-Installation)
   - [MultiLoader 4.0 Installation](https://github.com/Witixin1512/GeckoLib-MultiLoader-Template/tree/gl4-vanillagradle#readme)
 - [Getting Started](https://github.com/bernie-g/geckolib/wiki/Getting-Started)
 - Basic
