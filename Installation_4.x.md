@@ -3,8 +3,8 @@ To install the GeckoLib library in your development environment, you will need t
 
 ## Fabric/Quilt:
 Add the following to your `build.gradle` file, then refresh gradle for your project
-**NOTE:** This does not go in the buildscript section of your build.gradle!
 
+**NOTE:** This does not go in the buildscript section of your build.gradle!
 ```gradle
 repositories {
         maven { url 'https://dl.cloudsmith.io/public/geckolib3/geckolib/maven/' }
