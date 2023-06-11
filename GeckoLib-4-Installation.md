@@ -52,6 +52,8 @@ For more information on setting up mixins, see [here](https://darkhax.net/2020/0
 GeckoLib does not explicitly support a multiloader setup yet, as it does not have a common sources to publish.
 To use GeckoLib in a multiloader environment, simply add GeckoLib's Forge or Fabric sources as your dependency in common
 
+An example of this can be found [here](https://github.com/Witixin1512/GeckoLib-MultiLoader-Template/tree/gl4-vanillagradle)
+
 ## Installing the Blockbench plugin
 1. To install the plugin, start Blockbench and open the file File menu in the top left corner.
 2. Select Plugins... to open the built-in plugin browser.
