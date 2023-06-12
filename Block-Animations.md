@@ -1,11 +1,11 @@
-# **This wiki page assumes you are in the `Block/Item` setting in your GeckoLib blockbench model. Learn how to change this [here](https://github.com/bernie-g/geckolib/wiki/Getting-Started#creating-a-model)**
+# Pre-word
+Because blocks in Minecraft are static objects, it is not possible to outright a block without it also having a `BlockEntity/TileEntity`. This is because GeckoLib leverages the `BlockEntityRenderer` system to render animated blocks.
+
+To make a GeckoLib-animated block, you will need to ensure your block has an associated `BlockEntity/TileEntity`
 
 ## Video Guides
 <a href="http://www.youtube.com/watch?v=EpGenTQthvY"><img src="http://img.youtube.com/vi/EpGenTQthvY/0.jpg" width="240"></a>
 <a href="http://www.youtube.com/watch?v=s9r4PrcmWI8"><img src="http://img.youtube.com/vi/s9r4PrcmWI8/0.jpg" width="240"></a>
-    
-# Block Animations
-Blocks can only be animated with GeckoLib if they have a `TileEntity` (or `BlockEntity` in Yarn).
 
 ## Creating a TileEntity
 Read this [Forge Article](https://mcforge.readthedocs.io/en/latest/tileentities/tileentity/) or this [Fabric Article](https://fabricmc.net/wiki/tutorial:blockentity) to learn how to create a block with an attached `TileEntity`.
