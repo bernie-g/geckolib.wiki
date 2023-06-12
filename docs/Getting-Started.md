@@ -7,6 +7,7 @@ GeckoLib, and by extension this wiki, expects you have pre-existing understandin
 If you do not have these three covered, you'll need to pick them up through some [modding tutorials](https://wiki.mcjty.eu/modding/index.php?title=YouTube-Tutorials) first
 
 If you have not yet installed the mod, you will also need to do so before continuing
+
 Refer to the installation pages listed in the table of contents for instructions on installing the mod
 
 # Making a GeckoLib model in Blockbench
