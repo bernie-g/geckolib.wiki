@@ -63,9 +63,6 @@ public class JackInTheBoxModel extends AnimatedGeoModel<JackInTheBoxItem> {
 
 Each of these methods handles the location of the model, texture, and animation file, respectively.
 
-**NOTE:**
-If you want to reuse a model class for an entity animation and an item animation, remove the generic parameter of AnimatedGeoModel and use the raw type.
-
 ## Defaulted Models
 New to GeckoLib4 are 'Defaulted' GeoModels.
 These are pre-designed model classes that allow you to make your model with next to no effort.
@@ -87,7 +84,7 @@ This creates a new GeoModel, and sets the following paths automagically:
 
 </details>
 
-## Resource Locations
+## File Locations
 Your resources cannot go just in any directory. Otherwise, GeckoLib will not be able to find them during the resource scanning phase. Make sure all your resources are in the correct folder. This is strict because GeckoLib can load your models at runtime, making it easier for people to override your models/animations in resource packs. We also recommend storing the resources with constants like in the examples above.
 
 ### Models (.geo.json)
