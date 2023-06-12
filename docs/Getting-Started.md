@@ -1,5 +1,5 @@
 # Getting Started
-## Pre-word
+# Pre-word
 GeckoLib, and by extension this wiki, expects you have pre-existing understandings of the following:
 1. Basic java concepts and fundamentals
 2. General Minecraft concepts
@@ -7,25 +7,25 @@ GeckoLib, and by extension this wiki, expects you have pre-existing understandin
 
 If you do not have these three covered, you'll need to pick them up through some [modding tutorials](https://wiki.mcjty.eu/modding/index.php?title=YouTube-Tutorials) first
 
-## Making a GeckoLib model in Blockbench
+# Making a GeckoLib model in Blockbench
 ### Full videos
 <a href="http://www.youtube.com/watch?v=VlUwLXkwb2c"><img src="http://img.youtube.com/vi/VlUwLXkwb2c/0.jpg" width="240"></a>
 <a href="http://www.youtube.com/watch?v=lR4Mhd90Wj4"><img src="http://img.youtube.com/vi/lR4Mhd90Wj4/0.jpg" width="240"></a>
 <a href="http://www.youtube.com/watch?v=3srLEdFTgVI"><img src="http://img.youtube.com/vi/3srLEdFTgVI/0.jpg" width="240"></a>
 <a href="http://www.youtube.com/watch?v=95ds1eltUwU"><img src="http://img.youtube.com/vi/95ds1eltUwU/0.jpg" width="240"></a>
 
-### Creating the Model
+## Creating the Model
 To create a new GeckoLib Model, go to `File` -> `New` -> `GeckoLib Animated Model`
 
 To choose your model type, go to `File` -> `GeckoLib Model Settings` and select your object type.
 
-### Converting an existing model
+## Converting an existing model
 If you have already created a bedrock or java model, you can convert it to the GeckoLib format by going to `File` -> `Convert Project` -> Select `Geckolib Animated Model` Unfortunately, there is no good way to convert a .java file into the GeckoLib format since .java models are not lossless and are very tricky to import. In the future, make sure to save your `.bbmodel` project files.
 
-### Rigging
+## Rigging
 Preparing a model for animation is known as "rigging". You can think of it as the process of creating a skeleton for your model. Spending a little time rigging makes the animation process much more manageable.
 
-### Grouping
+## Grouping
 Models consist of cubes and groups. Only groups can be animated, so place all your cubes in groups.
 
 <details>
@@ -36,7 +36,7 @@ Models consist of cubes and groups. Only groups can be animated, so place all yo
 </details>
 
 
-### Parenting and Pivots
+## Parenting and Pivots
 The rig for a model is like a skeleton. Groups are the bones, pivots are the joints, and cubes are the flesh.
 <details>
   <summary>MasterianoX Tip!</summary>
@@ -62,7 +62,7 @@ These images are from the article [Minecraft Modeling & Texturing Tips by Master
 For a basic visual demonstration of pivot points and parenting, see [this video](https://eliot.s3.amazonaws.com/media/games/minecraft/blockbench/rigging.mov) 
 
 
-## Animating a model in Blockbench
+# Animating a model in Blockbench
 You can animate your model in the Animation tab on the right. 
 
 Animating in GeckoLib is almost the same as animating a bedrock entity, so most bedrock animation tutorials also apply to GeckoLib.
@@ -119,7 +119,7 @@ Here's a short demo of how to use the easing curves editor:
 
 </details>
 
-## Exporting the model
+# Exporting the model
 After making your model in Blockbench, you must export several things.
 
 1. The actual model (`File` -> `Export` -> `GeckoLib Model`)
