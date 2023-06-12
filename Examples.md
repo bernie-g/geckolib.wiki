@@ -1,8 +1,14 @@
 # Examples
-GeckoLib comes packaged with an examplemod. It is not built in the final jar, but you can run it and mess with it by cloning the geckolib repo and running it like a normal mod.
+GeckoLib comes packaged with several example implementations of its various features.
+
+These are only present while in development environments, and can be accessed during debug runs or through the IDE in the [example package](https://github.com/bernie-g/geckolib/tree/1.19/Forge/src/main/java/software/bernie/example)
 
 ## Entities
-GeckoLib has three example entities, a [Bat](https://github.com/bernie-g/geckolib/blob/1.18/Forge/src/main/java/software/bernie/example/entity/GeoExampleEntity.java) that uses molang for all its animations, a [Bike](https://github.com/bernie-g/geckolib/blob/1.18/Forge/src/main/java/software/bernie/example/entity/BikeEntity.java) that showcases some more advanced molang queries, a [Layer Entity](https://github.com/bernie-g/geckolib/blob/1.18/Forge/src/main/java/software/bernie/example/entity/LEEntity.java) that showcases how to use GeoLayers with Geckolib models, and the [Extended Render Entity](https://github.com/bernie-g/geckolib/blob/1.18/Forge/src/main/java/software/bernie/example/entity/ExtendedRendererEntity.java) that showcases the extra features when using the [ExtendedGeoEntityRenderer](https://github.com/bernie-g/geckolib/blob/1.18/Forge/src/main/java/software/bernie/geckolib3/renderers/geo/ExtendedGeoEntityRenderer.java). 
+### Built-in
+GeckoLib has 3 example entities: 
+1. A [Bat](https://github.com/bernie-g/geckolib/blob/1.18/Forge/src/main/java/software/bernie/example/entity/GeoExampleEntity.java) that uses molang for all its animations 
+2. A [Bike](https://github.com/bernie-g/geckolib/blob/1.18/Forge/src/main/java/software/bernie/example/entity/BikeEntity.java) that showcases some more advanced molang queries 
+3. A [Layer Entity](https://github.com/bernie-g/geckolib/blob/1.18/Forge/src/main/java/software/bernie/example/entity/LEEntity.java) that showcases how to use GeoLayers with Geckolib models, and the [Extended Render Entity](https://github.com/bernie-g/geckolib/blob/1.18/Forge/src/main/java/software/bernie/example/entity/ExtendedRendererEntity.java) that showcases the extra features when using the [ExtendedGeoEntityRenderer](https://github.com/bernie-g/geckolib/blob/1.18/Forge/src/main/java/software/bernie/geckolib3/renderers/geo/ExtendedGeoEntityRenderer.java). 
 
 ### Baby Mobs
 <a href="https://www.youtube.com/watch?v=OMuaxSKz-M8"><img src="http://img.youtube.com/vi/OMuaxSKz-M8/0.jpg" width="240"></a>
