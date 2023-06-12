@@ -67,15 +67,17 @@ You can animate your model in the Animation tab on the right.
 
 Animating in GeckoLib is almost the same as animating a bedrock entity, so most bedrock animation tutorials also apply to GeckoLib.
 
-### Working with easing curves
+## Working with easing curves
 GeckoLib 2.0 added a powerful new feature called easing curves. These allow you to create smooth, natural-looking animations with less effort.
 
 In Bedrock and GeckoLib 1.0, the only type of "tweening" or interpolation that could be used between keyframes was a linear interpolation, or "lerp". This means that as time progresses forwards, the value would change from the starting keyframe to the next keyframe at a constant speed. Real objects don't usually move this way; they need to accelerate a bit when starting and decelerate when stopping.
 
 An easing curve is a mathematical function that allows animations to be gradually interpolated. The value of the "tween" at any given time is taken from the given easing curve rather than a straight line. This allows you to achieve effects like a smooth start quickly and stop, an object overshooting its destination and sliding back into place (back curve), or an object bouncing (bounce curve).
 
+Information on easing types and their construction can be found [here](https://easings.net/#)
+
 <details>
-  <summary>Easing Curve Demo Tip!</summary>
+  <summary>Easing curves visualised</summary>
 
 ![Easing Curves Animated Diagram](https://64.media.tumblr.com/5944bcf4f7fe9c0c99f7a593f233731a/tumblr_mj7bx09MDo1s5nl47o2_r1_500.gifv)
 
@@ -86,30 +88,12 @@ Source: [1ucasvb](https://1ucasvb.tumblr.com/post/44666043888/easing-functions-a
 In addition, there are three directions in a curve that can be applied. "In" usually means the curve is applied, focusing on the beginning of the interpolation and a smooth-looking start. "Out" usually means the curve is used focusing on the end of the interpolation (the reverse of "In"), focusing on a smooth-looking end. "InOut" means the curve is symmetrically applied to both the start and end. In the animation above, when the animation plays from left to right, it corresponds to "In", and when it plays backward/right to the left, it corresponds to "Out". See below for a comparison:
 
 <details>
-<summary>Click to show</summary>
+<summary>Ease in vs ease out</summary>
 
 ![easing-directions](https://user-images.githubusercontent.com/110764/87970177-38706e00-ca78-11ea-8091-aa532e8c15ad.gif)
 
-</details>
-
 _Source: [Prototypr](https://prototypr.io/news/animation-easing-functions-explained/)_
-
-We implemented all of the easing curves from [easings.net](https://easings.net/) and recommended you check out that website for an interactive, animated explanation of all the different curves and directions.
-
-We also added a default "linear" curve to emulate bedrock behavior and a "step" curve which snaps the value to a specified number of steps instead of moving smoothly. This can be used to animate things like clock hands or simulate a reduced framerate.
-
-<details>
-  <summary>Step Curve Demo</summary>
-
-![step-demo](https://user-images.githubusercontent.com/110764/87971479-43c49900-ca7a-11ea-9369-35acc5c350bf.gif)
-
 </details>
-
-In addition, we created arguments for the "back", "elastic", and "bounce" curves to give you additional control over their shapes.
-
-In GeckoLib, we use the right-hand or "to" keyframe to specify the easing for each tween. Therefore, there is no easing curve on the first keyframe in any timeline. You must make a second keyframe **to assign an easing curve**.
-
-Eliot also made [a code sandbox to explore the different curves](https://editor.p5js.org/fadookie/present/rUp_FBuLn) and saw the effect of the adjustment parameters for ones that have them. Feel free to play around with it if you find it helpful.
 
 Here's a short demo of how to use the easing curves editor:
 <details>
@@ -119,7 +103,7 @@ Here's a short demo of how to use the easing curves editor:
 
 </details>
 
-# Exporting the model
+## Exporting the model
 After making your model in Blockbench, you must export several things.
 
 1. The actual model (`File` -> `Export` -> `GeckoLib Model`)
