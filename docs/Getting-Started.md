@@ -1,4 +1,3 @@
-# Getting Started
 # Pre-word
 GeckoLib, and by extension this wiki, expects you have pre-existing understandings of the following:
 1. Basic java concepts and fundamentals
