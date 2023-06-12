@@ -1,5 +1,11 @@
 # Getting Started
-This wiki presumes a basic understanding of Java, Minecraft, and Forge or Fabric. You'll need to understand how to register objects, read the Minecraft source code, and debug issues on your own. If you don't have these, consider watching [McJty's](https://wiki.mcjty.eu/modding/index.php?title=YouTube-Tutorials) tutorials.
+## Pre-word
+GeckoLib, and by extension this wiki, expects you have pre-existing understandings of the following:
+1. Basic java concepts and fundamentals
+2. General Minecraft concepts
+3. Modding with Minecraft in Forge or Fabric
+
+If you do not have these three covered, you'll need to pick them up through some [modding tutorials](https://wiki.mcjty.eu/modding/index.php?title=YouTube-Tutorials) first
 
 ## Making a GeckoLib model in Blockbench
 ### Full videos
