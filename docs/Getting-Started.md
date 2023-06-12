@@ -19,12 +19,13 @@ To create a new GeckoLib Model, go to `File` -> `New` -> `GeckoLib Animated Mode
 To choose your model type, go to `File` -> `GeckoLib Model Settings` and select your object type.
 
 ## Converting an existing model
-If you have already created a bedrock or java model, you can convert it to the GeckoLib format by going to `File` -> `Convert Project` -> Select `Geckolib Animated Model` Unfortunately, there is no good way to convert a .java file into the GeckoLib format since .java models are not lossless and are very tricky to import. In the future, make sure to save your `.bbmodel` project files.
+If you have already created a bedrock or modded entity model, you can convert it to the GeckoLib format by going to `File` -> `Convert Project` -> Select `Geckolib Animated Model` 
+Unfortunately, there is no good way to convert a .java file directly into a GeckoLib model - make sure you save your .bbmodel project files so you always have them!
 
 ## Rigging
 Preparing a model for animation is known as "rigging". You can think of it as the process of creating a skeleton for your model. Spending a little time rigging makes the animation process much more manageable.
 
-## Grouping
+### Grouping
 Models consist of cubes and groups. Only groups can be animated, so place all your cubes in groups.
 
 <details>
@@ -35,7 +36,7 @@ Models consist of cubes and groups. Only groups can be animated, so place all yo
 </details>
 
 
-## Parenting and Pivots
+### Parenting and Pivots
 The rig for a model is like a skeleton. Groups are the bones, pivots are the joints, and cubes are the flesh.
 <details>
   <summary>MasterianoX Tip!</summary>
