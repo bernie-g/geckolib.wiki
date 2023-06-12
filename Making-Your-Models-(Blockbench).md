@@ -8,7 +8,7 @@ This page and by extension this wiki assumes you are utilising Blockbench to cre
 <a href="http://www.youtube.com/watch?v=3srLEdFTgVI"><img src="http://img.youtube.com/vi/3srLEdFTgVI/0.jpg" width="220"></a>
 <a href="http://www.youtube.com/watch?v=95ds1eltUwU"><img src="http://img.youtube.com/vi/95ds1eltUwU/0.jpg" width="220"></a>
 
-# Creating the Model
+# Creating a new Model
 To create a new GeckoLib Model, go to `File` -> `New` -> `GeckoLib Animated Model`
 
 To choose your model type, go to `File` -> `GeckoLib Model Settings` and select your object type.
