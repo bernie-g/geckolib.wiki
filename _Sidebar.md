@@ -8,7 +8,7 @@
 - [Getting Started](https://github.com/bernie-g/geckolib/wiki/Getting-Started)
 - Basic
   - [Making Json Models & Animations](https://github.com/bernie-g/geckolib/wiki/Making-Your-Models-(Blockbench))
-  - [Geo Models](https://github.com/bernie-g/geckolib/wiki/Models-(Geckolib3))
+  - [Geo Models](https://github.com/bernie-g/geckolib/wiki/Geo-Models-(Geckolib3))
   - [Entity Animations](https://github.com/bernie-g/geckolib/wiki/Entity-Animations)
   - [Block Animations](https://github.com/bernie-g/geckolib/wiki/Block-Animations)
   - [Item Animations](https://github.com/bernie-g/geckolib/wiki/Item-Animations)
