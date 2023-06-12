@@ -50,7 +50,6 @@
   - [Molang](https://github.com/bernie-g/geckolib/wiki/Molang)
 - Miscellaneous
   - [Miscellaneous Topics](https://github.com/bernie-g/geckolib/wiki/Miscellaneous4.0)
-  - [FAQs](https://github.com/bernie-g/geckolib/wiki/FAQ4.0)
 - [Upgrading from GeckoLib 3.1.x to 4.0](https://github.com/bernie-g/geckolib/wiki/Geckolib-4-Changes)
 
 </details>
