@@ -22,13 +22,12 @@
 - Miscellaneous
   - [Miscellaneous Topics](https://github.com/bernie-g/geckolib/wiki/Miscellaneous)
   - [FAQs](https://github.com/bernie-g/geckolib/wiki/FAQ)
-- Various Build-in Features
+- Various Built-in Features
   - [The Bedrock Renderer](https://github.com/bernie-g/geckolib/wiki/Bedrock-Renderer)
   - [Custom Model Providers](https://github.com/bernie-g/geckolib/wiki/Custom-Model-Providers)
   - [Emissive/Glow Layers](https://github.com/bernie-g/geckolib/wiki/Emissive-Textures-Glow-Layer)
   - [GeoAbstractTexture](https://github.com/bernie-g/geckolib/wiki/GeoAbstractTexture)
   - [AbstractLayerGeo](https://github.com/bernie-g/geckolib/wiki/AbstractLayerGeo)
-- [Upgrading from Geckolib 3.0 to 3.1](https://github.com/bernie-g/geckolib/wiki/Geckolib-3.1.0-Changes)
 
 </details>
 
