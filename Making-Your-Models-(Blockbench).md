@@ -2,6 +2,16 @@ GeckoLib utilises a custom plugin in [Blockbench](https://www.blockbench.net/)
 
 This page and by extension this wiki assumes you are utilising Blockbench to create your model and animation jsons
 
+# Installing the plugin
+To make GeckoLib models and animations in Blockbench, you must first install the GeckoLib plugin for Blockbench.
+
+To do this, follow these steps:
+
+1. Start Blockbench and open the file `File` menu in the top left corner.
+2. Select `Plugins...` to open the built-in plugin browser.
+3. Make sure you are in the `Available` tab, then search for the plugin. Ex: `GeckoLib Animation Utils`
+4. Once you have found it, press the `Install` button on the right-hand side.
+
 # Full video Tutorials
 <a href="http://www.youtube.com/watch?v=VlUwLXkwb2c"><img src="http://img.youtube.com/vi/VlUwLXkwb2c/0.jpg" width="220"></a>
 <a href="http://www.youtube.com/watch?v=lR4Mhd90Wj4"><img src="http://img.youtube.com/vi/lR4Mhd90Wj4/0.jpg" width="220"></a>
