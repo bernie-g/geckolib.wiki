@@ -24,71 +24,56 @@ This page will focus on steps #3 and #4
 
 </details>
     
-## Entity Class
+## The Entity Class
 <details>
 <summary>Quick Summary</summary>
 
 1. implement [`IAnimatable`](https://github.com/bernie-g/geckolib-core/blob/master/src/main/java/software/bernie/geckolib3/core/IAnimatable.java)
-2. Override `getFactory()` and `registerControllers()`
+2. Override `getFactory` and `registerControllers`
 3. Instantiate a new `AnimationFactory` via `GeckoLibUtil.createFactory(this)` at the top of your entity class and return it in `getFactory`
 4. Add any controllers you want for animations in `registerControllers`
 
 </details>
 
-Any GeckoLib object has to extend [`IAnimatable`](https://github.com/bernie-g/geckolib-core/blob/master/src/main/java/software/bernie/geckolib3/core/IAnimatable.java). This exposes two methods you need to override:
+There are only a few things needed to set up a GeckoLib entity's class.
 
-- `getFactory()` - All you need to here is return a member field of type `AnimationFactory`. This needs to be passed in an instance of your entity (usually done by passing in `this`)
-- `registerControllers` - This method is called everytime a new instance of your animatable object (in this case your entity) is created. So, you should create your animation controllers, register listeners, and do any initial setup here. Take a look at the example below for a more obvious example. Although not recommended, you can store a reference to any animation controllers created in this method **only for entities**.
+The first is to implement [`IAnimatable`](https://github.com/bernie-g/geckolib-core/blob/master/src/main/java/software/bernie/geckolib3/core/IAnimatable.java) on your entity class, and override the two methods your IDE will tell you to override.
+This interface is the base of all animatable objects in GeckoLib, and lets the various other features of the mod pick up your entity as an animatable entity.
 
-### Entity Class Example
+Next, we'll create an instance of an `AnimationFactory` for our entity. This stores our animatable instance so that it can be retrieved by the renderer and other outside areas.
 
-**Forge 1.18.2/1.19.2**
+To do this, we'll instantiate a new factory via `GeckoLibUtil.createFactory(this)` at the top of your entity class, caching it in a final variable.
 
+Next, we'll override `getFactory` in our entity class if it hasn't been done already, and return the factory instance we just created.
+
+And finally, override `registerControllers` in your entity class. This method is called when your entity is first being used for animations, and is where you define your actual animation handling.
+
+Your class is all set up! The only thing left to do is [define your animations](https://github.com/bernie-g/geckolib/wiki/Defining-Animations-in-Code-(Geckolib3)) in `registerControllers`
+
+### Example Entity Class
 ```java
-public class GeoExampleEntity extends PathfinderMob implements IAnimatable {
-        private AnimationFactory factory = GeckoLibUtil.createFactory(this);
+public class ExampleEntity extends PathfinderMob implements IAnimatable {
+        protected static final AnimationBuilder FLY_ANIM = new AnimationBuilder().addAnimation("animation.bat.fly", EDefaultLoopTypes.LOOP);
+
+        private final AnimationFactory factory = GeckoLibUtil.createFactory(this);
+
+        public ExampleEntity(EntityType<? extends ExampleEntity> type, Level level) {
+            super(type, level);
+        }
     
-        public GeoExampleEntity(EntityType<? extends PathfinderMob> type, Level worldIn) {
-            super(type, worldIn);
-            this.noCulling = true;
+        @Override
+        public void registerControllers(final AnimationData data) {
+            data.addAnimationController(new AnimationController<>(this, "Flying", 5, this::predicate));
         }
         
-        private <E extends IAnimatable> PlayState predicate(AnimationEvent<E> event) {
-            event.getController().setAnimation(new AnimationBuilder().addAnimation("animation.bat.fly", EDefaultLoopTypes.LOOP));
-            return PlayState.CONTINUE;
-        }
-    
-        @Override
-        public void registerControllers(AnimationData data) {
-            data.addAnimationController(new AnimationController<GeoExampleEntity>(this, "controller", 0, this::predicate));
-        }
-    
-        @Override
-        public AnimationFactory getFactory() {
-            return this.factory;
-        }
-}
-```
+        protected <E extends ExampleEntity> PlayState predicate(final AnimationEvent<E> event) {
+            if (event.isMoving()) {
+                event.getController().setAnimation(FLY_ANIM);
 
-**Fabric 1.18.2/1.19.2**
+                return PlayState.CONTINUE;
+            }
 
-```java
-public class GeoExampleEntity extends PathAwareEntity implements IAnimatable {
-        private AnimationFactory factory = GeckoLibUtil.createFactory(this);
-    
-        public GeoExampleEntity(EntityType<? extends PathAwareEntity> type, World worldIn) {
-            super(type, worldIn);
-            this.ignoreCameraFrustum = true;
-        }
-    
-        private <E extends IAnimatable> PlayState predicate(AnimationEvent<E> event) {
-            event.getController().setAnimation(new AnimationBuilder().addAnimation("animation.bat.fly", EDefaultLoopTypes.LOOP));
-            return PlayState.CONTINUE;
-        }
-    
-        @Override
-        public void registerControllers(AnimationData data) {
-            data.addAnimationController(new AnimationController<GeoExampleEntity>(this, "controller", 0, this::predicate));
+            return PlayState.STOP;
         }
     
         @Override
@@ -97,57 +82,29 @@ public class GeoExampleEntity extends PathAwareEntity implements IAnimatable {
         }
 }
 ```
-    
-### Registering the Entity
-To register the entity, use [Deferred Registries](https://mcforge.readthedocs.io/en/latest/concepts/registries/#deferredregister) for Forge and for Fabric see [HERE](https://fabricmc.net/wiki/tutorial:entity).
 
+## The Renderer
+To have your entity show up in the world, you'll need to register your entity's renderer - like you would for any other entity.
 
-## Renderer
-Entity renderers are fairly simple. All you need to do is create a renderer class that extends `GeoEntityRenderer`, like this:
+The difference with GeckoLib is that you must register an instance of `GeoEntityRenderer`, instead of any vanilla renderers.
 
-**Forge 1.18.2/1.19.2**
+One bonus to this is that you don't need to register any model layers or mesh definitions like you do with non-GeckoLib models, and instead can skip straight to registering the renderer itself.
+The renderer will take the render context and your Geo Model instance.
 
+### Example Entity Renderer
 ```java
-    public class ExampleGeoRenderer extends GeoEntityRenderer<GeoExampleEntity> {
-        public ExampleGeoRenderer(EntityRendererProvider.Context renderManager) {
-            super(renderManager, new ExampleEntityModel());
+    public class ExampleEntityRenderer extends GeoEntityRenderer<ExampleEntity> {
+        public ExampleEntityRenderer(EntityRendererProvider.Context context) {
+            super(context, new ExampleEntityModel());
         }
     }
 ```
 
-**Fabric 1.18.2/1.19.2**
+# Common Issues
+## I get a crash when spawning my entity
+If you're getting a crash that says something like this: 
 
-```java
-    public class ExampleGeoRenderer extends GeoEntityRenderer<GeoExampleEntity> {
-    	public ExampleGeoRenderer(EntityRendererFactory.Context renderManager) {
-    		super(renderManager, new ExampleEntityModel());
-    	}
-    }
-```
+`java.lang.NullPointerException: Cannot invoke "net.minecraft.client.renderer.entity.EntityRenderer.shouldRender(net.minecraft.world.entity.Entity, net.minecraft.client.renderer.culling.Frustum, double, double, double)" because "entityrenderer" is null`
 
-Make sure to pass in the correct [model](models.md) class into the super constructor.
+You forgot to register your renderer
 
-### Registering the Renderer
-If you don't register the renderer, your game will crash (in 1.15+) or show as a white box (in 1.12). 
-To register your renderer, place this method call in your `EntityRenderersEvent.RegisterRenderers` event handler (or `onInitializeClient` in Fabric):
-
-**Forge  1.18.2/1.19.2**
-
-```java
-    @SubscribeEvent
-    public static void registerRenderers(final EntityRenderersEvent.RegisterRenderers event) {
-        event.registerEntityRenderer(EntityRegistry.GEO_EXAMPLE_ENTITY.get(), ExampleGeoRenderer::new);
-    }
-```
-
-**Fabric 1.18.2/1.19.2**
-
-```java
-    @Override
-    public void onInitializeClient() {
-        EntityRendererRegistry.register(EntityRegistry.GEO_EXAMPLE_ENTITY, ExampleGeoRenderer::new);
-    }
-```
-
-## Model
-Entity models in GeckoLib are the same as models for any other animation type. See the article on [models](https://github.com/bernie-g/geckolib/wiki/Models).
