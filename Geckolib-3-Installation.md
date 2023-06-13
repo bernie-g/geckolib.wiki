@@ -147,8 +147,5 @@ To use GeckoLib in a multiloader environment, simply add GeckoLib's Forge or Fab
 
 An example of this can be found [here](https://github.com/Witixin1512/GeckoLib-MultiLoader-Template/tree/gl3-vanillagradle)
 
-## Installing the BB Plugin
-1. To install the plugin, start Blockbench and open the file File menu in the top left corner.
-2. Select Plugins... to open the built-in plugin browser.
-3. Make sure you are in the Available tab, then search for the plugin. Ex: `GeckoLib Animation Utils`
-4. Once you have found it, press the Install button on the right-hand side.
+## Installing the Blockbench Plugin
+If you have not yet installed the Blockbench plugin for Geckolib, follow the steps outlined [here](https://github.com/bernie-g/geckolib/wiki/Making-Your-Models-(Blockbench)#installing-the-plugin)
