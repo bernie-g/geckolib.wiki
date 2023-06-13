@@ -4,7 +4,7 @@
 
 <details><summary>Geckolib 3.x</summary>
 
-- [Installation](https://github.com/bernie-g/geckolib/wiki/GeckoLib-3-Installation)
+- [Installation](https://github.com/bernie-g/geckolib/wiki/Installation-(Geckolib3))
 - [Getting Started](https://github.com/bernie-g/geckolib/wiki/Getting-Started)
 - Basic
   - [Making Json Models & Animations](https://github.com/bernie-g/geckolib/wiki/Making-Your-Models-(Blockbench))
