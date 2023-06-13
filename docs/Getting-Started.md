@@ -14,3 +14,21 @@ Refer to the installation pages listed in the table of contents for instructions
 GeckoLib uses Blockbench to construct its models and animations.
 
 For instructions/info on using Blockbench for Geckolib, see [here](https://github.com/bernie-g/geckolib/wiki/Making-Your-Models-(Blockbench)) 
+
+# Getting started in code
+Once you've made your models and are ready to get them into your mod, you'll need to start off by making a Geo Model class that represents your assets.
+
+To continue, follow on with the next part of the guide:
+<details>
+<summary>For Geckolib3 (MC 1.19.2 and below)</summary>
+
+[https://github.com/bernie-g/geckolib/wiki/Geo-Models-(Geckolib3)](https://github.com/bernie-g/geckolib/wiki/Geo-Models-(Geckolib3))
+
+</details>
+
+<details>
+<summary>For Geckolib4 (MC 1.19.3 and above)</summary>
+
+[https://github.com/bernie-g/geckolib/wiki/Geo-Models-(Geckolib4)](https://github.com/bernie-g/geckolib/wiki/Geo-Models-(Geckolib4))
+
+</details>
