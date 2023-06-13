@@ -1,11 +1,30 @@
-# **This wiki page assumes you are in the `Entity` setting in your GeckoLib blockbench model. Learn how to change this [here](https://github.com/bernie-g/geckolib/wiki/Getting-Started#creating-a-model)**
+# Steps
+Creating a GeckoLib entity requires the following steps:
+1. [Creating your Blockbench Model](https://github.com/bernie-g/geckolib/wiki/Making-Your-Models-(Blockbench))
+2. [Creating your Geo Model](https://github.com/bernie-g/geckolib/wiki/Geo-Models-(Geckolib3))
+3. Creating your entity class
+4. Creating and registering your renderer
 
-## Video Guides
-<a href="http://www.youtube.com/watch?v=-TrAz-zJsh8"><img src="http://img.youtube.com/vi/-TrAz-zJsh8/0.jpg" width="240"></a>
-<a href="http://www.youtube.com/watch?v=KXDXnkv7ZFM"><img src="http://img.youtube.com/vi/KXDXnkv7ZFM/0.jpg" width="240"></a>
+Steps #1 and #2 will not be covered on this page, instead visit their respective links for info.
+This page will focus on steps #3 and #4
 
-<a herf="https://youtube.com/watch?v=62GMA9Yg938"><img src="http://img.youtube.com/vi/62GMA9Yg938/0.jpg" width="240"></a>
-<a herf="https://youtube.com/watch?v=JYPZdblz1C4"><img src="http://img.youtube.com/vi/JYPZdblz1C4/0.jpg" width="240"></a>
+# Full Video Guides
+<details>
+<summary>Forge</summary>
+
+<a herf="https://youtube.com/watch?v=62GMA9Yg938"><img src="http://img.youtube.com/vi/62GMA9Yg938/0.jpg" width="220"></a>
+<a href="http://www.youtube.com/watch?v=-TrAz-zJsh8"><img src="http://img.youtube.com/vi/-TrAz-zJsh8/0.jpg" width="220"></a>
+
+</details>
+<details>
+<summary>Fabric</summary>
+
+<a herf="https://youtube.com/watch?v=JYPZdblz1C4"><img src="http://img.youtube.com/vi/JYPZdblz1C4/0.jpg" width="220"></a>
+<a href="http://www.youtube.com/watch?v=KXDXnkv7ZFM"><img src="http://img.youtube.com/vi/KXDXnkv7ZFM/0.jpg" width="220"></a>
+
+</details>
+
+
 
 # Entity Animations
 In order to create an entity with GeckoLib you need to do several things.
