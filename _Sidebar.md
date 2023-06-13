@@ -13,7 +13,7 @@
   - [Block Animations](https://github.com/bernie-g/geckolib/wiki/Block-Animations)
   - [Item Animations](https://github.com/bernie-g/geckolib/wiki/Item-Animations)
   - [Armor Animations](https://github.com/bernie-g/geckolib/wiki/Armor-Animations)
-  - [Defining Animations in Code](https://github.com/bernie-g/geckolib/wiki/Animation-Basics)](https://github.com/bernie-g/geckolib/wiki/Defining-Animations-in-Code-(Geckolib3))
+  - [Defining Animations in Code](https://github.com/bernie-g/geckolib/wiki/Defining-Animations-in-Code-(Geckolib3))
 - Advanced
   - [Item/Armor Rendering](https://github.com/bernie-g/geckolib/wiki/Item-Armor-Rendering)
   - [Effect Keyframes](https://github.com/bernie-g/geckolib/wiki/Effect-Keyframes)
