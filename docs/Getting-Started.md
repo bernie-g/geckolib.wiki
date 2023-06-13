@@ -10,6 +10,9 @@ If you have not yet installed the mod, you will also need to do so before contin
 
 Refer to the installation pages listed in the table of contents for instructions on installing the mod
 
+**NOTE:** This wiki and GeckoLib itself utilise Mojmap with Parchment.
+If you are using Yarn mappings, you may find some class or method names unfamiliar (such as `ResourceLocation` instead of `Identifier`). If this is the case, you'll either need to swap your project to Mojmap, or convert any unfamiliar names to yarn mappings using [Linkie](https://linkie.shedaniel.me/mappings)
+
 # Making the Model in Blockbench
 GeckoLib uses Blockbench to construct its models and animations.
 
