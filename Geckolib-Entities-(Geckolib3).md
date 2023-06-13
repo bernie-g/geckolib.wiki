@@ -23,17 +23,6 @@ This page will focus on steps #3 and #4
 <a href="http://www.youtube.com/watch?v=KXDXnkv7ZFM"><img src="http://img.youtube.com/vi/KXDXnkv7ZFM/0.jpg" width="220"></a>
 
 </details>
-
-
-
-# Entity Animations
-In order to create an entity with GeckoLib you need to do several things.
-
-1. Create the Entity class (extends `LivingEntity` or any subtype)
-2. Create the Renderer class (extends `GeoEntityRenderer`)
-3. Create the [Model](models.md) class (extends `AnimatedGeoModel`)
-
-**This wiki almost exclusively uses Mojmapping/Yarn mappings. If you need to figure out the yarn name for a Mojmapping class/field/method, check out the [`fabric`](https://github.com/bernie-g/geckolib/tree/fabric/1.16) branch of geckolib or use the linkie bot in the GeckoLib [discord](https://discord.com/invite/MNQcKxB).**
     
 ## Entity Class
 Any GeckoLib object has to extend [`IAnimatable`](https://github.com/bernie-g/geckolib-core/blob/master/src/main/java/software/bernie/geckolib3/core/IAnimatable.java). This exposes two methods you need to override:
