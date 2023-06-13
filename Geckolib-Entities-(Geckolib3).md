@@ -25,6 +25,16 @@ This page will focus on steps #3 and #4
 </details>
     
 ## Entity Class
+<details>
+<summary>Quick Summary</summary>
+
+1. implement [`IAnimatable`](https://github.com/bernie-g/geckolib-core/blob/master/src/main/java/software/bernie/geckolib3/core/IAnimatable.java)
+2. Override `getFactory()` and `registerControllers()`
+3. Instantiate a new `AnimationFactory` via `GeckoLibUtil.createFactory(this)` at the top of your entity class and return it in `getFactory`
+4. Add any controllers you want for animations in `registerControllers`
+
+</details>
+
 Any GeckoLib object has to extend [`IAnimatable`](https://github.com/bernie-g/geckolib-core/blob/master/src/main/java/software/bernie/geckolib3/core/IAnimatable.java). This exposes two methods you need to override:
 
 - `getFactory()` - All you need to here is return a member field of type `AnimationFactory`. This needs to be passed in an instance of your entity (usually done by passing in `this`)
