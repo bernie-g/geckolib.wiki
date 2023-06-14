@@ -10,7 +10,7 @@
   - [Making Json Models & Animations](https://github.com/bernie-g/geckolib/wiki/Making-Your-Models-(Blockbench))
   - [Geo Models](https://github.com/bernie-g/geckolib/wiki/Geo-Models-(Geckolib3))
   - [GeckoLib Entity](https://github.com/bernie-g/geckolib/wiki/Geckolib-Entities-(Geckolib3))
-  - [Block Animations](https://github.com/bernie-g/geckolib/wiki/Block-Animations)
+  - [GeckoLib Block](https://github.com/bernie-g/geckolib/wiki/Geckolib-Blocks-(Geckolib3))
   - [Item Animations](https://github.com/bernie-g/geckolib/wiki/Item-Animations)
   - [Armor Animations](https://github.com/bernie-g/geckolib/wiki/Armor-Animations)
   - [Defining Animations in Code](https://github.com/bernie-g/geckolib/wiki/Defining-Animations-in-Code-(Geckolib3))
