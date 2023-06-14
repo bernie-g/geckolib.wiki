@@ -1,5 +1,5 @@
 # Pre-word
-Because blocks in Minecraft are static objects, it is not possible to outright animate a block without it also having a `BlockEntity/TileEntity`. This is because GeckoLib leverages the `BlockEntityRenderer` system to render animated blocks.
+Because blocks in Minecraft are static objects, it is not possible to outright animate a block without it also having a `BlockEntity`/`TileEntity`. This is because GeckoLib leverages the `BlockEntityRenderer` system to render animated blocks.
 
 To make a GeckoLib-animated block, you will need to ensure your block has an associated `BlockEntity/TileEntity`.
 You can find find information on doing so here for [Forge](https://docs.minecraftforge.net/en/1.18.x/blockentities/) and [Fabric](https://fabricmc.net/wiki/tutorial:blockentity)
