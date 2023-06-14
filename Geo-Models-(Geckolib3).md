@@ -14,11 +14,8 @@ This method should return the `ResourceLocation` path to your `.png` texture fil
 ### getAnimationResource
 This method should return the `ResourceLocation` path to your `.animation.json` animation file for this animatable
 
-## Examples
-See below for some examples:
-
 <details>
-<summary>Forge Example</summary>
+<summary>Example Geo Model</summary>
 
 ```java
 public class JackInTheBoxModel extends AnimatedGeoModel<JackInTheBoxItem> {
@@ -38,34 +35,6 @@ public class JackInTheBoxModel extends AnimatedGeoModel<JackInTheBoxItem> {
 
 	@Override
 	public ResourceLocation getAnimationFileLocation(JackInTheBoxItem object) {
-		return animationResource;
-	}
-}
-```
-
-</details>
-
-<details>
-<summary>Fabric/Quilt Example</summary>
-
-```java
-public class JackInTheBoxModel extends AnimatedGeoModel<JackInTheBoxItem> {
-	private static final Identifier modelResource = new Identifier(GeckoLib.ModID, "geo/jack.geo.json");
-	private static final Identifier textureResource = new Identifier(GeckoLib.ModID, "textures/item/jack.png");
-	private static final Identifier animationResource = new Identifier(GeckoLib.ModID, "animations/jackinthebox.animation.json");
-
-	@Override
-	public Identifier getModelResource(JackInTheBoxItem object) {
-		return modelResource;
-	}
-
-	@Override
-	public Identifier getTextureResource(JackInTheBoxItem object) {
-		return textureResource;
-	}
-
-	@Override
-	public Identifier getAnimationResource(JackInTheBoxItem animatable) {
 		return animationResource;
 	}
 }
