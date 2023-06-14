@@ -23,7 +23,6 @@
 - Miscellaneous
   - [Miscellaneous Topics](https://github.com/bernie-g/geckolib/wiki/Miscellaneous)
   - [Examples](https://github.com/bernie-g/geckolib/wiki/Examples-(Geckolib-3))
-  - [FAQs](https://github.com/bernie-g/geckolib/wiki/FAQ)
 - Various Built-in Features
   - [The Bedrock Renderer](https://github.com/bernie-g/geckolib/wiki/Bedrock-Renderer)
   - [Custom Model Providers](https://github.com/bernie-g/geckolib/wiki/Custom-Model-Providers)
