@@ -53,7 +53,7 @@ Your class is all set up! The only thing left to do is [define your animations](
 ### Example Entity Class
 ```java
 public class ExampleEntity extends PathfinderMob implements IAnimatable {
-        protected static final AnimationBuilder FLY_ANIM = new AnimationBuilder().addAnimation("animation.bat.fly", EDefaultLoopTypes.LOOP);
+        protected static final AnimationBuilder FLY_ANIM = new AnimationBuilder().addAnimation("move.fly", true);
 
         private final AnimationFactory factory = GeckoLibUtil.createFactory(this);
 
@@ -63,10 +63,10 @@ public class ExampleEntity extends PathfinderMob implements IAnimatable {
     
         @Override
         public void registerControllers(final AnimationData data) {
-            data.addAnimationController(new AnimationController<>(this, "Flying", 5, this::predicate));
+            data.addAnimationController(new AnimationController<>(this, "Flying", 5, this::flyAnimController));
         }
         
-        protected <E extends ExampleEntity> PlayState predicate(final AnimationEvent<E> event) {
+        protected <E extends ExampleEntity> PlayState flyAnimController(final AnimationEvent<E> event) {
             if (event.isMoving()) {
                 event.getController().setAnimation(FLY_ANIM);
 
