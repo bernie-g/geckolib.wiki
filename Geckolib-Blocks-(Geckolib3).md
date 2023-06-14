@@ -34,7 +34,7 @@ This page will focus on steps #3, #4, and #5
 
 There are only a few things needed to set up a GeckoLib blockentity's class.
 
-The first is to implement [`IAnimatable`](https://github.com/bernie-g/geckolib-core/blob/master/src/main/java/software/bernie/geckolib3/core/IAnimatable.java) on your blockentity class, and override the two methods your IDE will tell you to override.
+The first is to implement [`IAnimatable`](https://github.com/bernie-g/geckolib/blob/1.19/Forge/core/src/main/java/software/bernie/geckolib3/core/IAnimatable.java) on your blockentity class, and override the two methods your IDE will tell you to override.
 This interface is the base of all animatable objects in GeckoLib, and lets the various other features of the mod pick up your blockentity as an animatable blockentity.
 
 Next, we'll create an instance of an `AnimationFactory` for our entity. This stores our animatable instance so that it can be retrieved by the renderer and other outside areas.
