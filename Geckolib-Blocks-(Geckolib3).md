@@ -47,7 +47,7 @@ And finally, override `registerControllers` in your blockentity class. This meth
 
 Your class is all set up! The only thing left to do is [define your animations](https://github.com/bernie-g/geckolib/wiki/Defining-Animations-in-Code-(Geckolib3)) in `registerControllers`
 
-## Example Entity Class
+## Example BlockEntity Class
 ```java
 public class ExampleBlockEntity extends BlockEntity implements IAnimatable {
         protected static final AnimationBuilder DEPLOY = new AnimationBuilder().addAnimation("misc.deploy", true).addAnimation("misc.idle", true);
