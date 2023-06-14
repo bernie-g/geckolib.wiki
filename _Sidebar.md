@@ -2,7 +2,7 @@
 
 ### [Home](https://github.com/bernie-g/geckolib/wiki)
 
-<details><summary>Geckolib 3.x</summary>
+<details><summary>Geckolib 3</summary>
 
 - [Installation](https://github.com/bernie-g/geckolib/wiki/Installation-(Geckolib3))
 - [Getting Started](https://github.com/bernie-g/geckolib/wiki/Getting-Started)
@@ -30,7 +30,7 @@
 
 </details>
 
-<details><summary>Geckolib 4.x</summary>
+<details><summary>Geckolib 4</summary>
 
 - [Installation](https://github.com/bernie-g/geckolib/wiki/GeckoLib-4-Installation)
 - [Getting Started](https://github.com/bernie-g/geckolib/wiki/Getting-Started)
