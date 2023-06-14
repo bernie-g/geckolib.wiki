@@ -6,76 +6,126 @@ You can find find information on doing so here for [Forge](https://docs.minecraf
 
 Your `BlockEntity` should then implement `IAnimatable`, not the block itself.
 
-# Video Guides
+# Steps
+Creating a GeckoLib block requires the following steps:
+1. [Creating your Blockbench Model](https://github.com/bernie-g/geckolib/wiki/Making-Your-Models-(Blockbench))
+2. [Creating your Geo Model](https://github.com/bernie-g/geckolib/wiki/Geo-Models-(Geckolib3))
+3. Creating your block and associated blockentity classes
+4. Disabling block rendering for your block
+5. Creating and registering your renderer
+
+Steps #1 and #2 will not be covered on this page, instead visit their respective links for info.
+This page will focus on steps #3, #4, and #5
+
+# Full Video Guides
 <a href="http://www.youtube.com/watch?v=EpGenTQthvY"><img src="http://img.youtube.com/vi/EpGenTQthvY/0.jpg" width="240"></a>
 <a href="http://www.youtube.com/watch?v=s9r4PrcmWI8"><img src="http://img.youtube.com/vi/s9r4PrcmWI8/0.jpg" width="240"></a>
 
-# Disabling the Vanilla Renderer
-By default, Minecraft will search for a blockstate file in your assets folder to figure out how to render your block. Since the GeckoLib renderer does everything differently, you'll need to disable this functionality.
+# The BlockEntity Class
+<details>
+<summary>Quick Summary</summary>
 
-All you need to do is override this method in your block class:
+1. implement [`IAnimatable`](https://github.com/bernie-g/geckolib-core/blob/master/src/main/java/software/bernie/geckolib3/core/IAnimatable.java)
+2. Override `getFactory` and `registerControllers`
+3. Instantiate a new `AnimationFactory` via `GeckoLibUtil.createFactory(this)` at the top of your entity class and return it in `getFactory`
+4. Add any controllers you want for animations in `registerControllers`
 
-**Forge 1.18.2/1.19.2**
+</details>
 
+There are only a few things needed to set up a GeckoLib blockentity's class.
+
+The first is to implement [`IAnimatable`](https://github.com/bernie-g/geckolib-core/blob/master/src/main/java/software/bernie/geckolib3/core/IAnimatable.java) on your blockentity class, and override the two methods your IDE will tell you to override.
+This interface is the base of all animatable objects in GeckoLib, and lets the various other features of the mod pick up your blockentity as an animatable blockentity.
+
+Next, we'll create an instance of an `AnimationFactory` for our entity. This stores our animatable instance so that it can be retrieved by the renderer and other outside areas.
+
+To do this, we'll instantiate a new factory via `GeckoLibUtil.createFactory(this)` at the top of your blockentity class, caching it in a final variable.
+
+Next, we'll override `getFactory` in our entity class if it hasn't been done already, and return the factory instance we just created.
+
+And finally, override `registerControllers` in your blockentity class. This method is called when your entity is first being used for animations, and is where you define your actual animation handling.
+
+Your class is all set up! The only thing left to do is [define your animations](https://github.com/bernie-g/geckolib/wiki/Defining-Animations-in-Code-(Geckolib3)) in `registerControllers`
+
+## Example Entity Class
 ```java
+public class ExampleBlockEntity extends BlockEntity implements IAnimatable {
+        protected static final AnimationBuilder DEPLOY = new AnimationBuilder().addAnimation("misc.deploy", true).addAnimation("misc.idle", true);
+
+        private final AnimationFactory factory = GeckoLibUtil.createFactory(this);
+
+        public ExampleEntity(BlockPos pos, BlockState state) {
+            super(MyBlockEntities.EXAMPLE_BLOCK_ENTITY.get(), pos, state);
+        }
+    
         @Override
-	public RenderShape getRenderShape(BlockState state) {
-		return RenderShape.ENTITYBLOCK_ANIMATED;
-	}
+        public void registerControllers(final AnimationData data) {
+            data.addAnimationController(new AnimationController<>(this, "Deployment", 0, this::deployAnimController));
+        }
+        
+        protected <E extends ExampleEntity> PlayState deployAnimController(final AnimationEvent<E> event) {
+            event.getController().setAnimation(DEPLOY_ANIM);
+
+            return PlayState.CONTINUE;
+        }
+    
+        @Override
+        public AnimationFactory getFactory() {
+            return this.factory;
+        }
+}
 ```
 
-**Fabric 1.18.2/1.19.2**
+# Disabling the Vanilla Renderer
+By default, Minecraft will search for a blockstate file in your assets folder to figure out how to render your block. Since the GeckoLib renderer doesn't render based on a blockstate, we need to tell the game not to bother looking.
 
+To do this, we need to override the `getRenderShape` method in our block class, and return the `ENTITYBLOCK_ANIMATED` type
+E.G.
 ```java
-        @Override
-	public BlockRenderType getRenderType(BlockState state) {
-		return BlockRenderType.ENTITYBLOCK_ANIMATED;
-	}
+    @Override
+    public RenderShape getRenderShape(BlockState state) {
+        return RenderShape.ENTITYBLOCK_ANIMATED;
+    }
 ```
     
-## Creating a Tile Entity Renderer
-To create the GeckoLib tile entity renderer, simply create a new class that extends `GeoBlockRenderer`. Then, pass in a new instance of your model in the super constructor call.
+# The Renderer
+To have your blockentity show up in the world, you'll need to register your its renderer, similarly to how you might register one for an entity.
 
-**Forge 1.18.2/1.19.2**
+To do this, we first create an instance of a class that extends `GeoBlockRenderer`.
+The renderer will take the render context and your Geo Model instance.
 
+### Example BlockEntity Renderer
 ```java
-    public class FertilizerTileRenderer extends GeoBlockRenderer<FertilizerTileEntity> {
-        public FertilizerTileRenderer(BlockEntityRendererProvider.Context rendererDispatcherIn) {
-            super(rendererDispatcherIn, new FertilizerModel());
+    public class ExampleBlockEntityRenderer extends GeoBlockRenderer<ExampleBlockEntity> {
+        public ExampleBlockEntityRenderer(EntityRendererProvider.Context context) {
+            super(context, new ExampleBlockEntityModel());
         }
     }
 ```
 
-**Fabric 1.18.2/1.19.2**
-```java
-    public class FertilizerTileRenderer extends GeoBlockRenderer<FertilizerTileEntity> {
-    	public FertilizerTileRenderer() {
-		super(new BotariumModel());
-    	}
-    }
-```
-    
-    
-### Registering the Renderer
-To register your renderer, place this method call in your `EntityRenderersEvent.RegisterRenderers` event handler (or `onInitializeClient` in Fabric):
-
-**Forge 1.18.2/1.19.2**
+Then we register the renderer with Minecraft so it knows how to render it.
+<details>
+<summary>Forge Example</summary>
 
 ```java
     @SubscribeEvent
     public static void registerRenderers(final EntityRenderersEvent.RegisterRenderers event) {
-        event.registerBlockEntityRenderer(TileRegistry.BOTARIUM_TILE.get(), BotariumTileRenderer::new);
+        event.registerBlockEntityRenderer(MyBlockEntities.EXAMPLE_BLOCK_ENTITY.get(), ExampleBlockEntityRenderer::new);
     }
 ```
-	
-**Fabric 1.18.2/1.19.2**
+
+</details>
+<details>
+<summary>Fabric/Quilt Example</summary>
 
 ```java
     @Override
     public void onInitializeClient() {
-        BlockEntityRendererRegistry.register(TileRegistry.BOTARIUM_TILE, (BlockEntityRendererFactory.Context rendererDispatcherIn) -> new BotariumTileRenderer());
+        BlockEntityRendererRegistry.register(MyBlockEntities.EXAMPLE_BLOCK_ENTITY, ExampleBlockEntityRenderer::new);
     }
 ```
+
+</details>
     
-# **NOTE**
-GeckoLib handles block rotations automatically, so if your block is directional the GeckoLib renderer will turn it automatically. However, if you need to do something special with rotations or disable them completely, simply override `rotateBlock` in `GeoBlockRenderer`
+## Block Directionality
+GeckoLib handles block rotations automatically, so if your block is directional the GeckoLib renderer will turn it automatically. However, if you need to do something special with rotations or disable them completely, override `rotateBlock` in `GeoBlockRenderer`
