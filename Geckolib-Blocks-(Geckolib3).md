@@ -27,7 +27,7 @@ This page will focus on steps #3, #4, and #5
 
 1. implement [`IAnimatable`](https://github.com/bernie-g/geckolib/blob/1.19/Forge/core/src/main/java/software/bernie/geckolib3/core/IAnimatable.java)
 2. Override `getFactory` and `registerControllers`
-3. Instantiate a new `AnimationFactory` via `GeckoLibUtil.createFactory(this)` at the top of your entity class and return it in `getFactory`
+3. Instantiate a new `AnimationFactory` via `GeckoLibUtil.createFactory(this)` at the top of your blockentity class and return it in `getFactory`
 4. Add any controllers you want for animations in `registerControllers`
 
 </details>
@@ -37,13 +37,13 @@ There are only a few things needed to set up a GeckoLib blockentity's class.
 The first is to implement [`IAnimatable`](https://github.com/bernie-g/geckolib/blob/1.19/Forge/core/src/main/java/software/bernie/geckolib3/core/IAnimatable.java) on your blockentity class, and override the two methods your IDE will tell you to override.
 This interface is the base of all animatable objects in GeckoLib, and lets the various other features of the mod pick up your blockentity as an animatable blockentity.
 
-Next, we'll create an instance of an `AnimationFactory` for our entity. This stores our animatable instance so that it can be retrieved by the renderer and other outside areas.
+Next, we'll create an instance of an `AnimationFactory` for our blockentity. This stores our animatable instance so that it can be retrieved by the renderer and other outside areas.
 
 To do this, we'll instantiate a new factory via `GeckoLibUtil.createFactory(this)` at the top of your blockentity class, caching it in a final variable.
 
-Next, we'll override `getFactory` in our entity class if it hasn't been done already, and return the factory instance we just created.
+Next, we'll override `getFactory` in our blockentity class if it hasn't been done already, and return the factory instance we just created.
 
-And finally, override `registerControllers` in your blockentity class. This method is called when your entity is first being used for animations, and is where you define your actual animation handling.
+And finally, override `registerControllers` in your blockentity class. This method is called when your blockentity is first being used for animations, and is where you define your actual animation handling.
 
 Your class is all set up! The only thing left to do is [define your animations](https://github.com/bernie-g/geckolib/wiki/Defining-Animations-in-Code-(Geckolib3)) in `registerControllers`
 
