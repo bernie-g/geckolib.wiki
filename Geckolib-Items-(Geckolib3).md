@@ -122,24 +122,31 @@ This will cause a call to `onAnimationSync`, which we can then use to handle a s
     }
 ```
 
-## Creating an Item Renderer
-Simply make a class that extends `GeoItemRenderer`, like so:
+# The Item Renderer
+To then get the item rendering, we'll need to make a renderer then register it.
+Due to the nature of items, this requires a little more work than is usual to register.
 
-**Forge/Fabric 1.18.2/1.19.2**
+## Creating the class
+To make the renderer itself, just make a class that extends `GeoItemRenderer`, passing in the `GeoModel` instance to the constructor
 
+### Example Renderer Class
 ```java
-    public class JackInTheBoxRenderer extends GeoItemRenderer<JackInTheBoxItem> {
-    	public JackInTheBoxRenderer() {
-    		super(new JackInTheBoxModel());
+    public class ExampleItemRenderer extends GeoItemRenderer<ExampleItem> {
+    	public ExampleItemRenderer() {
+    		super(new ExampleItemModel());
     	}
     }
 ```
     
-### Registering the Item Renderer
+## Registering the Renderer
+Item renderers get registered a little differently to other renderers, and GeckoLib utilises the same system, so we need to be aware of the correct method of registration.
+This also differs significantly between Forge and other loaders, so for convenience the below section is split into two.
 
-To register the renderer, simply call the `initializeClient` method in your item class.
+<details>
+<summary>Forge Registration</summary>
 
-**Forge 1.18.2**
+To register an item renderer on Forge
+
 
 ```java
 	@Override
@@ -155,6 +162,16 @@ To register the renderer, simply call the `initializeClient` method in your item
 		});
 	}
 ```
+
+</details>
+
+
+
+To register the renderer, simply call the `initializeClient` method in your item class.
+
+**Forge 1.18.2**
+
+
 
 **Forge 1.19.2**
 
