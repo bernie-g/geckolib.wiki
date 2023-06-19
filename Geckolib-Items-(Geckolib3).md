@@ -145,19 +145,36 @@ This also differs significantly between Forge and other loaders, so for convenie
 <details>
 <summary>Forge Registration</summary>
 
-To register an item renderer on Forge
+### Using IItemRenderProperties (After 1.16)
+On more modern versions of Forge, Forge provides a client-interfacing handler for item-specific functionalities.
+GeckoLib utilises this to render, so we'll need to implement this in our item class.
 
-
+See below for an example implementation of this:
 ```java
 	@Override
 	public void initializeClient(Consumer<IItemRenderProperties> consumer) {
-		super.initializeClient(consumer);
 		consumer.accept(new IItemRenderProperties() {
-			private final BlockEntityWithoutLevelRenderer renderer = new JackInTheBoxRenderer();
+			private final ExampleItemRenderer renderer = new ExampleItemRenderer();
 
-			@Override
-			public BlockEntityWithoutLevelRenderer getItemStackRenderer() {
+			@Override public BlockEntityWithoutLevelRenderer getItemStackRenderer() {
 				return renderer;
+			}
+		});
+	}
+```
+
+### Using setISTER (1.16.5 and below)
+To register your item renderer for GeckoLib, you need to call `setISTER` in your Item `Properties` when instantiating it.
+
+See below for example implementation:
+
+```java
+	public ExampleItem() {
+		super(new Properties().setISTER(() -> new Callable<ExampleItemRenderer>() {
+			private final ExampleItemRenderer renderer = new ExampleItemRenderer();
+
+			@Override public ExampleItemRenderer call() throws Exception {
+				return this.renderer;
 			}
 		});
 	}
@@ -165,41 +182,20 @@ To register an item renderer on Forge
 
 </details>
 
+<details>
+<summary>Fabric Registration</summary>
+To register your item renderer on Fabric, call `GeoItemRenderer.registerItemRenderer` in your mod's client entrypoint (ClientInitializer)
 
-
-To register the renderer, simply call the `initializeClient` method in your item class.
-
-**Forge 1.18.2**
-
-
-
-**Forge 1.19.2**
-
-```java
-	@Override
-	public void initializeClient(Consumer<IClientItemExtensions> consumer) {
-		super.initializeClient(consumer);
-		consumer.accept(new IClientItemExtensions() {
-			private final BlockEntityWithoutLevelRenderer renderer = new JackInTheBoxRenderer();
-
-			@Override
-			public BlockEntityWithoutLevelRenderer getCustomRenderer() {
-				return renderer;
-			}
-		});
-	}
-```
-
-In fabric, you have to register the Renderer in your `onInitializeClient` method, like so:
-
-**Fabric 1.18.2/1.19.2**
+See below for an example:
 
 ```java
     @Override
     public void onInitializeClient()  {
-        GeoItemRenderer.registerItemRenderer(ItemRegistry.JACK_IN_THE_BOX, new JackInTheBoxRenderer());
+        GeoItemRenderer.registerItemRenderer(MyItems.EXAMPLE_ITEM, new ExampleItemRenderer());
     }
 ```
+
+</details>
     
 ## Item Display Settings
 
