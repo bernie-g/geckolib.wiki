@@ -98,7 +98,7 @@ The renderer will take the render context and your Geo Model instance.
 ```java
     public class ExampleBlockEntityRenderer extends GeoBlockRenderer<ExampleBlockEntity> {
         public ExampleBlockEntityRenderer(EntityRendererProvider.Context context) {
-            super(context, new ExampleBlockEntityModel());
+            super(new ExampleBlockEntityModel());
         }
     }
 ```
