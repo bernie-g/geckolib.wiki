@@ -21,6 +21,12 @@ This page will focus on steps #3, #4, and #5
 <a href="http://www.youtube.com/watch?v=EpGenTQthvY"><img src="http://img.youtube.com/vi/EpGenTQthvY/0.jpg" width="220"></a>
 <a href="http://www.youtube.com/watch?v=s9r4PrcmWI8"><img src="http://img.youtube.com/vi/s9r4PrcmWI8/0.jpg" width="220"></a>
 
+# The Block Class
+This guide won't guide you through creating and registering a block specifically. If you need instruction on creating a block, seek a tutorial that does so.
+
+Once you have your block class, ensure you have it marked as a blockentity by implementing `BlockEntitySupplier`, or any of its subclasses.
+Then, in the `create` method that you'll be told to override, return a new instance of your `BlockEntity`
+
 # The BlockEntity Class
 <details>
 <summary>Quick Summary</summary>
