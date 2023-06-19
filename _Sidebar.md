@@ -12,7 +12,7 @@
   - [GeckoLib Entity](https://github.com/bernie-g/geckolib/wiki/Geckolib-Entities-(Geckolib3))
   - [GeckoLib Block](https://github.com/bernie-g/geckolib/wiki/Geckolib-Blocks-(Geckolib3))
   - [GeckoLib Item](https://github.com/bernie-g/geckolib/wiki/Geckolib-Items-(Geckolib3))
-  - [Armor Animations](https://github.com/bernie-g/geckolib/wiki/Armor-Animations)
+  - [GeckoLib Armor](https://github.com/bernie-g/geckolib/wiki/Geckolib-Armor-(Geckolib3))
   - [Defining Animations in Code](https://github.com/bernie-g/geckolib/wiki/Defining-Animations-in-Code-(Geckolib3))
 - Advanced
   - [Item/Armor Rendering](https://github.com/bernie-g/geckolib/wiki/Item-Armor-Rendering)
