@@ -184,6 +184,7 @@ See below for example implementation:
 
 <details>
 <summary>Fabric Registration</summary>
+
 To register your item renderer on Fabric, call `GeoItemRenderer.registerItemRenderer` in your mod's client entrypoint (ClientInitializer)
 
 See below for an example:
