@@ -196,21 +196,3 @@ See below for an example:
 ```
 
 </details>
-    
-## Item Display Settings
-
-**WARNING**
-
-If you skip this step, your item will not render at all. Moreover, make sure to not remove the parent property in your exported display settings, or else the model will not render either.
-
-First, export your item's display settings from blockbench as described [here](https://github.com/bernie-g/geckolib/wiki/Getting-Started#exporting-your-model)
-Then, place the exported `.json` file in `resources/assets/<modid>/models/item`. Make sure the json file has the same name as your item's registry name.
-
-## The Singleton Issue
-Since Items are essentially singletons, we have to do some extra work to make them animated properly. 
-
-- Make sure you never store a reference to any `AnimationController`'s you create. Those should only be created in `registerAnimationControllers()` and added to the `AnimationData` in that method.
-- When you have access to an `AnimationEvent` or a `KeyframeEvent`, you can get access to that itemstack's controller using `#!java getController()`
-- If you do not have access to either of those objects, such as when you're in `onItemRightClick()`, you can get the right `AnimationController` using `GeckoLibUtil.getControllerForStack(this.factory, stack, controllerName);`
-
-If you are having trouble with this concept, look at the [JackInTheBoxItem](https://github.com/bernie-g/geckolib/blob/1.18/Forge/src/main/java/software/bernie/example/item/JackInTheBoxItem.java) example in GeckoLib's example mod. It's thoroughly commented and should help clear up the concept.
