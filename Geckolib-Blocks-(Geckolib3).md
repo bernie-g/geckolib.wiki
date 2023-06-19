@@ -24,8 +24,20 @@ This page will focus on steps #3, #4, and #5
 # The Block Class
 This guide won't guide you through creating and registering a block specifically. If you need instruction on creating a block, seek a tutorial that does so.
 
-Once you have your block class, ensure you have it marked as a blockentity by implementing `BlockEntitySupplier`, or any of its subclasses.
-Then, in the `create` method that you'll be told to override, return a new instance of your `BlockEntity`
+Once you have your block class, ensure you have it marked as a blockentity by implementing `EntityBlock`, or any of its subclasses.
+Then, in the `newBlockEntity` method that you'll be told to override, return a new instance of your `BlockEntity`
+
+## Disabling the Vanilla Renderer
+By default, Minecraft will search for a blockstate file in your assets folder to figure out how to render your block. Since the GeckoLib renderer doesn't render based on a blockstate, we need to tell the game not to bother looking.
+
+To do this, we need to override the `getRenderShape` method in our block class, and return the `ENTITYBLOCK_ANIMATED` type
+E.G.
+```java
+    @Override
+    public RenderShape getRenderShape(BlockState state) {
+        return RenderShape.ENTITYBLOCK_ANIMATED;
+    }
+```
 
 # The BlockEntity Class
 <details>
@@ -80,18 +92,6 @@ public class ExampleBlockEntity extends BlockEntity implements IAnimatable {
             return this.factory;
         }
 }
-```
-
-# Disabling the Vanilla Renderer
-By default, Minecraft will search for a blockstate file in your assets folder to figure out how to render your block. Since the GeckoLib renderer doesn't render based on a blockstate, we need to tell the game not to bother looking.
-
-To do this, we need to override the `getRenderShape` method in our block class, and return the `ENTITYBLOCK_ANIMATED` type
-E.G.
-```java
-    @Override
-    public RenderShape getRenderShape(BlockState state) {
-        return RenderShape.ENTITYBLOCK_ANIMATED;
-    }
 ```
     
 # The Renderer
