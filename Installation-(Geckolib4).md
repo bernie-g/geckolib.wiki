@@ -4,7 +4,7 @@ To install the GeckoLib library in your development environment, you will need t
 ## Forge:
 Add the following to your `build.gradle` file
 
-**NOTE:** This does not go in the buildscript section of your `build.gradle`!
+**NOTE:** This does **not** go in the buildscript section of your `build.gradle`!
 ```gradle
 repositories {
         maven { url 'https://dl.cloudsmith.io/public/geckolib3/geckolib/maven/' }
