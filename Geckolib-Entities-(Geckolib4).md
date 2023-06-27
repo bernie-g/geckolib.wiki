@@ -35,48 +35,45 @@ This page will focus on steps #3 and #4
 
 There are only a few things needed to set up a GeckoLib entity's class.
 
-The first is to implement [`IAnimatable`](https://github.com/bernie-g/geckolib/blob/1.19/Forge/core/src/main/java/software/bernie/geckolib3/core/IAnimatable.java) on your entity class, and override the two methods your IDE will tell you to override.
-This interface is the base of all animatable objects in GeckoLib, and lets the various other features of the mod pick up your entity as an animatable entity.
+The first is to implement [`GeoEntity`](https://github.com/bernie-g/geckolib/blob/main/Forge/src/main/java/software/bernie/geckolib/animatable/GeoEntity.java) on your entity class, and override the two methods your IDE will tell you to override.
+This interface is the base of all animatable entities in GeckoLib, and lets the various other features of the mod pick up your entity as an animatable entity.
 
-Next, we'll create an instance of an `AnimationFactory` for our entity. This stores our animatable instance so that it can be retrieved by the renderer and other outside areas.
+Next, we'll create an instance of an `AnimatableInstanceCache` for our entity. This stores our animatable instance so that it can be retrieved by the renderer and other outside areas.
 
-To do this, we'll instantiate a new factory via `GeckoLibUtil.createFactory(this)` at the top of your entity class, caching it in a final variable.
+To do this, we'll instantiate a new factory via `GeckoLibUtil.createInstanceCache(this)` at the top of your entity class, caching it in a final variable.
 
-Next, we'll override `getFactory` in our entity class if it hasn't been done already, and return the factory instance we just created.
+Next, we'll override `getAnimatableInstanceCache` in our entity class if it hasn't been done already, and return the cache instance we just created.
 
 And finally, override `registerControllers` in your entity class. This method is called when your entity is first being used for animations, and is where you define your actual animation handling.
 
-Your class is all set up! The only thing left to do is [define your animations](https://github.com/bernie-g/geckolib/wiki/Defining-Animations-in-Code-(Geckolib3)) in `registerControllers`
+Your class is all set up! The only thing left to do is [define your animations](https://github.com/bernie-g/geckolib/wiki/Defining-Animations-in-Code-(Geckolib4)) in `registerControllers`
 
 ### Example Entity Class
 ```java
-public class ExampleEntity extends PathfinderMob implements IAnimatable {
-        protected static final AnimationBuilder FLY_ANIM = new AnimationBuilder().addAnimation("move.fly", true);
+public class ExampleEntity extends PathfinderMob implements GeoEntity {
+        protected static final RawAnimation FLY_ANIM = RawAnimation.begin().thenLoop("move.fly");
 
-        private final AnimationFactory factory = GeckoLibUtil.createFactory(this);
+        private final AnimatableInstanceCache geoCache = GeckoLibUtil.createInstanceCache(this);
 
         public ExampleEntity(EntityType<? extends ExampleEntity> type, Level level) {
             super(type, level);
         }
     
         @Override
-        public void registerControllers(final AnimationData data) {
-            data.addAnimationController(new AnimationController<>(this, "Flying", 5, this::flyAnimController));
+        public void registerControllers(final AnimatableManager.ControllerRegistrar controllers) {
+            controllers.add(new AnimationController<>(this, "Flying", 5, this::flyAnimController));
         }
         
-        protected <E extends ExampleEntity> PlayState flyAnimController(final AnimationEvent<E> event) {
-            if (event.isMoving()) {
-                event.getController().setAnimation(FLY_ANIM);
-
-                return PlayState.CONTINUE;
-            }
+        protected <E extends ExampleEntity> PlayState flyAnimController(final AnimationState<E> event) {
+            if (event.isMoving()
+                return event.setAndContinue(FLY_ANIM);
 
             return PlayState.STOP;
         }
     
         @Override
-        public AnimationFactory getFactory() {
-            return this.factory;
+        public AnimatableInstanceCache getAnimatableInstanceCache() {
+            return this.geoCache;
         }
 }
 ```
