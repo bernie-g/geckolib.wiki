@@ -38,7 +38,7 @@ plugins {
         id 'org.spongepowered.mixin' version '0.7.+'
 }
 ```
-Then refresh your gradle project
+Then refresh your gradle project, and regenerate your run configs
 
 For more information on setting up mixins, see [here](https://darkhax.net/2020/07/mixins)
 
