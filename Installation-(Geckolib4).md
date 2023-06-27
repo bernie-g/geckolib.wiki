@@ -1,19 +1,6 @@
 # Installing the Library
 To install the GeckoLib library in your development environment, you will need to add a couple things to your build files
 
-## Fabric/Quilt:
-Add the following to your `build.gradle` file, then refresh gradle for your project
-
-**NOTE:** This does not go in the buildscript section of your build.gradle!
-```gradle
-repositories {
-        maven { url 'https://dl.cloudsmith.io/public/geckolib3/geckolib/maven/' }
-}
-dependencies {
-        modImplementation "software.bernie.geckolib:geckolib-fabric-${minecraft_version}:${geckolib_version}"
-}
-```
-
 ## Forge:
 Add the following to your `build.gradle` file
 
@@ -47,6 +34,19 @@ plugins {
 Then refresh your gradle project
 
 For more information on setting up mixins, see [here](https://darkhax.net/2020/07/mixins)
+
+## Fabric/Quilt:
+Add the following to your `build.gradle` file, then refresh gradle for your project
+
+**NOTE:** This does not go in the buildscript section of your build.gradle!
+```gradle
+repositories {
+        maven { url 'https://dl.cloudsmith.io/public/geckolib3/geckolib/maven/' }
+}
+dependencies {
+        modImplementation "software.bernie.geckolib:geckolib-fabric-${minecraft_version}:${geckolib_version}"
+}
+```
 
 ## Multiloader:
 GeckoLib does not explicitly support a multiloader setup yet, as it does not have a common sources to publish.
