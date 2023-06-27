@@ -26,9 +26,9 @@ This page will focus on steps #3 and #4
 <details>
 <summary>Quick Summary</summary>
 
-1. implement [`IAnimatable`](https://github.com/bernie-g/geckolib/blob/1.19/Forge/core/src/main/java/software/bernie/geckolib3/core/IAnimatable.java)
-2. Override `getFactory` and `registerControllers`
-3. Instantiate a new `AnimationFactory` via `GeckoLibUtil.createFactory(this)` at the top of your entity class and return it in `getFactory`
+1. implement [`GeoEntity`](https://github.com/bernie-g/geckolib/blob/main/Forge/src/main/java/software/bernie/geckolib/animatable/GeoEntity.java)
+2. Override `getAnimatableInstanceCache` and `registerControllers`
+3. Instantiate a new `AnimatableInstanceCache` via `GeckoLibUtil.createInstanceCache(this)` at the top of your entity class and return it in `getAnimatableInstanceCache`
 4. Add any controllers you want for animations in `registerControllers`
 
 </details>
