@@ -9,6 +9,7 @@ GeckoLib is lightweight and easy to install - requiring only a standard dependen
 <summary>Quilt</summary>
 
 ```gradle
+// This is the repositories block in your build.gradle. NOT the one in publishing, or in buildscript. If it does not exist already, create it.
 repositories {
     maven {
         name = 'GeckoLib'
@@ -26,6 +27,7 @@ dependencies {
 <summary>Fabric</summary>
 
 ```gradle
+// This is the repositories block in your build.gradle. NOT the one in publishing, or in buildscript. If it does not exist already, create it.
 repositories {
     maven {
         name = 'GeckoLib'
@@ -43,6 +45,7 @@ dependencies {
 <summary>Forge</summary>
 
 ```gradle
+// This is the repositories block in your build.gradle. NOT the one in publishing, or in buildscript. If it does not exist already, create it.
 repositories {
     maven {
         name = 'GeckoLib'
@@ -65,6 +68,7 @@ dependencies {
 <summary>Quilt</summary>
 
 ```gradle
+// This is the repositories block in your build.gradle. NOT the one in publishing, or in buildscript. If it does not exist already, create it.
 repositories {
     maven {
         name = 'GeckoLib'
@@ -82,6 +86,7 @@ dependencies {
 <summary>Fabric</summary>
 
 ```gradle
+// This is the repositories block in your build.gradle. NOT the one in publishing, or in buildscript. If it does not exist already, create it.
 repositories {
     maven {
         name = 'GeckoLib'
@@ -99,6 +104,7 @@ dependencies {
 <summary>Forge</summary>
 
 ```gradle
+// This is the repositories block in your build.gradle. NOT the one in publishing, or in buildscript. If it does not exist already, create it.
 repositories {
     maven {
         name = 'GeckoLib'
@@ -121,6 +127,7 @@ To utilise these, simply follow the usual mod dependency instructions for your g
 
 The dependency block below can be used in all cases irrespective of version:
 ```gradle
+// This is the repositories block in your build.gradle. NOT the one in publishing, or in buildscript. If it does not exist already, create it.
 repositories {
     maven {
         name = 'GeckoLib'
