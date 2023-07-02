@@ -1,10 +1,22 @@
-# **This wiki page assumes you are in the `Armor` setting in your GeckoLib blockbench model. Learn how to change this [here](https://github.com/bernie-g/geckolib/wiki/Getting-Started#creating-a-model). This model type is special in the fact that it generates an armor template for you automatically. Please do not rename any of the default included bones unless you really need to.**
-  
+# Pre-word
+When making your armor model in Blockbench, ensure you have selected the `Armor` model type in the `Geckolib Model Settings` panel in the `File` menu.
+This is critical to ensure that Blockbench generates the correct project template and output files for you when finished.
+
+# Steps
+Creating a GeckoLib armor requires the following steps:
+1. [Creating your Blockbench Model](https://github.com/bernie-g/geckolib/wiki/Making-Your-Models-(Blockbench))
+2. [Creating your Geo Model](https://github.com/bernie-g/geckolib/wiki/Geo-Models-(Geckolib3))
+3. Creating your item display json
+4. Creating your item class
+5. Creating and registering your renderer
+
+Steps #1 and #2 will not be covered on this page, instead visit their respective links for info.
+This page will focus on steps #3, #4, and #5
+
 ## Video Guides
 <a href="http://www.youtube.com/watch?v=aYHkKm4As6Y"><img src="http://img.youtube.com/vi/aYHkKm4As6Y/0.jpg" width="240"></a>
 <a href="http://www.youtube.com/watch?v=sKYxOSiINuw"><img src="http://img.youtube.com/vi/sKYxOSiINuw/0.jpg" width="240"></a>
 
-      
 # Armor Animations
 To create animated armor you must first create an Item that extends `GeoArmorItem` and implements [`IAnimatable`](https://github.com/bernie-g/geckolib-core/blob/master/src/main/java/software/bernie/geckolib3/core/IAnimatable.java)
 
