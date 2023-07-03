@@ -1,24 +1,44 @@
-# Installing the Library
-To install the GeckoLib library in your development environment, you will need to add a couple things to your build files
+GeckoLib is lightweight and easy to install - requiring only a few things to insert into your build.gradle file.
 
-## Forge:
-Add the following to your `build.gradle` file
+# Templates
 
-**NOTE:** This does **not** go in the buildscript section of your `build.gradle`!
+<details>
+<summary>Fabric</summary>
+
+Add the following to your `build.gradle` file, then refresh gradle for your project
+
 ```gradle
+// This is the repositories block in your build.gradle. NOT the one in publishing, or in buildscript. If it does not exist already, create it.
 repositories {
-        maven { url 'https://dl.cloudsmith.io/public/geckolib3/geckolib/maven/' }
+    maven {
+        name = 'GeckoLib'
+        url 'https://dl.cloudsmith.io/public/geckolib3/geckolib/maven/' 
+    }
 }
+
 dependencies {
-        implementation fg.deobf("software.bernie.geckolib:geckolib-forge-${minecraft_version}:${geckolib_version}")
+        modImplementation 'software.bernie.geckolib:geckolib-fabric-1.20:4.2'
 }
 ```
 
-Ensuring that you have the relevant properties in your `gradle.properties` file:
+</details>
+<details>
+<summary>Forge</summary>
 
-```properties
-minecraft_version=1.20
-geckolib_version=4.2
+Add the following to your `build.gradle` file
+
+```gradle
+// This is the repositories block in your build.gradle. NOT the one in publishing, or in buildscript. If it does not exist already, create it.
+repositories {
+    maven {
+        name = 'GeckoLib'
+        url 'https://dl.cloudsmith.io/public/geckolib3/geckolib/maven/' 
+    }
+}
+
+dependencies {
+        implementation fg.deobf('software.bernie.geckolib:geckolib-forge-1.20:4.2')
+}
 ```
 
 Then add the mixins plugin to your project's buildscript repositories (either in the top of your `build.gradle`, or in `settings.gradle` file)
@@ -40,29 +60,29 @@ plugins {
 ```
 Then refresh your gradle project, and regenerate your run configs
 
-For more information on setting up mixins, see [here](https://darkhax.net/2020/07/mixins)
+</details>
 
-## Fabric/Quilt:
-Add the following to your `build.gradle` file, then refresh gradle for your project
+## Other Versions
+GeckoLib is also available on numerous versions other than the above templated options.
+To utilise these, simply follow the usual mod dependency instructions for your given modloader, using the latest GeckoLib version for the Minecraft version.
 
-**NOTE:** This does not go in the buildscript section of your build.gradle!
+The dependency block below can be used in all cases irrespective of version:
 ```gradle
+// This is the repositories block in your build.gradle. NOT the one in publishing, or in buildscript. If it does not exist already, create it.
 repositories {
-        maven { url 'https://dl.cloudsmith.io/public/geckolib3/geckolib/maven/' }
-}
-dependencies {
-        modImplementation "software.bernie.geckolib:geckolib-fabric-${minecraft_version}:${geckolib_version}"
+    maven {
+        name = 'GeckoLib'
+        url 'https://dl.cloudsmith.io/public/geckolib3/geckolib/maven/' 
+    }
 }
 ```
 
+
 ## Multiloader:
-GeckoLib does not explicitly support a multiloader setup yet, as it does not have a common sources to publish.
+GeckoLib does not explicitly support a multiloader setup, as it does not have a common sources to publish.
 To use GeckoLib in a multiloader environment, simply add GeckoLib's Forge or Fabric sources as your dependency in common
 
-An example of this can be found [here](https://github.com/Witixin1512/GeckoLib-MultiLoader-Template/tree/gl4-vanillagradle)
+An example of this can be found [here](https://github.com/Witixin1512/GeckoLib-MultiLoader-Template/tree/gl3-vanillagradle)
 
-## Installing the Blockbench plugin
-1. To install the plugin, start Blockbench and open the file File menu in the top left corner.
-2. Select Plugins... to open the built-in plugin browser.
-3. Make sure you are in the Available tab, then search for the plugin. Ex: `GeckoLib Animation Utils`
-4. Once you have found it, press the Install button on the right-hand side.
+## Installing the Blockbench Plugin
+If you have not yet installed the Blockbench plugin for Geckolib, follow the steps outlined [here](https://github.com/bernie-g/geckolib/wiki/Making-Your-Models-(Blockbench)#installing-the-plugin)
