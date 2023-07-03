@@ -154,9 +154,12 @@ See below for an example implementation of this:
 	@Override
 	public void initializeClient(Consumer<IItemRenderProperties> consumer) {
 		consumer.accept(new IItemRenderProperties() {
-			private final ExampleItemRenderer renderer = new ExampleItemRenderer();
+			private ExampleItemRenderer renderer = null;
 
 			@Override public BlockEntityWithoutLevelRenderer getItemStackRenderer() {
+				if (this.renderer == null)
+					this.renderer = new ExampleItemRenderer();
+
 				return renderer;
 			}
 		});
