@@ -1,36 +1,70 @@
-Geckolib provides automatic glowing textures by using a built-in render layer. For this to work the texture needs to be prepared.
+GeckoLib provides built-in functionality for allowing your animatable objects to have fullbright textures or texture parts.
+You may also know this as emissive textures, or glow textures. This is similar to the functionality that vanilla Spider eyes have. where they glow in the dark.
 
-# Render Layer
-The render layer is called [LayerGlowingAreasGeo](https://github.com/bernie-g/geckolib/blob/1.18/Forge/src/main/java/software/bernie/geckolib3/renderers/geo/layer/LayerGlowingAreasGeo.java). It takes in your renderer instance, a supplier that returns the current texture and another supplier that returns the current model id and add a function that returns the render type to use to render the glowing texture. The input parameter for that function is the id of the generated glowing texture.
+To do this, GeckoLib implements a `GeoRenderLayer` called [LayerGlowingAreasGeo](https://github.com/bernie-g/geckolib/blob/1.19/Forge/src/main/java/software/bernie/geckolib3/renderers/geo/layer/LayerGlowingAreasGeo.java).
 
-To use the standard glowing texture, you'd put in `RenderType::eyes` (note that this rendertype is not ideal and you should rather implement your own) for the render type function.
+# Usage
+To use the emissive rendering functionality that GeckoLib provides, you'll first need to add an instance of `LayerGlowingAreasGeo` to your animatable renderer, in its constructor. This is similar to how you would normally add render layers to any other renderer.
 
-Example usage: TBD
+The constructor of `LayerGlowingAreasGeo` takes the renderer instance you're registering it to, a function that returns the texture to render, a function that returns the model to render, and a function that takes the id of the generated glowing texture, and returns the RenderType instance to render with.
+This can be a little bit confusing to understand at face value, so an example has been provided below to help show its usage.
 
-# Texture
-The glowing texture automatically gets generated. For that the texture needs a .mceta file. In that file, one needs to include a "glowsections" section. That section contains all areas that glow. A corner-coordinate and the dimensions of the square define each space. The coordinates are defined like pixel coordinates; 0/0 represents the top left corner.
+## Example Usage
+```java
+public class ExampleRenderer extends GeoEntityRenderer<ExampleEntity> {
+	public ExampleRenderer(EntityRendererProvider.Context renderManager) {
+		super(renderManager, new ExampleEntityModel());
 
-Example mcmeta file content for a standard biped texture (eyes will glow):
+		addRenderLayer(new LayerGlowingAreasGeo(this, 
+				entity -> getGeoModel().getTextureResource(entity),
+				entity -> getGeoModel().getModelResource(entity),
+				RenderType::eyes));
+	}
+}
+```
+
+# Preparing the Texture
+GeckoLib generates a special texture automatically that is used to render the glowing parts of your texture.
+To do this however, it needs some information provided in the form of an `.mcmeta` json file.
+This `.mcmeta` file should be placed in the same location as your texture file, and be named the same as your texture file, with `.mcmeta` appended to the end.
+
+E.G.
+
+`my_entity_texture.png`
+
+`my_entity_texture.png.mcmeta`
+
+Inside the `.mcmeta` file, you will need to create a `glowsections` section, which contains a `sections` section, which is an array of coordinates. which represent the pixels in your texture file that you want to glow.
+
+To reduce confusion, an example has been provided below:
+
 ```json
 {
   "glowsections": {
     "sections": [
 	  {
-		"x": 9,
-		"y": 12,
-		"w": 2,
-		"h": 1
+		"x": 0,
+		"y": 0,
+		"w": 5,
+		"h": 10
 	  },
 	  {
-		"x": 13,
-		"y": 12,
-		"w": 2,
-		"h": 1
+		"x": 5,
+		"y": 0,
+		"w": 5,
+		"h": 5
 	  }
 	]
   }
 }
 ```
 
-A mcmeta file can be edited with any text editor. It must be named the same as the texture file it belongs to. 
-For example, for the texture "zombie.png", the accompanying mcmeta file would be named "zombie.png.mcmeta".
+This example file tells GeckoLib that the regions of the original texture from x0,y0 -> x5,y10 and x5,y0 -> x10,y5 should be made to glow.
+Coordinates 0,0 are the top-left pixel in the .png file.
+
+For clarity, the four values in the json are as follows:
+
+* x -> The left-most coordinate of the glowing region
+* y -> The top-most coordinate of the glowing region
+* w -> The **w**idth of the glowing region, starting from `x` and going right
+* h -> The **h**eight of the glowing region, starting from `y` and going down
