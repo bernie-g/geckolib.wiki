@@ -16,5 +16,5 @@ E.G.
 
 `my_entity_texture_glowmask.png`
 
-Then, open up the _glowmask png file you just created, and delete any pixels you **don't** want to be glowing.
+Then, open up the `_glowmask` png file you just created, and delete any pixels you **don't** want to be glowing.
 This should leave you with an almost empty texture file, with only the glowing pixels remaining.
