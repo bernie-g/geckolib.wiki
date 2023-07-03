@@ -22,7 +22,6 @@
 - Miscellaneous
   - [Examples](https://github.com/bernie-g/geckolib/wiki/Examples-(Geckolib-3))
   - [Molang](https://github.com/bernie-g/geckolib/wiki/Molang)
-  - [Custom Model Providers](https://github.com/bernie-g/geckolib/wiki/Custom-Model-Providers)
 
 </details>
 
