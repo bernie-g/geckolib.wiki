@@ -42,19 +42,19 @@ To reduce confusion, an example has been provided below:
 {
   "glowsections": {
     "sections": [
-	  {
-		"x": 0,
-		"y": 0,
-		"w": 5,
-		"h": 10
-	  },
-	  {
-		"x": 5,
-		"y": 0,
-		"w": 5,
-		"h": 5
-	  }
-	]
+      {
+        "x": 0,
+        "y": 0,
+        "w": 5,
+        "h": 10
+      },
+      {
+        "x": 5,
+        "y": 0,
+        "w": 5,
+        "h": 5
+      }
+    ]
   }
 }
 ```
