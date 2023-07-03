@@ -18,10 +18,10 @@
   - [Render Layers](https://github.com/bernie-g/geckolib/wiki/Render-Layers-(Geckolib3))
   - [Item/Armor Rendering](https://github.com/bernie-g/geckolib/wiki/Item-Armor-Rendering)
   - [Effect Keyframes](https://github.com/bernie-g/geckolib/wiki/Effect-Keyframes)
-  - [Molang](https://github.com/bernie-g/geckolib/wiki/Molang)
   - [Emissive/Glowing/Fullbright Textures](https://github.com/bernie-g/geckolib/wiki/Emissive-Textures-(Geckolib3))
 - Miscellaneous
   - [Examples](https://github.com/bernie-g/geckolib/wiki/Examples-(Geckolib-3))
+  - [Molang](https://github.com/bernie-g/geckolib/wiki/Molang)
   - [Custom Model Providers](https://github.com/bernie-g/geckolib/wiki/Custom-Model-Providers)
 
 </details>
