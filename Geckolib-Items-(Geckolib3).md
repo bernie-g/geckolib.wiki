@@ -155,7 +155,7 @@ See below for an example implementation of this:
 	public void initializeClient(Consumer<IItemRenderProperties> consumer) {
 		consumer.accept(new IItemRenderProperties() {
 			private ExampleItemRenderer renderer = null;
-
+			// Don't instantiate until ready. This prevents race conditions breaking things
 			@Override public BlockEntityWithoutLevelRenderer getItemStackRenderer() {
 				if (this.renderer == null)
 					this.renderer = new ExampleItemRenderer();
