@@ -7,7 +7,7 @@ Creating a GeckoLib armor requires the following steps:
 1. [Creating your Blockbench Model](https://github.com/bernie-g/geckolib/wiki/Making-Your-Models-(Blockbench))
 2. [Creating your Geo Model](https://github.com/bernie-g/geckolib/wiki/Geo-Models-(Geckolib3))
 3. Creating your item display json
-4. Creating your GeoArmorItem class
+4. Creating your Item class
 5. Creating and registering your renderer
 
 Steps #1 and #2 will not be covered on this page, instead visit their respective links for info.
@@ -17,64 +17,83 @@ This page will focus on steps #3, #4, and #5
 <a href="http://www.youtube.com/watch?v=aYHkKm4As6Y"><img src="http://img.youtube.com/vi/aYHkKm4As6Y/0.jpg" width="220"></a>
 <a href="http://www.youtube.com/watch?v=sKYxOSiINuw"><img src="http://img.youtube.com/vi/sKYxOSiINuw/0.jpg" width="220"></a>
 
-# Armor Animations
-To create animated armor you must first create an Item that extends `GeoArmorItem` and implements [`IAnimatable`](https://github.com/bernie-g/geckolib-core/blob/master/src/main/java/software/bernie/geckolib3/core/IAnimatable.java)
+# The Item Class
+<details>
+<summary>Forge</summary>
 
-Similarly to Items, make sure to follow the [guidelines when animating singleton objects](https://github.com/bernie-g/geckolib/wiki/Item-Animations#the-singleton-issue)
+Armor item classes are created the exact same way normal animatable item classes are. Because of this, you'll want to look at the [Geckolib Items](https://github.com/bernie-g/geckolib/wiki/Geckolib-Items-(Geckolib3)) page for instructions on creating the class.
 
-**Forge 1.18.2/1.19.2**
+The only difference to normal items is that we should extend [`GeoArmorItem`](https://github.com/bernie-g/geckolib/blob/1.19/Forge/src/main/java/software/bernie/geckolib3/item/GeoArmorItem.java) instead. This handles the rendering callback for you.
+If for some reason you're unable to extend GeoArmorItem, you will need to re-implement the functionality that `GeoArmorItem` contains.
 
+## Example Armor Item Class
 ```java
-    public class PotatoArmorItem extends GeoArmorItem implements IAnimatable {
-    	private AnimationFactory factory = GeckoLibUtil.createFactory(this);
+public class ExampleArmorItem extends GeoArmorItem implements IAnimatable {
+    protected static final AnimationBuilder IDLE_ANIM = new AnimationBuilder().addAnimation("misc.idle", true);
+
+    private final AnimationFactory factory = GeckoLibUtil.createFactory(this);
     
-    	public PotatoArmorItem(ArmorMaterial materialIn, EquipmentSlot slot, Properties builder) {
-    		super(materialIn, slot, builder.tab(GeckoLibMod.geckolibItemGroup));
-    	}
-    
-    	private <P extends IAnimatable> PlayState predicate(AnimationEvent<P> event) {
-            event.getController().setAnimation(new AnimationBuilder().addAnimation("animation.potato_armor.new", EDefaultLoopTypes.LOOP));
-    	    return PlayState.CONTINUE;
-    	}
-    
-    	@Override
-    	public void registerControllers(AnimationData data) {
-    		data.addAnimationController(new AnimationController(this, "controller", 20, this::predicate));
-    	}
-    
-    	@Override
-    	public AnimationFactory getFactory() {
-    		return this.factory;
-    	}
+    public ExampleArmorItem(ArmorMaterial armorMaterial, EquipmentSlot slot, Properties properties) {
+        super(armorMaterial, slot, properties);
     }
+    
+    private <T extends ExampleArmorItem> PlayState idleAnimController(final AnimationEvent<T> event) {
+        event.getController().setAnimation(IDLE_ANIM);
+
+        return PlayState.CONTINUE;
+    }
+    
+    @Override
+    public void registerControllers(AnimationData data) {
+        data.addAnimationController(new AnimationController(this, "Idle Controller", 0, this::idleAnimController));
+    }
+    
+    @Override
+    public AnimationFactory getFactory() {
+        return this.factory;
+    }
+}
 ```
 
-**Fabric 1.18.2/1.19.2**
+</details>
 
+<details>
+<summary>Fabric</summary>
+
+Armor item classes are created the exact same way normal animatable item classes are. Because of this, you'll want to look at the [Geckolib Items](https://github.com/bernie-g/geckolib/wiki/Geckolib-Items-(Geckolib3)) page for instructions on creating the class.
+
+The only difference to normal items is that we normally extend [`GeoArmorItem`](https://github.com/bernie-g/geckolib/blob/1.19/Forge/src/main/java/software/bernie/geckolib3/item/GeoArmorItem.java) or some subclass thereof instead, as is standard for armor.
+
+## Example Armor Item Class
 ```java
-    public class PotatoArmorItem extends ArmorItem implements IAnimatable  {
-        private AnimationFactory factory = GeckoLibUtil.createFactory(this);
+public class ExampleArmorItem extends ArmorItem implements IAnimatable {
+    protected static final AnimationBuilder IDLE_ANIM = new AnimationBuilder().addAnimation("misc.idle", true);
+
+    private final AnimationFactory factory = GeckoLibUtil.createFactory(this);
     
-        public PotatoArmorItem(ArmorMaterial materialIn, EquipmentSlot slot, Item.Settings builder)  {
-            super(materialIn, slot, builder.group(GeckoLibMod.geckolibItemGroup));
-        }
-    
-    	private <P extends IAnimatable> PlayState predicate(AnimationEvent<P> event) {
-            event.getController().setAnimation(new AnimationBuilder().addAnimation("animation.potato_armor.new", EDefaultLoopTypes.LOOP));
-    	    return PlayState.CONTINUE;
-    	}
-    
-        @Override
-        public void registerControllers(AnimationData data) {
-            data.addAnimationController(new AnimationController(this, "controller", 20, this::predicate));
-        }
-    
-        @Override
-        public AnimationFactory getFactory() {
-            return this.factory;
-        }
+    public ExampleArmorItem(ArmorMaterial armorMaterial, EquipmentSlot slot, Properties properties) {
+        super(armorMaterial, slot, properties);
     }
+    
+    private <T extends ExampleArmorItem> PlayState idleAnimController(final AnimationEvent<T> event) {
+        event.getController().setAnimation(IDLE_ANIM);
+
+        return PlayState.CONTINUE;
+    }
+    
+    @Override
+    public void registerControllers(AnimationData data) {
+        data.addAnimationController(new AnimationController(this, "Idle Controller", 0, this::idleAnimController));
+    }
+    
+    @Override
+    public AnimationFactory getFactory() {
+        return this.factory;
+    }
+}
 ```
+
+</details>
 
 ## Creating an Armor Renderer
 
