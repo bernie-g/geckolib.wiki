@@ -39,7 +39,7 @@
   - [Animation Basics](https://github.com/bernie-g/geckolib/wiki/Animation-Basics4.0)
   - [Examples](https://github.com/bernie-g/geckolib/wiki/Examples4.0)
 - Advanced
-  - [Layers](https://github.com/bernie-g/geckolib/wiki/Layers)
+  - [Render Layers](https://github.com/bernie-g/geckolib/wiki/Render-Layers-(Geckolib4))
   - [Keyframe Events](https://github.com/bernie-g/geckolib/wiki/Keyframe-Triggers-(Geckolib4))
   - [Emissive/Glowing/Fullbright Textures](https://github.com/bernie-g/geckolib/wiki/Emissive-Textures-(Geckolib4))
 - Miscellaneous
