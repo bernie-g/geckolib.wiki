@@ -41,7 +41,7 @@
 - Advanced
   - [Layers](https://github.com/bernie-g/geckolib/wiki/Layers)
   - [Keyframe Events](https://github.com/bernie-g/geckolib/wiki/Keyframe-Triggers-(Geckolib4))
-  - [Molang](https://github.com/bernie-g/geckolib/wiki/Molang)
+  - [Emissive/Glowing/Fullbright Textures](https://github.com/bernie-g/geckolib/wiki/Emissive-Textures-(Geckolib4))
 - Miscellaneous
   - [Molang](https://github.com/bernie-g/geckolib/wiki/Molang)
 
