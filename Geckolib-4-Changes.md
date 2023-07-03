@@ -396,7 +396,7 @@ public final class ExampleArmor extends ArmorItem implements GeoItem {
 ## Example BlockEntity
 ```java
 public class ExampleBlockEntity extends BlockEntity implements GeoBlockEntity {
-	private final AnimatableInstanceCache cache= GeckoLibUtil.createInstanceCache(this);
+	private final AnimatableInstanceCache cache = GeckoLibUtil.createInstanceCache(this);
 
 	public ExampleBlockEntity(BlockPos pos, BlockState state) {
 		super(TileRegistry.EXAMPLE_BLOCK_ENTITY.get(), pos, state);
