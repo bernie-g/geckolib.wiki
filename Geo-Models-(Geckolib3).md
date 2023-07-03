@@ -42,15 +42,15 @@ public class JackInTheBoxModel extends AnimatedGeoModel<JackInTheBoxItem> {
 
 </details>
 
-## File Locations
+# File Locations
 As a minimum, GeckoLib requires that your asset (model, texture, animation) files be in certain directories in your resources folder. This is to allow for GeckoLib to easily find them. Once they are in these directories however, you are free to put them in any sub-directory of that folder, as long as your `GeoModel` instance's methods reflect those locations.
 
-### Models (.geo.json)
+## Models (.geo.json)
 Model files have to go in `resources/assets/<modid>/geo`, or in any sub-directory thereof. 
 
-### Animation Files (.animation.json)
+## Animation Files (.animation.json)
 Animation files have to go in `resources/assets/<modid>/animations`, or in any sub-directory thereof.
 
-### Textures (.png)
+## Textures (.png)
 Textures are the same as in vanilla. They must go in `resources/assets/<modid>/textures`, or in any sub-directory thereof.
 
