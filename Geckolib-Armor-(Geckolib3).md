@@ -95,21 +95,26 @@ public class ExampleArmorItem extends ArmorItem implements IAnimatable {
 
 </details>
 
-## Creating an Armor Renderer
+# The Renderer
+## Creating the Class
+[GeoArmorRenderers](https://github.com/bernie-g/geckolib/blob/1.19/Forge/src/main/java/software/bernie/geckolib3/renderers/geo/GeoArmorRenderer.java) are probably the most involved renderer type for GeckoLib3. Unlike most normal renderers, we have to do some additional manual work in the constructor to make sure everything works properly.
 
-Out of all the GeoRenderers, `GeoArmorRenderer` requires the most work. After you create your renderer, you need to make sure ever armor bone matches up to the GeckoLib armor bone names. By default, the bones have the same names as the blockbench template, but if you want to modify them, set their names in the constructor.
+By default, Geckolib armors operate on a humanoid model basis. This means that the expected format for an armour roughly resembles a humanoid in that it has two arms, two legs, two feet, a torso, and a head.
+We need to tell the renderer which of our 'bones' align with the humanoid representation of them, so that it can match them up for rendering.
 
-**Forge/Fabric 1.18.2/1.19.2**
+We do this by assigning the name of the bone (found in our geo.json, or as the name of the bone group in Blockbench) to each respective part of the renderer.
+See below for example usage of this, with generic placeholder bone names.
 
+### Example Renderer Class
 ```java
-    public class PotatoArmorRenderer extends GeoArmorRenderer<PotatoArmorItem> {
-    	public PotatoArmorRenderer() {
-    		super(new PotatoArmorModel());
+    public class ExampleArmorRenderer extends GeoArmorRenderer<ExampleArmorItem> {
+    	public ExampleArmorRenderer() {
+    		super(new ExampleArmorModel());
     
-    		//These values are what each bone name is in blockbench. So if your head bone is named "bone545", 
-    		// make sure to do this.headBone = "bone545";
+    		// These values are what each bone name is in blockbench. So if your head bone group is named "bone545", 
+    		// you would do to do this.headBone = "bone545";
     		
-    		// The default values are the ones that come with the default armor template in the geckolib blockbench plugin.
+    		// The default values are the ones that come with the default armor template in the GeckoLib Blockbench plugin.
     		this.headBone = "helmet";
     		this.bodyBone = "chestplate";
     		this.rightArmBone = "rightArm";
@@ -122,27 +127,36 @@ Out of all the GeoRenderers, `GeoArmorRenderer` requires the most work. After yo
     }
 ```
     
-### Registering the Armor Renderer
-As of changes to how armor rendering works it is now required to register a supplier and not an instance of a armor renderer.
-However, you can still use the registration using an instance. For this to work the armor renderer class **must** feature a constructor without any arguments, otherwise it won't work.
+## Registering the Renderer
+<details>
+<summary>Forge</summary>
 
-This registration change only affects forge cause the bug did not exist for fabric.
+To register your Geckolib armor renderer, we need to call `GeoArmorRenderer#registerArmorRenderer` during `FMLClientSetupEvent` in your mod.
+To that, we pass the class of the armor item, and a supplier for the renderer.
 
-**Forge 1.18.2/1.19.2**
-
+### Example Renderer Registration
 ```java
     @SubscribeEvent
-    public static void registerRenderers(final EntityRenderersEvent.AddLayers event) {
-        GeoArmorRenderer.registerArmorRenderer(PotatoArmorItem.class, () -> new PotatoArmorRenderer());
+    public static void clientSetup(final FMLClientSetupEvent event) {
+        GeoArmorRenderer.registerArmorRenderer(ExampleArmorItem.class, ExampleArmorRenderer::new);
     }
 ```
 
-**Fabric 1.18.2/1.19.2**
+</details>
 
+<details>
+<summary>Fabric</summary>
+
+To register your Geckolib armor renderer, we need to call `GeoArmorRenderer#registerArmorRenderer` inside `onInitializeClient` in your mod.
+To that, we pass the an instance of the renderer for the armor, as well as the item instances for each relevant armor piece.
+
+### Example Renderer Registration
 ```java
     @Override
     public void onInitializeClient() {
-        GeoArmorRenderer.registerArmorRenderer(new PotatoArmorRenderer(), ItemRegistry.POTATO_HEAD,
-					ItemRegistry.POTATO_CHEST, ItemRegistry.POTATO_LEGGINGS, ItemRegistry.POTATO_BOOTS);
+        GeoArmorRenderer.registerArmorRenderer(new PotatoArmorRenderer(), 
+					 MyItems.EXAMPLE_ARMOR_HELMET, MyItems.EXAMPLE_ARMOR_CHESTPLATE, MyItems.EXAMPLE_ARMOR_LEGGINGS, MyItems.EXAMPLE_ARMOR_BOOTS);
     }
 ```
+
+</details>
