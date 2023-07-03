@@ -1,7 +1,7 @@
 GeckoLib provides built-in functionality for allowing your animatable objects to have fullbright textures or texture parts.
 You may also know this as emissive textures, or glow textures. This is similar to the functionality that vanilla Spider eyes have - where they glow in the dark.
 
-To do this, GeckoLib implements a `GeoRenderLayer` called [LayerGlowingAreasGeo](https://github.com/bernie-g/geckolib/blob/1.19/Forge/src/main/java/software/bernie/geckolib3/renderers/geo/layer/LayerGlowingAreasGeo.java).
+To do this, GeckoLib implements a `GeoLayerRenderer` called [LayerGlowingAreasGeo](https://github.com/bernie-g/geckolib/blob/1.19/Forge/src/main/java/software/bernie/geckolib3/renderers/geo/layer/LayerGlowingAreasGeo.java).
 
 # Usage
 To use the emissive rendering functionality that GeckoLib provides, you'll first need to add an instance of `LayerGlowingAreasGeo` to your animatable renderer, in its constructor. This is similar to how you would normally add render layers to any other renderer.
