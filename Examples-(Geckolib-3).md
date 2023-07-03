@@ -10,18 +10,33 @@ GeckoLib has 3 example entities:
 3. An [Abstract Entity](https://github.com/bernie-g/geckolib/blob/1.19/Forge/src/main/java/software/bernie/example/entity/LEEntity.java) that showcases how to use GeoLayers with Geckolib models, and the [Extended Render Entity](https://github.com/bernie-g/geckolib/blob/1.18/Forge/src/main/java/software/bernie/example/entity/ExtendedRendererEntity.java) that showcases the extra features when using the [ExtendedGeoEntityRenderer](https://github.com/bernie-g/geckolib/blob/1.18/Forge/src/main/java/software/bernie/geckolib3/renderers/geo/ExtendedGeoEntityRenderer.java). 
 
 ### Video Tutorials
-### Baby Mobs
+<details>
+<summary>Forge</summary>
+
+#### Baby Entities
 <a href="https://www.youtube.com/watch?v=OMuaxSKz-M8"><img src="http://img.youtube.com/vi/OMuaxSKz-M8/0.jpg" width="220"></a>
+
+#### Variant Entities
+<a href="https://www.youtube.com/watch?v=LqjpfAEzaOE"><img src="http://img.youtube.com/vi/LqjpfAEzaOE/0.jpg" width="220"></a>
+
+#### Basic Swing Attack Animations
+<a href="https://www.youtube.com/watch?v=p5DHJHBevPM"><img src="http://img.youtube.com/vi/p5DHJHBevPM/0.jpg" width="220"></a>
+
+</details>
+
+<details>
+<summary>Fabric</summary>
+
+#### Baby Entities
 <a href="https://www.youtube.com/watch?v=dTdlpImqYAE"><img src="http://img.youtube.com/vi/dTdlpImqYAE/0.jpg" width="220"></a>
 
-### Variant Mobs
-<a href="https://www.youtube.com/watch?v=LqjpfAEzaOE"><img src="http://img.youtube.com/vi/LqjpfAEzaOE/0.jpg" width="220"></a>
+#### Variant Entities
 <a href="https://www.youtube.com/watch?v=UZMvB_5Man0"><img src="http://img.youtube.com/vi/UZMvB_5Man0/0.jpg" width="220"></a>
 
-### Basic Swing Attack Animations
-<a href="https://www.youtube.com/watch?v=p5DHJHBevPM"><img src="http://img.youtube.com/vi/p5DHJHBevPM/0.jpg" width="220"></a>
+#### Basic Swing Attack Animations
 <a href="https://www.youtube.com/watch?v=_Ob2XCsfboI"><img src="http://img.youtube.com/vi/_Ob2XCsfboI/0.jpg" width="220"></a>
 
+</details>
 
 ## Blocks
 GeckoLib has the [Habitat](https://github.com/bernie-g/geckolib/blob/1.18/Forge/src/main/java/software/bernie/example/block/HabitatBlock.java) and [Fertilizer](https://github.com/bernie-g/geckolib/blob/1.18/Forge/src/main/java/software/bernie/example/block/FertilizerBlock.java) example block models. The Habitat is a static 1 animation block and the Fertilizer switches models, textures, and animations based on the current rain state. 
