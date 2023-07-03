@@ -39,16 +39,13 @@ GeckoLib has 3 example entities:
 </details>
 
 ## Blocks
-GeckoLib has the [Habitat](https://github.com/bernie-g/geckolib/blob/1.18/Forge/src/main/java/software/bernie/example/block/HabitatBlock.java) and [Fertilizer](https://github.com/bernie-g/geckolib/blob/1.18/Forge/src/main/java/software/bernie/example/block/FertilizerBlock.java) example block models. The Habitat is a static 1 animation block and the Fertilizer switches models, textures, and animations based on the current rain state. 
-
+GeckoLib has the [Habitat](https://github.com/bernie-g/geckolib/blob/1.19/Forge/src/main/java/software/bernie/example/block/HabitatBlock.java) and [Fertilizer](https://github.com/bernie-g/geckolib/blob/1.19/Forge/src/main/java/software/bernie/example/block/FertilizerBlock.java) example block models. The Habitat is a static single-animation block and the Fertilizer switches models, textures, and animations based on the current rain state. 
 
 ## Items
-The [`JackInTheBoxItem`](https://github.com/bernie-g/geckolib/blob/1.18/Forge/src/main/java/software/bernie/example/item/JackInTheBoxItem.java) is the most detailed and well-commented example so far. Make sure you take a look at it, it serves as a good example. The item plays music and animation on the right click.
-
+The [`JackInTheBoxItem`](https://github.com/bernie-g/geckolib/blob/1.19/Forge/src/main/java/software/bernie/example/item/JackInTheBoxItem.java) is an example animated item that plays music and an animation on right click.
 
 ## Armor
-The [`GeckoArmorItem`](https://github.com/bernie-g/geckolib/blob/1.18/Forge/src/main/java/software/bernie/example/item/GeckoArmorItem.java) is the second most detailed example. It plays the armor animation only when all 4 armor pieces are put on.
-
+The [`GeckoArmorItem`](https://github.com/bernie-g/geckolib/blob/1.19/Forge/src/main/java/software/bernie/example/item/GeckoArmorItem.java) is an animated armor example that plays an idle animation only when all 4 armor pieces are equipped.
 
 ## Replaced Entities
-The only replaced entity example is the [`ReplacedCreeperEntity`](https://github.com/bernie-g/geckolib/blob/1.18/Forge/src/main/java/software/bernie/example/entity/ReplacedCreeperEntity.java), which is self-explanatory.
+The [`ReplacedCreeperEntity`](https://github.com/bernie-g/geckolib/blob/1.19/Forge/src/main/java/software/bernie/example/entity/ReplacedCreeperEntity.java) is an example of a GeckoLib animated model dynamically replacing an existing vanilla entity model
