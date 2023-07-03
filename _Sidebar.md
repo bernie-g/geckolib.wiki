@@ -16,7 +16,6 @@
   - [Defining Animations in Code](https://github.com/bernie-g/geckolib/wiki/Defining-Animations-in-Code-(Geckolib3))
 - Advanced
   - [Render Layers](https://github.com/bernie-g/geckolib/wiki/Render-Layers-(Geckolib3))
-  - [Item/Armor Rendering](https://github.com/bernie-g/geckolib/wiki/Item-Armor-Rendering)
   - [Keyframe Events](https://github.com/bernie-g/geckolib/wiki/Keyframe-Triggers-(Geckolib3))
   - [Emissive/Glowing/Fullbright Textures](https://github.com/bernie-g/geckolib/wiki/Emissive-Textures-(Geckolib3))
 - Miscellaneous
@@ -29,6 +28,7 @@
 
 - [Installation](https://github.com/bernie-g/geckolib/wiki/Installation-(Geckolib4))
 - [Getting Started](https://github.com/bernie-g/geckolib/wiki/Getting-Started)
+- [Upgrading from GeckoLib 3.1.x to 4.0](https://github.com/bernie-g/geckolib/wiki/Geckolib-4-Changes)
 - Basic
   - [Making Json Models & Animations](https://github.com/bernie-g/geckolib/wiki/Making-Your-Models-(Blockbench))
   - [Geo Models](https://github.com/bernie-g/geckolib/wiki/Geo-Models-(Geckolib4))
@@ -43,8 +43,7 @@
   - [Effect Keyframes](https://github.com/bernie-g/geckolib/wiki/Effect-Keyframes)
   - [Molang](https://github.com/bernie-g/geckolib/wiki/Molang)
 - Miscellaneous
-  - [Miscellaneous Topics](https://github.com/bernie-g/geckolib/wiki/Miscellaneous4.0)
-- [Upgrading from GeckoLib 3.1.x to 4.0](https://github.com/bernie-g/geckolib/wiki/Geckolib-4-Changes)
+  - [Molang](https://github.com/bernie-g/geckolib/wiki/Molang)
 
 </details>
 
