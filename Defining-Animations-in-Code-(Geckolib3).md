@@ -38,7 +38,7 @@ Because of this caching, animations that do not loop will only be playable once,
 You do not need to do this if you had already run another animation since the last time you played the non-looping animation.
 
 #### AnimationEvent
-When instantiating your controller, you will need to implement a function that provides an `AnimationEvent`. This function is called every render pass, and is where you set your controller's animations.
+When instantiating your controller, you will need to implement a function that handles an `AnimationEvent`. This function is called every render pass, and is where you set your controller's animations.
 This event instance is created anew every render frame, and is directly connected to the controller.
 
 The `PlayState` value you return from this function determines the animation state for the controller for the current render frame.
