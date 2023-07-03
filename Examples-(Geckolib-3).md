@@ -12,7 +12,7 @@ If for some reason you don't want GeckoLib to have its built-in example items/bl
 GeckoLib has 3 example entities: 
 1. A [Bat](https://github.com/bernie-g/geckolib/blob/1.19/Forge/src/main/java/software/bernie/example/entity/GeoExampleEntity.java) that uses molang for all its animations 
 2. A [Vehicle](https://github.com/bernie-g/geckolib/blob/1.19/Forge/src/main/java/software/bernie/example/entity/BikeEntity.java) that showcases some more advanced molang queries 
-3. An [Abstract Entity](https://github.com/bernie-g/geckolib/blob/1.19/Forge/src/main/java/software/bernie/example/entity/LEEntity.java) that showcases how to use GeoLayers with Geckolib models, and the [Extended Render Entity](https://github.com/bernie-g/geckolib/blob/1.19/Forge/src/main/java/software/bernie/example/entity/ExtendedRendererEntity.java) that showcases the extra features when using the [ExtendedGeoEntityRenderer](https://github.com/bernie-g/geckolib/blob/1.18/Forge/src/main/java/software/bernie/geckolib3/renderers/geo/ExtendedGeoEntityRenderer.java). 
+3. An [Abstract Entity](https://github.com/bernie-g/geckolib/blob/1.19/Forge/src/main/java/software/bernie/example/entity/LEEntity.java) that showcases how to use GeoLayers with Geckolib models, and the [Extended Render Entity](https://github.com/bernie-g/geckolib/blob/1.19/Forge/src/main/java/software/bernie/example/entity/ExtendedRendererEntity.java) that showcases the extra features when using the [ExtendedGeoEntityRenderer](https://github.com/bernie-g/geckolib/blob/1.19/Forge/src/main/java/software/bernie/geckolib3/renderers/geo/ExtendedGeoEntityRenderer.java). 
 
 ### Video Tutorials
 <details>
