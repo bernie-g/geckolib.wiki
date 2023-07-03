@@ -20,13 +20,13 @@ GeckoLib has 8 example entities:
 * A [Replaced Creeper Entity](https://github.com/bernie-g/geckolib/blob/main/Forge/src/main/java/software/bernie/example/entity/ReplacedCreeperEntity.java) That shows how to use the [GeoReplacedEntityRenderer](https://github.com/bernie-g/geckolib/blob/main/Forge/src/main/java/software/bernie/geckolib/renderer/GeoReplacedEntityRenderer.java) to replace existing non-geckolib entity models
 
 ## Blocks
-GeckoLib has the [Habitat](https://github.com/bernie-g/geckolib/blob/1.19/Forge/src/main/java/software/bernie/example/block/HabitatBlock.java) and [Fertilizer](https://github.com/bernie-g/geckolib/blob/1.19/Forge/src/main/java/software/bernie/example/block/FertilizerBlock.java) example block models. The Habitat is a static single-animation block and the Fertilizer switches models, textures, and animations based on the current rain state. 
+GeckoLib has the [Gecko Habitat](https://github.com/bernie-g/geckolib/blob/main/Forge/src/main/java/software/bernie/example/block/entity/GeckoHabitatBlockEntity.java) and [Fertilizer](https://github.com/bernie-g/geckolib/blob/main/Forge/src/main/java/software/bernie/example/block/entity/FertilizerBlockEntity.java) example block models. The Habitat is a static single-animation block and the Fertilizer switches models, textures, and animations based on the current rain state. 
 
 ## Items
-The [`JackInTheBoxItem`](https://github.com/bernie-g/geckolib/blob/1.19/Forge/src/main/java/software/bernie/example/item/JackInTheBoxItem.java) is an example animated item that plays music and an animation on right click.
+The [`JackInTheBoxItem`](https://github.com/bernie-g/geckolib/blob/main/Forge/src/main/java/software/bernie/example/item/JackInTheBoxItem.java) is an example animated item that plays music and an animation on right click.
 
 ## Armor
-The [`GeckoArmorItem`](https://github.com/bernie-g/geckolib/blob/1.19/Forge/src/main/java/software/bernie/example/item/GeckoArmorItem.java) is an animated armor example that plays an idle animation only when all 4 armor pieces are equipped.
+[`GeckoArmorItem`](https://github.com/bernie-g/geckolib/blob/main/Forge/src/main/java/software/bernie/example/item/GeckoArmorItem.java) and [`WolfArmorItem](https://github.com/bernie-g/geckolib/blob/main/Forge/src/main/java/software/bernie/example/item/WolfArmorItem.java) are animated armor examples that plays an idle animation only when all 4 armor pieces are equipped.
 
 ## Replaced Entities
-The [`ReplacedCreeperEntity`](https://github.com/bernie-g/geckolib/blob/1.19/Forge/src/main/java/software/bernie/example/entity/ReplacedCreeperEntity.java) is an example of a GeckoLib animated model dynamically replacing an existing vanilla entity model
+The [`ReplacedCreeperEntity`](https://github.com/bernie-g/geckolib/blob/main/Forge/src/main/java/software/bernie/example/entity/ReplacedCreeperEntity.java) is an example of a GeckoLib animated model dynamically replacing an existing vanilla entity model
