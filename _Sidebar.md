@@ -43,6 +43,7 @@
   - [Keyframe Events](https://github.com/bernie-g/geckolib/wiki/Keyframe-Triggers-(Geckolib4))
   - [Emissive/Glowing/Fullbright Textures](https://github.com/bernie-g/geckolib/wiki/Emissive-Textures-(Geckolib4))
 - Miscellaneous
+  - [Examples](https://github.com/bernie-g/geckolib/wiki/Examples-(Geckolib-4))
   - [Molang](https://github.com/bernie-g/geckolib/wiki/Molang)
 
 </details>
