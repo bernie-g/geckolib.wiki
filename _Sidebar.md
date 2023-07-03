@@ -20,7 +20,7 @@
   - [Molang](https://github.com/bernie-g/geckolib/wiki/Molang)
   - [Emissive/Glowing/Fullbright Textures](https://github.com/bernie-g/geckolib/wiki/Emissive-Textures-(Geckolib3))
   - [Examples](https://github.com/bernie-g/geckolib/wiki/Examples-(Geckolib-3))
-- Various Built-in Features
+- Miscellaneous
   - [Examples](https://github.com/bernie-g/geckolib/wiki/Examples-(Geckolib-3))
   - [Custom Model Providers](https://github.com/bernie-g/geckolib/wiki/Custom-Model-Providers)
   - [GeoAbstractTexture](https://github.com/bernie-g/geckolib/wiki/GeoAbstractTexture)
