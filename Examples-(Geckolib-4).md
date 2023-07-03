@@ -1,0 +1,32 @@
+# Examples
+GeckoLib includes several example implementations of its various features.
+
+These are only present while in development environments, and can be accessed during debug runs or through the IDE in the [example package](https://github.com/bernie-g/geckolib/tree/main/Forge/src/main/java/software/bernie/example)
+
+## Disabling Geckolib Dev Mode Only Examples
+If for some reason you don't want GeckoLib to have its built-in example items/blocks/entities/etc while in dev, add the below property to your run configuration in your `build.gradle` file
+
+`'-Dgeckolib.disable_examples=true'`
+
+## Entities
+GeckoLib has 8 example entities: 
+* A [Bat](https://github.com/bernie-g/geckolib/blob/main/Forge/src/main/java/software/bernie/example/entity/BatEntity.java) that uses molang for all its animations, as well as showcasing worldspace bone positioning and head turning
+* A [Vehicle](https://github.com/bernie-g/geckolib/blob/main/Forge/src/main/java/software/bernie/example/entity/BikeEntity.java) that showcases some more advanced molang queries 
+* An [Abstract Entity](https://github.com/bernie-g/geckolib/blob/main/Forge/src/main/java/software/bernie/example/entity/CoolKidEntity.java) that showcases how to use GeoLayers with Geckolib models
+* The [Dynamic Entity](https://github.com/bernie-g/geckolib/blob/main/Forge/src/main/java/software/bernie/example/entity/DynamicExampleEntity.java) that showcases the extra features when using the [DynamicGeoEntityRenderer](https://github.com/bernie-g/geckolib/blob/main/Forge/src/main/java/software/bernie/geckolib/renderer/DynamicGeoEntityRenderer.java).
+* A [Fake Glass Entity](https://github.com/bernie-g/geckolib/blob/main/Forge/src/main/java/software/bernie/example/entity/FakeGlassEntity.java) that uses the `DynamicGeoEntityRenderer` to show per-bone texture handling
+* A [Parasite Entity](https://github.com/bernie-g/geckolib/blob/main/Forge/src/main/java/software/bernie/example/entity/ParasiteEntity.java) That shows multiple controllers working together for a basic walking & attacking creature
+* A [Car Entity](https://github.com/bernie-g/geckolib/blob/main/Forge/src/main/java/software/bernie/example/entity/RaceCarEntity.java) That shows usage of animated textures
+* A [Replaced Creeper Entity](https://github.com/bernie-g/geckolib/blob/main/Forge/src/main/java/software/bernie/example/entity/ReplacedCreeperEntity.java) That shows how to use the [GeoReplacedEntityRenderer](https://github.com/bernie-g/geckolib/blob/main/Forge/src/main/java/software/bernie/geckolib/renderer/GeoReplacedEntityRenderer.java) to replace existing non-geckolib entity models
+
+## Blocks
+GeckoLib has the [Habitat](https://github.com/bernie-g/geckolib/blob/1.19/Forge/src/main/java/software/bernie/example/block/HabitatBlock.java) and [Fertilizer](https://github.com/bernie-g/geckolib/blob/1.19/Forge/src/main/java/software/bernie/example/block/FertilizerBlock.java) example block models. The Habitat is a static single-animation block and the Fertilizer switches models, textures, and animations based on the current rain state. 
+
+## Items
+The [`JackInTheBoxItem`](https://github.com/bernie-g/geckolib/blob/1.19/Forge/src/main/java/software/bernie/example/item/JackInTheBoxItem.java) is an example animated item that plays music and an animation on right click.
+
+## Armor
+The [`GeckoArmorItem`](https://github.com/bernie-g/geckolib/blob/1.19/Forge/src/main/java/software/bernie/example/item/GeckoArmorItem.java) is an animated armor example that plays an idle animation only when all 4 armor pieces are equipped.
+
+## Replaced Entities
+The [`ReplacedCreeperEntity`](https://github.com/bernie-g/geckolib/blob/1.19/Forge/src/main/java/software/bernie/example/entity/ReplacedCreeperEntity.java) is an example of a GeckoLib animated model dynamically replacing an existing vanilla entity model
