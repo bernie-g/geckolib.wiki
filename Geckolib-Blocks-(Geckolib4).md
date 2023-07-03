@@ -57,7 +57,7 @@ This interface is the base for all animatable blockentities in GeckoLib, and let
 
 Next, we'll create an instance of an `AnimatableInstanceCache` for our blockentity. This stores our animatable instance so that it can be retrieved by the renderer and other outside areas.
 
-To do this, we'll instantiate a new factory via `GeckoLibUtil.createInstanceCache(this)` at the top of your blockentity class, caching it in a final variable.
+To do this, we'll instantiate a new cache via `GeckoLibUtil.createInstanceCache(this)` at the top of your blockentity class, caching it in a final variable.
 
 Next, we'll override `getAnimatableInstanceCache` in our blockentity class if it hasn't been done already, and return the cache instance we just created.
 
