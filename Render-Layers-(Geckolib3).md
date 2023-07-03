@@ -1,3 +1,19 @@
-AbstractLayerGeo is a renderlayer abstraction with some basic functionality in it.
+Like all vanilla renderers, GeckoLib allows for additional layers of rendering over its normal rendering operations.
 
-Currently it only has a pre-existing function to re-render the current model with the possibility to override some things like for example the texture. It also holds some references to model and texture suppliers and to the renderer.
+This is done through [GeoLayerRenderer](https://github.com/bernie-g/geckolib/blob/1.19/Forge/src/main/java/software/bernie/geckolib3/renderers/geo/GeoLayerRenderer.java) instances.
+
+# Usage
+When instantiating your renderer, you can add a new layer to be called at render time to render additional content.
+This is done by calling `addRenderLayer`, and passing a new instance of your layer renderer to it.
+
+
+## Example Usage
+```java
+public class ExampleRenderer extends GeoEntityRenderer<ExampleEntity> {
+	public ExampleRenderer(EntityRendererProvider.Context renderManager) {
+		super(renderManager, new ExampleEntityModel());
+
+		addRenderLayer(new ExampleGeoRenderLayer(this));
+	}
+}
+```
