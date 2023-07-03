@@ -15,7 +15,7 @@
   - [GeckoLib Armor](https://github.com/bernie-g/geckolib/wiki/Geckolib-Armor-(Geckolib3))
   - [Defining Animations in Code](https://github.com/bernie-g/geckolib/wiki/Defining-Animations-in-Code-(Geckolib3))
 - Advanced
-  - [Render Layers](https://github.com/bernie-g/geckolib/wiki/AbstractLayerGeo)
+  - [Render Layers](https://github.com/bernie-g/geckolib/wiki/Render-Layers-(Geckolib3))
   - [Item/Armor Rendering](https://github.com/bernie-g/geckolib/wiki/Item-Armor-Rendering)
   - [Effect Keyframes](https://github.com/bernie-g/geckolib/wiki/Effect-Keyframes)
   - [Molang](https://github.com/bernie-g/geckolib/wiki/Molang)
