@@ -58,5 +58,5 @@ Setting the value to `None` will revert back to using the animation json easing 
 
 ##### Custom Easing
 GeckoLib allows you to provide your own easing function and use the presets. 
-Your function should be of type `Function<Double, Double>`, where the input is a number between 0 to 1, indicating how far in a keyframe you are, and the output is the "eased" number between 0 and 1. To read more about how this works and for a better explanation, look at [easings.net](https://easings.net). 
+Your function should be of type `Function<Double, Double>`, where the input is a number between 0 to 1, indicating how far in a keyframe you are, and the output is the "eased" number. To read more about how this works and for a better explanation, look at [easings.net](https://easings.net). 
 Once you've created your function, simply assign it to `AnimationController.customEasingMethod` and set `AnimationController.easingType` to `EasingType.CUSTOM`.
