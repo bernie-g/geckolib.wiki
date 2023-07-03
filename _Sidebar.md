@@ -19,10 +19,9 @@
   - [Effect Keyframes](https://github.com/bernie-g/geckolib/wiki/Effect-Keyframes)
   - [Molang](https://github.com/bernie-g/geckolib/wiki/Molang)
   - [Emissive/Glowing/Fullbright Textures](https://github.com/bernie-g/geckolib/wiki/Emissive-Textures-(Geckolib3))
-- Miscellaneous
-  - [Miscellaneous Topics](https://github.com/bernie-g/geckolib/wiki/Miscellaneous)
   - [Examples](https://github.com/bernie-g/geckolib/wiki/Examples-(Geckolib-3))
 - Various Built-in Features
+  - [Examples](https://github.com/bernie-g/geckolib/wiki/Examples-(Geckolib-3))
   - [Custom Model Providers](https://github.com/bernie-g/geckolib/wiki/Custom-Model-Providers)
   - [GeoAbstractTexture](https://github.com/bernie-g/geckolib/wiki/GeoAbstractTexture)
   - [AbstractLayerGeo](https://github.com/bernie-g/geckolib/wiki/AbstractLayerGeo)
