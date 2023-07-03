@@ -62,5 +62,5 @@ Setting the value to `null` will revert back to using the animation json easing 
 ##### Custom Easing
 GeckoLib allows you to provide your own easing type.
 This is done by passing a new instance of `EasingType` to `GeckoLibUtil#addCustomEasingType` at mod startup.
-Your function take in a double, and return another double, where the input is a number between 0 to 1, indicating how far in a keyframe you are, and the output is the "eased" number between 0 and 1. To read more about how this works and for a better explanation, look at [easings.net](https://easings.net). 
+Your function take in a double, and return another double, where the input is a number between 0 to 1, indicating how far in a keyframe you are, and the output is the "eased" number. To read more about how this works and for a better explanation, look at [easings.net](https://easings.net). 
 Then
