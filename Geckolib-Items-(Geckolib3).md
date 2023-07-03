@@ -25,9 +25,9 @@ This page will focus on steps #3, #4, and #5
 
 1. implement [`IAnimatable`](https://github.com/bernie-g/geckolib/blob/1.19/Forge/core/src/main/java/software/bernie/geckolib3/core/IAnimatable.java)
 2. Implement [`ISyncable`](https://github.com/bernie-g/geckolib/blob/1.19/Forge/src/main/java/software/bernie/geckolib3/network/ISyncable.java)
-2. Override `getFactory` and `registerControllers`
-3. Instantiate a new `AnimationFactory` via `GeckoLibUtil.createFactory(this)` at the top of your entity class and return it in `getFactory`
-4. Add any controllers you want for animations in `registerControllers`
+3. Override `getFactory` and `registerControllers`
+4. Instantiate a new `AnimationFactory` via `GeckoLibUtil.createFactory(this)` at the top of your entity class and return it in `getFactory`
+5. Add any controllers you want for animations in `registerControllers`
 
 </details>
 
