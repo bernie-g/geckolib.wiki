@@ -72,6 +72,10 @@ You can animate your model in the Animation tab on the right.
 
 Animating in GeckoLib is almost the same as animating a bedrock entity, so most bedrock animation tutorials also apply to GeckoLib.
 
+## Molang
+GeckoLib supports a expression-based math system for advanced animations, such as sine-functions.
+For more information on this, see the [Molang Page](https://github.com/bernie-g/geckolib/wiki/Molang)
+
 ## Working with easing curves
 GeckoLib 2.0 added a powerful new feature called easing curves. These allow you to create smooth, natural-looking animations with less effort.
 
