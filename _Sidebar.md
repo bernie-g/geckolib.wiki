@@ -35,9 +35,7 @@
   - [GeckoLib Entity](https://github.com/bernie-g/geckolib/wiki/Geckolib-Entities-(Geckolib4))
   - [GeckoLib Block](https://github.com/bernie-g/geckolib/wiki/Geckolib-Blocks-(Geckolib4))
   - [GeckoLib Item](https://github.com/bernie-g/geckolib/wiki/Geckolib-Items-(Geckolib4))
-  - [Armor Animations](https://github.com/bernie-g/geckolib/wiki/Armor-Animations4.0)
-  - [Animation Basics](https://github.com/bernie-g/geckolib/wiki/Animation-Basics4.0)
-  - [Examples](https://github.com/bernie-g/geckolib/wiki/Examples4.0)
+  - [GeckoLib Armor](https://github.com/bernie-g/geckolib/wiki/Geckolib-Armor-(Geckolib4))
   - [Defining Animations in Code](https://github.com/bernie-g/geckolib/wiki/Defining-Animations-in-Code-(Geckolib4))
 - Advanced
   - [Render Layers](https://github.com/bernie-g/geckolib/wiki/Render-Layers-(Geckolib4))
