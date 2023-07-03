@@ -34,7 +34,7 @@
   - [Geo Models](https://github.com/bernie-g/geckolib/wiki/Geo-Models-(Geckolib4))
   - [GeckoLib Entity](https://github.com/bernie-g/geckolib/wiki/Geckolib-Entities-(Geckolib4))
   - [GeckoLib Block](https://github.com/bernie-g/geckolib/wiki/Geckolib-Blocks-(Geckolib4))
-  - [Item Animations](https://github.com/bernie-g/geckolib/wiki/Item-Animations4.0)
+  - [GeckoLib Item](https://github.com/bernie-g/geckolib/wiki/Geckolib-Items-(Geckolib4))
   - [Armor Animations](https://github.com/bernie-g/geckolib/wiki/Armor-Animations4.0)
   - [Animation Basics](https://github.com/bernie-g/geckolib/wiki/Animation-Basics4.0)
   - [Examples](https://github.com/bernie-g/geckolib/wiki/Examples4.0)
