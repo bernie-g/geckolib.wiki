@@ -18,7 +18,7 @@
   - [Item/Armor Rendering](https://github.com/bernie-g/geckolib/wiki/Item-Armor-Rendering)
   - [Effect Keyframes](https://github.com/bernie-g/geckolib/wiki/Effect-Keyframes)
   - [Molang](https://github.com/bernie-g/geckolib/wiki/Molang)
-  - [Emissive/Glow Layers](https://github.com/bernie-g/geckolib/wiki/Emissive-Textures-Glow-Layer)
+  - [Emissive/Glowing/FullBright Textures](https://github.com/bernie-g/geckolib/wiki/Emissive-Textures-(Geckolib3))
 - Miscellaneous
   - [Miscellaneous Topics](https://github.com/bernie-g/geckolib/wiki/Miscellaneous)
   - [Examples](https://github.com/bernie-g/geckolib/wiki/Examples-(Geckolib-3))
