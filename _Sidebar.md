@@ -38,6 +38,7 @@
   - [Armor Animations](https://github.com/bernie-g/geckolib/wiki/Armor-Animations4.0)
   - [Animation Basics](https://github.com/bernie-g/geckolib/wiki/Animation-Basics4.0)
   - [Examples](https://github.com/bernie-g/geckolib/wiki/Examples4.0)
+  - [Defining Animations in Code](https://github.com/bernie-g/geckolib/wiki/Defining-Animations-in-Code-(Geckolib4))
 - Advanced
   - [Render Layers](https://github.com/bernie-g/geckolib/wiki/Render-Layers-(Geckolib4))
   - [Keyframe Events](https://github.com/bernie-g/geckolib/wiki/Keyframe-Triggers-(Geckolib4))
