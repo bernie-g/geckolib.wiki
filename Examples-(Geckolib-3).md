@@ -3,6 +3,9 @@ GeckoLib includes several example implementations of its various features.
 
 These are only present while in development environments, and can be accessed during debug runs or through the IDE in the [example package](https://github.com/bernie-g/geckolib/tree/1.19/Forge/src/main/java/software/bernie/example)
 
+## Disabling Geckolib Dev Mode Only Examples
+If for some reason you don't want GeckoLib to have its built-in example items/blocks/entities/etc while in dev, add the below property to your run configuration in your `build.gradle` file
+
 ## Entities
 GeckoLib has 3 example entities: 
 1. A [Bat](https://github.com/bernie-g/geckolib/blob/1.19/Forge/src/main/java/software/bernie/example/entity/GeoExampleEntity.java) that uses molang for all its animations 
