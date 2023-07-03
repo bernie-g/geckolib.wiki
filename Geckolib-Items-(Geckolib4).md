@@ -28,6 +28,7 @@ This page will focus on steps #3, #4, and #5
 3. Override `getAnimatableInstanceCache` and `registerControllers`
 4. Instantiate a new `AnimatableInstanceCache ` via `GeckoLibUtil.createInstanceCache(this)` at the top of your entity class and return it in `getAnimatableInstanceCache`
 5. Add any controllers you want for animations in `registerControllers`
+5. Reference your renderer
 
 </details>
 
@@ -48,79 +49,35 @@ This finalises the base setup for an animatable Item. However because of the nat
 
 To rectify this, we need to do a couple extra things.
 
-## Syncable Animatables
-To rectify the issue of not being able to handle animations from server-side functionality, we need to handle a few things specifically.
+## Triggerable animations
+GeckoLib4 adds the ability to trigger animations remotely, from the server side. This greatly simplifies the process of handling animations from the server side.
 
-First we'll implement [`ISyncable`](https://github.com/bernie-g/geckolib/blob/1.19/Forge/src/main/java/software/bernie/geckolib3/network/ISyncable.java). This interface allows GeckoLib to identify this animatable object as needing special handling for animations. This is used here because Items are singleton objects and require an assigned id to properly animate.
+To use this, we'll need to ensure we've registered our animatable as a synchable one, by calling `SingletonGeoAnimatable.registerSyncedAnimatable` in the constructor of our item class. This tells GeckoLib that it should expect to need to sync either animations or data from server to client during runtime for this item.
 
-Then we'll add `GeckoLibNetwork.registerSyncable(this);` to the constructor of our item. This is to set up the item instance for animation syncing.
+Then, we can call `triggerableAnim` on the `AnimationController` that we want the animation to play on. This method takes the name of the trigger, and the `RawAnimation` that will be played when triggered.
 
-This allows us to override `onAnimationSync`, which the method that is called on the client side when an animation call has been made from the server.
-Then, when we want to sync an animation from the server, we ensure we assign an ID to the itemstack via `GeckoLibUtil.guaranteeIDForStack`, then use that ID in `GeckoLibNetwork.syncAnimation`
-This will cause a call to `onAnimationSync`, which we can then use to handle a synced animation on the client side.
+When we're ready to play the animation, we can call `triggerAnim`, ensuring that we pass in the correct trigger name, and the numerical id of the stack obtained from `GeoItem.getOrAssignId`. This id is assigned and used internally by GeckoLib to match up animatable instances, since Items are not unique.
 
-## Example Item Class
+GeckoLib then handles the rest for us, automatically resetting the animation's state on completion. Magic!
+
+# The Renderer
+To then get the item rendering, we'll need to make a renderer then register it.
+Due to the nature of items, this requires a little more work than is usual to register.
+
+## Creating the class
+To make the renderer itself, just make a class that extends `GeoItemRenderer`, passing in the `GeoModel` instance to the constructor
+
+### Example Renderer Class
 ```java
-    public class ExampleItem extends Item implements IAnimatable, ISyncable {
-        private static final int ACTIVATE_ANIM_STATE = 0;
-        private static final AnimationBuilder ACTIVATE_ANIM = new AnimationBuilder().addAnimation("misc.activate", false)
-
-    	public final AnimationFactory factory = GeckoLibUtil.createFactory(this);
-    
-    	public ExampleItem(Properties properties) {
-    		super(properties);
-
-                GeckoLibNetwork.registerSyncable(this);
+    public class ExampleItemRenderer extends GeoItemRenderer<ExampleItem> {
+    	public ExampleItemRenderer() {
+    		super(new ExampleItemModel());
     	}
-    
-    	@Override
-    	public void registerControllers(final AnimationData data) {
-            data.addAnimationController(new AnimationController(this, "Activation", 20, event -> PlayState.CONTINUE));
-    	}
-    
-    	@Override
-    	public AnimationFactory getFactory() {
-    		return this.factory;
-    	}
-
-	@Override
-	public InteractionResultHolder<ItemStack> use(Level level, Player player, InteractionHand hand) {
-		ItemStack stack = player.getItemInHand(hand);
-
-		if (!world.isClientSide) {
-			final int id = GeckoLibUtil.guaranteeIDForStack(stack , (ServerLevel)level);
-			// Assign an ID for animations to this stack, then use it to sync an animation to the client
-			GeckoLibNetwork.syncAnimation(PacketDistributor.TRACKING_ENTITY_AND_SELF.with(() -> player), this, id, ACTIVATE_ANIM_STATE);
-		}
-
-		return InteractionResultHolder.consume(stack);
-	}
-
-	@Override
-	public void onAnimationSync(int id, int state) {
-		if (state == ACTIVATE_ANIM_STATE) {
-			// Always use GeckoLibUtil to get AnimationControllers when you don't have
-			// access to an AnimationEvent
-			final AnimationController controller = GeckoLibUtil.getControllerForID(this.factory, id, "Activation");
-
-			if (controller.getAnimationState() == AnimationState.Stopped) {
-				final Player player = MyClientUtils.getPlayer();
-
-				if (player != null)
-					player.sendMessage(new TextComponent("Activating my item!"));
-
-				// If you don't do this, the popup animation will only play once because the
-				// animation will be cached.
-				controller.markNeedsReload();
-				// Set the animation to open the JackInTheBoxItem which will start playing music
-				// and
-				// eventually do the actual animation. Also sets it to not loop
-				controller.setAnimation(ACTIVATE_ANIM);
-			}
-		}
-	}
     }
 ```
+
+
+
 
 # The Item Renderer
 To then get the item rendering, we'll need to make a renderer then register it.
@@ -140,41 +97,27 @@ To make the renderer itself, just make a class that extends `GeoItemRenderer`, p
     
 ## Registering the Renderer
 Item renderers get registered a little differently to other renderers, and GeckoLib utilises the same system, so we need to be aware of the correct method of registration.
-This also differs significantly between Forge and other loaders, so for convenience the below section is split into two.
+This also differs slightly between Forge and Fabric, so for convenience the below section is split into two.
 
 <details>
 <summary>Forge Registration</summary>
 
-### Using IItemRenderProperties (After 1.16)
+### Using IClientItemExtensions
 On more modern versions of Forge, Forge provides a client-interfacing handler for item-specific functionalities.
 GeckoLib utilises this to render, so we'll need to implement this in our item class.
 
 See below for an example implementation of this:
 ```java
 	@Override
-	public void initializeClient(Consumer<IItemRenderProperties> consumer) {
-		consumer.accept(new IItemRenderProperties() {
-			private final ExampleItemRenderer renderer = new ExampleItemRenderer();
-
+	public void initializeClient(Consumer<IClientItemExtensions> consumer) {
+		consumer.accept(new IClientItemExtensions() {
+			private ExampleItemRenderer renderer = null;
+			// Don't instantiate until ready. This prevents race conditions breaking things
 			@Override public BlockEntityWithoutLevelRenderer getItemStackRenderer() {
+				if (this.renderer == null)
+					this.renderer = new ExampleItemRenderer();
+
 				return renderer;
-			}
-		});
-	}
-```
-
-### Using setISTER (1.16.5 and below)
-To register your item renderer for GeckoLib, you need to call `setISTER` in your Item `Properties` when instantiating it.
-
-See below for example implementation:
-
-```java
-	public ExampleItem() {
-		super(new Properties().setISTER(() -> new Callable<ExampleItemRenderer>() {
-			private final ExampleItemRenderer renderer = new ExampleItemRenderer();
-
-			@Override public ExampleItemRenderer call() throws Exception {
-				return this.renderer;
 			}
 		});
 	}
@@ -185,15 +128,165 @@ See below for example implementation:
 <details>
 <summary>Fabric Registration</summary>
 
-To register your item renderer on Fabric, call `GeoItemRenderer.registerItemRenderer` in your mod's client entrypoint (ClientInitializer)
+GeckoLib implements a dynamic render retrieving system for animatable items, to allow for flexible render handling.
+We will use this to implement our GeoItem's renderer
 
-See below for an example:
+To do this, we need to do a few things.
+First, we create and cache a new renderProvider in our item. This is done via `GeoItem#makeRenderer`, and **MUST** be stored as `Supplier<Object>`
 
 ```java
-    @Override
-    public void onInitializeClient()  {
-        GeoItemRenderer.registerItemRenderer(MyItems.EXAMPLE_ITEM, new ExampleItemRenderer());
-    }
+private final Supplier<Object> renderProvider = GeoItem.makeRenderer(this);
+```
+
+Then, we override `getRenderProvider`, and return this provider
+
+```java
+@Override
+public Supplier<Object> getRenderProvider() {
+	return this.renderProvider;
+}
+```
+
+And finally, we override `createRenderer`, and give the consumer a new `RenderProvider`, which tells GeckoLib how to find our renderer.
+
+```java
+@Override
+public void createRenderer(Consumer<Object> consumer) {
+	consumer.accept(new RenderProvider() {
+		private ExampleItemRenderer renderer;
+
+		@Override
+		public BlockEntityWithoutLevelRenderer getCustomRenderer() {
+			if (this.renderer == null)
+				this.renderer = new ExampleItemRenderer();
+
+			return this.renderer;
+		}
+	});
+}
+```
+
+You can alternatively use Fabric's built-in item renderer registration method - though no guarantee is made for 100% compatibility with this option in the future if further functionality is required.
+
+</details>
+
+## Example Item Class
+<details>
+<summary>Forge</summary>
+
+```java
+public class ExampleItem extends Item implements GeoItem {
+	private static final RawAnimation ACTIVATE_ANIM = RawAnimation.begin().thenPlay("use.activate");
+	private final AnimatableInstanceCache cache = GeckoLibUtil.createInstanceCache(this);
+
+	public ExampleItem(Properties properties) {
+		super(properties);
+
+		// Register our item as server-side handled.
+		// This enables both animation data syncing and server-side animation triggering
+		SingletonGeoAnimatable.registerSyncedAnimatable(this);
+	}
+
+	// Utilise the existing forge hook to define our custom renderer
+	@Override
+	public void initializeClient(Consumer<IClientItemExtensions> consumer) {
+		consumer.accept(new IClientItemExtensions() {
+			private ExampleItemRenderer renderer;
+
+			@Override
+			public BlockEntityWithoutLevelRenderer getCustomRenderer() {
+				if (this.renderer == null)
+					this.renderer = new ExampleItemRenderer();
+
+				return this.renderer;
+			}
+		});
+	}
+
+	@Override
+	public void registerControllers(AnimatableManager.ControllerRegistrar controllers) {
+		controllers.add(new AnimationController<>(this, "Activation", 0, state -> PlayState.STOP)
+				.triggerableAnim("activate", POPUP_ANIM));
+				// We've marked the "activate" animation as being triggerable from the server
+	}
+
+	// Let's handle our use method so that we activate the animation when right-clicking while holding the box
+	@Override
+	public InteractionResultHolder<ItemStack> use(Level level, Player player, InteractionHand hand) {
+		if (level instanceof ServerLevel serverLevel)
+			triggerAnim(player, GeoItem.getOrAssignId(player.getItemInHand(hand), serverLevel), "Activation", "activate");
+
+		return super.use(level, player, hand);
+	}
+
+	@Override
+	public AnimatableInstanceCache getAnimatableInstanceCache() {
+		return this.cache;
+	}
+}
+```
+
+</details>
+
+<details>
+<summary>Fabric</summary>
+
+```java
+public final class ExampleItem extends Item implements GeoItem {
+	private static final RawAnimation ACTIVATE_ANIM = RawAnimation.begin().thenPlay("use.activate");
+	private final AnimatableInstanceCache cache = GeckoLibUtil.createInstanceCache(this);
+	private final Supplier<Object> renderProvider = GeoItem.makeRenderer(this);
+
+	public ExampleItem(Properties properties) {
+		super(properties);
+
+		// Register our item as server-side handled.
+		// This enables both animation data syncing and server-side animation triggering
+		SingletonGeoAnimatable.registerSyncedAnimatable(this);
+	}
+
+	// Utilise our own render hook to define our custom renderer
+	@Override
+	public void createRenderer(Consumer<Object> consumer) {
+		consumer.accept(new RenderProvider() {
+			private ExampleItemRenderer renderer;
+
+			@Override
+			public BlockEntityWithoutLevelRenderer getCustomRenderer() {
+				if (this.renderer == null)
+					this.renderer = new ExampleItemRenderer();
+
+				return this.renderer;
+			}
+		});
+	}
+
+	@Override
+	public Supplier<Object> getRenderProvider() {
+		return this.renderProvider;
+	}
+
+	@Override
+	public void registerControllers(AnimatableManager.ControllerRegistrar controllers) {
+		controllers.add(new AnimationController<>(this, "Activation", 0, state -> PlayState.STOP)
+				.triggerableAnim("activate", POPUP_ANIM));
+				// We've marked the "activate" animation as being triggerable from the server
+	}
+
+	// Let's handle our use method so that we activate the animation when right-clicking while holding the box
+	@Override
+	public InteractionResultHolder<ItemStack> use(Level level, Player player, InteractionHand hand) {
+		if (level instanceof ServerLevel serverLevel)
+			triggerAnim(player, GeoItem.getOrAssignId(player.getItemInHand(hand), serverLevel), "Activation", "activate");
+
+		return super.use(level, player, hand);
+	}
+
+	@Override
+	public AnimatableInstanceCache getAnimatableInstanceCache() {
+		return this.cache;
+	}
+}
 ```
 
 </details>
