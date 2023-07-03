@@ -40,7 +40,7 @@
   - [Examples](https://github.com/bernie-g/geckolib/wiki/Examples4.0)
 - Advanced
   - [Layers](https://github.com/bernie-g/geckolib/wiki/Layers)
-  - [Effect Keyframes](https://github.com/bernie-g/geckolib/wiki/Effect-Keyframes)
+  - [Keyframe Events](https://github.com/bernie-g/geckolib/wiki/Keyframe-Triggers-(Geckolib4))
   - [Molang](https://github.com/bernie-g/geckolib/wiki/Molang)
 - Miscellaneous
   - [Molang](https://github.com/bernie-g/geckolib/wiki/Molang)
