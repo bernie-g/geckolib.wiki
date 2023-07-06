@@ -173,7 +173,7 @@ See below for example implementation:
 
 ```java
 	public ExampleItem() {
-		super(new Properties().setISTER(() -> new Callable<ExampleItemRenderer>() {
+		super(new Properties().setISTER(() -> new Callable() {
 			private final ExampleItemRenderer renderer = new ExampleItemRenderer();
 
 			@Override public ExampleItemRenderer call() throws Exception {
