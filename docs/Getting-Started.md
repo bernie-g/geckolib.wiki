@@ -29,6 +29,7 @@ To continue, follow on with the next part of the guide:
 
 # Marking your project
 Want people to know that your mod requires GeckoLib?
+
 Feel free to use the below image on your CurseForge/Modrinth page.
 
 ![Requires GeckoLib](https://i.imgur.com/KB9kRYV.png)
