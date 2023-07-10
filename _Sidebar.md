@@ -41,6 +41,7 @@
   - [Render Layers](https://github.com/bernie-g/geckolib/wiki/Render-Layers-(Geckolib4))
   - [Keyframe Events](https://github.com/bernie-g/geckolib/wiki/Keyframe-Triggers-(Geckolib4))
   - [Emissive/Glowing/Fullbright Textures](https://github.com/bernie-g/geckolib/wiki/Emissive-Textures-(Geckolib4))
+  - [Animated Textures](https://github.com/bernie-g/geckolib/wiki/Animated-Textures-(Geckolib4))
 - Miscellaneous
   - [Examples](https://github.com/bernie-g/geckolib/wiki/Examples-(Geckolib-4))
   - [Molang](https://github.com/bernie-g/geckolib/wiki/Molang)
