@@ -26,3 +26,9 @@ To continue, follow on with the next part of the guide:
 [For Geckolib3 (MC 1.19.2 and below)](https://github.com/bernie-g/geckolib/wiki/Geo-Models-(Geckolib3))
 
 [For Geckolib4 (MC 1.19.3 and above)](https://github.com/bernie-g/geckolib/wiki/Geo-Models-(Geckolib4))
+
+# Marking your project
+Want people to know that your mod requires GeckoLib?
+Feel free to use the below image on your CurseForge/Modrinth page.
+
+![Requires GeckoLib](https://i.imgur.com/KB9kRYV.png)
