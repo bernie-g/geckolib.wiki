@@ -37,7 +37,7 @@ repositories {
 }
 
 dependencies {
-        implementation fg.deobf('software.bernie.geckolib:geckolib-forge-1.20:4.2')
+        implementation fg.deobf('software.bernie.geckolib:geckolib-forge-1.20.1:4.2.2')
 }
 ```
 
