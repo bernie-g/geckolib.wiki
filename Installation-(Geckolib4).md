@@ -17,7 +17,7 @@ repositories {
 }
 
 dependencies {
-        modImplementation 'software.bernie.geckolib:geckolib-fabric-1.20:4.2'
+        modImplementation 'software.bernie.geckolib:geckolib-fabric-1.20.1:4.2.2'
 }
 ```
 
