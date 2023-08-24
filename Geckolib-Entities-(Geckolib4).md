@@ -18,7 +18,7 @@ This page will focus on steps #3 and #4
 <details>
 <summary>Fabric</summary>
 
-<a herf="https://www.youtube.com/watch?v=pmoAtMbQYog"><img src="http://img.youtube.com/vi/pmoAtMbQYog/0.jpg" width="220"></a>
+<a hef="https://www.youtube.com/watch?v=pmoAtMbQYog"><img src="http://img.youtube.com/vi/pmoAtMbQYog/0.jpg" width="220"></a>
 
 </details>
     
