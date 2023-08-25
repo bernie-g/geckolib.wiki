@@ -26,7 +26,7 @@ GeckoLib has the [Gecko Habitat](https://github.com/bernie-g/geckolib/blob/main/
 The [`JackInTheBoxItem`](https://github.com/bernie-g/geckolib/blob/main/Forge/src/main/java/software/bernie/example/item/JackInTheBoxItem.java) is an example animated item that plays music and an animation on right click.
 
 ## Armor
-[`GeckoArmorItem`](https://github.com/bernie-g/geckolib/blob/main/Forge/src/main/java/software/bernie/example/item/GeckoArmorItem.java) and [`WolfArmorItem](https://github.com/bernie-g/geckolib/blob/main/Forge/src/main/java/software/bernie/example/item/WolfArmorItem.java) are animated armor examples that plays an idle animation only when all 4 armor pieces are equipped.
+[`GeckoArmorItem`](https://github.com/bernie-g/geckolib/blob/main/Forge/src/main/java/software/bernie/example/item/GeckoArmorItem.java) and [`WolfArmorItem`](https://github.com/bernie-g/geckolib/blob/main/Forge/src/main/java/software/bernie/example/item/WolfArmorItem.java) are animated armor examples that plays an idle animation only when all 4 armor pieces are equipped.
 
 ## Replaced Entities
 The [`ReplacedCreeperEntity`](https://github.com/bernie-g/geckolib/blob/main/Forge/src/main/java/software/bernie/example/entity/ReplacedCreeperEntity.java) is an example of a GeckoLib animated model dynamically replacing an existing vanilla entity model
