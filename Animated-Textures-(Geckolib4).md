@@ -23,6 +23,7 @@ To make your texture animated, you set it up the exact same way you do for [anim
 ```
 
 You can set/add additional properties in that animation block to adjust your animation, see the wiki page linked above for more info.
+
 3. Make your animated texture png. See vanilla examples such as fire or water to see how it is formatted.
 
 That's it!
