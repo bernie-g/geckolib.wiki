@@ -9,9 +9,10 @@ To make your texture animated, you set it up the exact same way you do for [anim
 
 ## Steps
 1. Make a text file in your texture folder (where your animated texture is), and name it <texturename>.png.mcmeta
-E.G:
-Texture: zombie.png
-New File: zombie.png.mcmeta
+
+> E.G:
+> * Texture: zombie.png
+> * New File: zombie.png.mcmeta
 2. In it, put the following:
 ```
 {
