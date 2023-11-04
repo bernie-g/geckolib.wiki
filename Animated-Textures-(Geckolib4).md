@@ -13,11 +13,13 @@ E.G:
 Texture: zombie.png
 New File: zombie.png.mcmeta
 2. In it, put the following:
-`{
+`
+{
   "animation": {
     
   }
-}`
+}
+`
 
 You can set/add additional properties in that animation block to adjust your animation, see the wiki page linked above for more info.
 3. Make your animated texture png. See vanilla examples such as fire or water to see how it is formatted.
