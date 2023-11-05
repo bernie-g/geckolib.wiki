@@ -108,3 +108,10 @@ If you're getting a crash that says something like this:
 
 You forgot to register your renderer
 
+## My 'hold_on_last_frame' animation isn't working!
+This loop type is not supported in GeckoLib3, and was only added in GeckoLib4.
+
+To make your functionality work, you should make a second animation that is just a single keyframe of the position you want your animation to stay in, then set it to loop.
+Then, in your AnimationBuilder, set that looped animation to follow the first one.
+
+This will cause the animation to play the first animation, then hold onto it until you tell it to stop
