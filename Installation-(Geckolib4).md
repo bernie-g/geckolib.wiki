@@ -19,7 +19,7 @@ maven {
 }
 
 dependencies {
-        modImplementation 'software.bernie.geckolib:geckolib-fabric-1.20.1:4.2.2'
+        modImplementation 'software.bernie.geckolib:geckolib-fabric-1.20.4:4.4.1'
 }
 ```
 
@@ -31,15 +31,17 @@ Add the following to your `build.gradle` file
 
 ```gradle
 // This is the repositories block in your build.gradle. NOT the one in publishing, or in buildscript. If it does not exist already, create it.
-repositories {
-    maven {
+maven {
         name = 'GeckoLib'
-        url 'https://dl.cloudsmith.io/public/geckolib3/geckolib/maven/' 
-    }
+        url 'https://dl.cloudsmith.io/public/geckolib3/geckolib/maven/'
+        content {
+                includeGroupByRegex("software\\.bernie.*")
+                includeGroup("com.eliotlash.mclib")
+        }
 }
 
 dependencies {
-        implementation fg.deobf('software.bernie.geckolib:geckolib-forge-1.20.1:4.2.2')
+        implementation fg.deobf('software.bernie.geckolib:geckolib-forge-1.20.4:4.4.1')
 }
 ```
 
@@ -71,11 +73,13 @@ To utilise these, simply follow the usual mod dependency instructions for your g
 The dependency block below can be used in all cases irrespective of version:
 ```gradle
 // This is the repositories block in your build.gradle. NOT the one in publishing, or in buildscript. If it does not exist already, create it.
-repositories {
-    maven {
+maven {
         name = 'GeckoLib'
-        url 'https://dl.cloudsmith.io/public/geckolib3/geckolib/maven/' 
-    }
+        url 'https://dl.cloudsmith.io/public/geckolib3/geckolib/maven/'
+        content {
+                includeGroupByRegex("software\\.bernie.*")
+                includeGroup("com.eliotlash.mclib")
+        }
 }
 ```
 
