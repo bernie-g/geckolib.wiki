@@ -19,7 +19,7 @@ maven {
 }
 
 dependencies {
-        modImplementation 'software.bernie.geckolib:geckolib-fabric-1.20.4:4.4.1'
+        modImplementation 'software.bernie.geckolib:geckolib-fabric-1.20.4:4.4.2'
 }
 ```
 
@@ -41,7 +41,7 @@ maven {
 }
 
 dependencies {
-        implementation fg.deobf('software.bernie.geckolib:geckolib-forge-1.20.4:4.4.1')
+        implementation fg.deobf('software.bernie.geckolib:geckolib-forge-1.20.4:4.4.2')
 }
 ```
 
