@@ -75,25 +75,6 @@ To make the renderer itself, just make a class that extends `GeoItemRenderer`, p
     	}
     }
 ```
-
-
-
-
-# The Item Renderer
-To then get the item rendering, we'll need to make a renderer then register it.
-Due to the nature of items, this requires a little more work than is usual to register.
-
-## Creating the class
-To make the renderer itself, just make a class that extends `GeoItemRenderer`, passing in the `GeoModel` instance to the constructor
-
-### Example Renderer Class
-```java
-    public class ExampleItemRenderer extends GeoItemRenderer<ExampleItem> {
-    	public ExampleItemRenderer() {
-    		super(new ExampleItemModel());
-    	}
-    }
-```
     
 ## Registering the Renderer
 Item renderers get registered a little differently to other renderers, and GeckoLib utilises the same system, so we need to be aware of the correct method of registration.
