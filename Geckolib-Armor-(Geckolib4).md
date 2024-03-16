@@ -210,7 +210,7 @@ See below for example usage of this, with generic placeholder bone names.
 ### Example Renderer Class
 ```java
 public final class ExampleArmorRenderer extends GeoArmorRenderer<GeckoArmorItem> {
-    public GeckoArmorRenderer() {
+    public ExampleArmorRenderer() {
         super(new DefaultedItemGeoModel<>(new ResourceLocation(ExampleMod.MOD_ID, "armor/example_armor"))); // Using DefaultedItemGeoModel like this puts our 'location' as item/armor/example armor in the assets folders.
     }
 }
