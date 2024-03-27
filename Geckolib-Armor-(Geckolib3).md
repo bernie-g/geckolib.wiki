@@ -62,8 +62,6 @@ public class ExampleArmorItem extends GeoArmorItem implements IAnimatable {
 
 Armor item classes are created the exact same way normal animatable item classes are. Because of this, you'll want to look at the [Geckolib Items](https://github.com/bernie-g/geckolib/wiki/Geckolib-Items-(Geckolib3)) page for instructions on creating the class.
 
-The only difference to normal items is that we normally extend [`GeoArmorItem`](https://github.com/bernie-g/geckolib/blob/1.19/Forge/src/main/java/software/bernie/geckolib3/item/GeoArmorItem.java) or some subclass thereof instead, as is standard for armor.
-
 ## Example Armor Item Class
 ```java
 public class ExampleArmorItem extends ArmorItem implements IAnimatable {
