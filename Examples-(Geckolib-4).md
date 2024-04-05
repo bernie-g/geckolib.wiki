@@ -6,7 +6,7 @@ These are only present while in development environments, and can be accessed du
 ## Disabling Geckolib Dev Mode Only Examples
 If for some reason you don't want GeckoLib to have its built-in example items/blocks/entities/etc while in dev, add the below property to your run configuration in your `build.gradle` file
 
-`'-Dgeckolib.disable_examples=true'`
+`property 'geckolib.disable_examples', 'true'`
 
 ## Entities
 GeckoLib has 8 example entities: 
