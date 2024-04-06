@@ -65,3 +65,8 @@ It has been further improved in GeckoLib 4.5, with the following changes:
   * `RenderProvider#getHumanoidArmorModel` -> `GeoRenderProvider#getGeoArmorRenderer`
   * `RenderProvider#getGenericArmorModel` removed as it wasn't used for anything useful (confusingly)
 * The entire interface should now function even for non-GeckoLib rendering. Meaning you can use GeckoLib on platforms like Fabric to do nicer & more powerful armor/item rendering even if you don't want to use GeckoLib models
+
+# Closing Words
+Overall, GeckoLib 4.5 represents a sizeable cleanup of the library once again, but hopefully shouldn't impact you as a user too much beyond a few renames
+
+Enjoy!
