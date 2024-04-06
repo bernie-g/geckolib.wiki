@@ -7,8 +7,9 @@ The below summary is not a comprehensive rundown of every change made, but it sh
 
 # Table of Contents
 - [Multiloader](https://github.com/bernie-g/geckolib/wiki/GeckoLib-4.5-Changes#multiloader)
+- [Error Logging](https://github.com/bernie-g/geckolib/wiki/GeckoLib-4.5-Changes#error-logging)
 - [GeckoLib Examples](https://github.com/bernie-g/geckolib/wiki/GeckoLib-4.5-Changes#geckolib-examples)
-- [Molang/McLib](https://github.com/bernie-g/geckolib/wiki/GeckoLib-4.5-Changes#molang)
+- [Molang/McLib](https://github.com/bernie-g/geckolib/wiki/GeckoLib-4.5-Changes#molangmclib)
 - [RenderProvider](https://github.com/bernie-g/geckolib/wiki/GeckoLib-4.5-Changes#renderprovider)
 
 ## Multiloader
@@ -16,7 +17,14 @@ The primary goal of 4.5 was to move the entire library to Multiloader. This is a
 
 This means that from a developer point-of-view, you should be able to achieve virtually anything you want to in your common module without need for specialty GeckoLib handling in any platform module!
 
-# GeckoLib Examples
+## Error Logging
+With GeckoLib 4.5 comes a whole host of improved error logging, particularly in file/resource loading.
+
+Now, when an error is found in loading, GeckoLib will tell you exactly which file is responsible, and will drill down into the details, including which animation the error is in and the line it comes from and why, or if your file is just in the wrong directory.
+
+This should significantly improve debugging on those more abstract resource file issues.
+
+## GeckoLib Examples
 Historically, GeckoLib has bundled a suite of examples into itself for developers to refer to, and for GeckoLib itself to test on in development. This has proved to have a few fairly major flaws however, which I wanted to rectify as part of the move to Multiloader:
 1. It doesn't account for testing of maven issues, artifact problems, or other platform/gradle issues that arise in dev
 2. It doubles the size of the resultant mod with assets and code that will never be seen or used
@@ -24,3 +32,21 @@ Historically, GeckoLib has bundled a suite of examples into itself for developer
 4. It requires additional handling & specialty work in GeckoLib itself, for something that it doesn't even need to care about in production.
 
 To this end, I have fully stripped all of the examples from GeckoLib's primary artifacts, and have instead moved them to their [own repository](https://github.com/bernie-g/geckolib-examples), which includes a branch for each major platform, as well as a multiloader deployment. This allows us to properly exemplify usage of GeckoLib without additional mess, and makes it easier for you to see how it works
+
+## Molang/McLib
+Since the beginning, GeckoLib has relied on (and subsequently bundled) a fork of [McLib](https://github.com/fadookie/particleman/tree/be1ce93c3cbd0f894742e3f41c0c6b23880be046/mclib) to handle its json mathematical expression parsing and by extension; its [Molang](https://learn.microsoft.com/en-us/minecraft/creator/reference/content/molangreference/examples/molangconcepts/molangintroduction?view=minecraft-bedrock-stable) 
+handling.
+
+This has worked _ok_, however it has proved to be somewhat problematic in a few key areas:
+1. It has caused users on some platforms (Forge) to need to manually depend on that library if they wanted to work with that area of the mod themselves
+2. It was virtually unworkable in terms of modifications for GeckoLib's usage and improvements
+3. It wasn't well designed for things like Molang to begin with
+
+In 4.5, I completely rewrote the mathematical parsing for GeckoLib, heavily optimizing it (most computations are now done in a single pass instead of 10+), and building it for Molang extensibility and developer usage.
+
+From a user perspective, there should be very little difference, however I will still note a few things of interest:
+* `MathBuilder` was renamed to `MolangParser` with the original MolangParser being collapsed down into it
+* `IValue` was functionally renamed to `MathValue`
+* All functions are now [memoized](https://en.wikipedia.org/wiki/Memoization) except where the values it contains cannot be memoized (Molang queries, etc)
+
+Over time I plan to add more Molang queries and functions to GeckoLib, so for those who are interested in those, stay tuned!
