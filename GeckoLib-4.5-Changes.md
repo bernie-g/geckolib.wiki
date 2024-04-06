@@ -50,3 +50,18 @@ From a user perspective, there should be very little difference, however I will 
 * All functions are now [memoized](https://en.wikipedia.org/wiki/Memoization) except where the values it contains cannot be memoized (Molang queries, etc)
 
 Over time I plan to add more Molang queries and functions to GeckoLib, so for those who are interested in those, stay tuned!
+
+## RenderProvider
+RenderProvider was GeckoLib 4's equivalent to Forge's IClientItemExtensions, allowing GeckoLib to do dynamic armor and item rendering right in the item class, providing a powerful and easy to use interface for GeckoLib handling.
+
+It has been further improved in GeckoLib 4.5, with the following changes:
+* It is now multiloader, and can be used on any platform, including native support for [Sinytra Connector](https://www.curseforge.com/minecraft/mc-mods/sinytra-connector)
+* createGeoRenderer (formerly createRenderer) is now properly typed. No more `Consumer<Object>`!
+* The need for `makeRenderer` and `getRenderProvider` in your item class has been eliminated. Now you can just override `createGeoRenderer` as before, and the rest is handled automagically for you!
+* Most of the interface has had its names cleaned up to be more clear:
+  * `RenderProvider` -> `GeoRenderProvider`
+  * `createRenderer` -> `createGeoRenderer`
+  * `RenderProvider#getRenderer` -> `GeoRenderProvider#getGeoItemRenderer`
+  * `RenderProvider#getHumanoidArmorModel` -> `GeoRenderProvider#getGeoArmorRenderer`
+  * `RenderProvider#getGenericArmorModel` removed as it wasn't used for anything useful (confusingly)
+* The entire interface should now function even for non-GeckoLib rendering. Meaning you can use GeckoLib on platforms like Fabric to do nicer & more powerful armor/item rendering even if you don't want to use GeckoLib models
