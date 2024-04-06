@@ -2,6 +2,8 @@
 
 GeckoLib 4.5 was a moderately sized update to the library, mostly focused on moving to a [Multiloader](https://github.com/jaredlll08/MultiLoader-Template) setup, but additionally focusing on further optimizing the runtime efficiency of the library, and streamlining the developer-facing API to make it even easier and more intuitive to use.
 
+<b><u>NOTE:</u></b> GeckoLib 4.5 is for Minecraft 1.20.5 and above. Some of its changes will be backported to 1.20.1, but the Multiloader deployment and other major features will not be.
+
 From a developer's perspective, there shouldn't be a lot to change with exception to a few renamed methods or classes. Depending on the contents of your mod however, you might find some additional changes to account for.
 The below summary is not a comprehensive rundown of every change made, but it should cover most use-cases.
 
