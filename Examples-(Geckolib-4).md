@@ -39,7 +39,7 @@ The [`ReplacedCreeperEntity`](https://github.com/bernie-g/geckolib/blob/1.20.1/F
 
 </details>
 <details>
-<summary<GeckoLib4.5+ (1.20.5+)</summary>
+<summary>GeckoLib4.5+ (1.20.5+)</summary>
 
 ## Note
 In GeckoLib4.5+, the example implementations were split off into their [own repository](https://github.com/bernie-g/geckolib-examples) with a branch for each loader and one for multiloader.
