@@ -78,7 +78,11 @@ To make the renderer itself, just make a class that extends `GeoItemRenderer`, p
     
 ## Registering the Renderer
 Item renderers get registered a little differently to other renderers, and GeckoLib utilises the same system, so we need to be aware of the correct method of registration.
-This also differs slightly between Forge and Fabric, so for convenience the below section is split into two.
+
+<details>
+<summary>GeckoLib4->4.4</summary>
+
+Registering the renderer differs slightly between Forge and Fabric, so for convenience the below section is split into two.
 
 <details>
 <summary>Forge Registration</summary>
@@ -148,6 +152,36 @@ public void createRenderer(Consumer<Object> consumer) {
 ```
 
 You can alternatively use Fabric's built-in item renderer registration method - though no guarantee is made for 100% compatibility with this option in the future if further functionality is required.
+
+</details>
+
+</details>
+<details>
+<summary>GeckoLib4.5+</summary>
+
+GeckoLib implements a dynamic render retrieving system for animatable items, to allow for flexible render handling.
+We will use this to implement our GeoItem's renderer
+
+To do this, we need to override `createGeoRenderer`, and provide the consumer a new instance of `GeoRenderProvider`.
+
+```java
+@Override
+public void createGeoRenderer(Consumer<GeoRenderProvider> consumer) {
+	consumer.accept(new GeoRenderProvider() {
+		private ExampleItemRenderer renderer;
+
+		@Override
+		public BlockEntityWithoutLevelRenderer getCustomRenderer() {
+			if (this.renderer == null)
+				this.renderer = new ExampleItemRenderer();
+
+			return this.renderer;
+		}
+	});
+}
+```
+
+You can alternatively use Forge/NeoForge/Fabric's built-in item renderer registration methods - though no guarantee is made for 100% compatibility with this option in the future if further functionality is required.
 
 </details>
 
