@@ -19,6 +19,9 @@ This page will focus on steps #3, #4, and #5
 
 # The Item Class
 <details>
+<summary>GeckoLib4->4.4</summary>
+
+<details>
 <summary>Forge</summary>
 
 Armor item classes are created the exact same way normal animatable item classes are. Because of this, you'll want to look at the [Geckolib Items](https://github.com/bernie-g/geckolib/wiki/Geckolib-Items-(Geckolib4)) page for instructions on creating the class.
@@ -195,6 +198,86 @@ public final class ExampleArmorItem extends ArmorItem implements GeoItem {
 ```
 
 </details>
+</details>
+<details>
+<summary>GeckoLib4.5+</summary>
+
+Armor item classes are created the exact same way normal animatable item classes are. Because of this, you'll want to look at the [Geckolib Items](https://github.com/bernie-g/geckolib/wiki/Geckolib-Items-(Geckolib4)) page for instructions on creating the class.
+
+The only difference to normal items is that we normally extend ArmorItem instead. This handles the equip functionality of armor for you.
+
+## Example Armor Item Class
+```java
+public final class ExampleArmorItem extends ArmorItem implements GeoItem {
+    private final AnimatableInstanceCache cache = GeckoLibUtil.createInstanceCache(this);
+
+    public ExampleArmorItem(ArmorMaterial armorMaterial, ArmorItem.Type type, Properties properties) {
+        super(armorMaterial, type, properties);
+    }
+
+    // Create our armor model/renderer for Fabric and return it
+    @Override
+    public void createGeoRenderer(Consumer<GeoRenderProvider> consumer) {
+        consumer.accept(new GeoRenderProvider() {
+            private GeoArmorRenderer<?> renderer;
+
+            @Override
+            public <T extends LivingEntity> HumanoidModel<?> getGeoArmorRenderer(@Nullable T livingEntity, ItemStack itemStack, @Nullable EquipmentSlot equipmentSlot, @Nullable HumanoidModel<T> original) {
+                if(this.renderer == null)
+                    this.renderer = new GeckoArmorRenderer();
+
+                return this.renderer;
+            }
+        });
+    }
+
+    // Let's add our animation controller
+    @Override
+    public void registerControllers(AnimatableManager.ControllerRegistrar controllers) {
+        controllers.add(new AnimationController<>(this, 20, state -> {
+            // Apply our generic idle animation.
+            // Whether it plays or not is decided down below.
+            state.getController().setAnimation(DefaultAnimations.IDLE);
+
+            // Let's gather some data from the state to use below
+            // This is the entity that is currently wearing/holding the item
+            Entity entity = state.getData(DataTickets.ENTITY);
+
+	    // We'll just have ArmorStands always animate, so we can return here
+            if (entity instanceof ArmorStand)
+                return PlayState.CONTINUE;
+
+            // For this example, we only want the animation to play if the entity is wearing all pieces of the armor
+            // Let's collect the armor pieces the entity is currently wearing
+            Set<Item> wornArmor = new ObjectOpenHashSet<>();
+
+            for (ItemStack stack : entity.getArmorSlots()) {
+                // We can stop immediately if any of the slots are empty
+                if (stack.isEmpty())
+                    return PlayState.STOP;
+
+                wornArmor.add(stack.getItem());
+            }
+
+            // Check each of the pieces match our set
+            boolean isFullSet = wornArmor.containsAll(ObjectArrayList.of(
+                    ItemRegistry.EXAMPLE_ARMOR_BOOTS,
+                    ItemRegistry.EXAMPLE_ARMOR_LEGGINGS,
+                    ItemRegistry.EXAMPLE_ARMOR_CHESTPLATE,
+                    ItemRegistry.EXAMPLE_ARMOR_HELMET));
+
+            // Play the animation if the full set is being worn, otherwise stop
+            return isFullSet ? PlayState.CONTINUE : PlayState.STOP;
+        }));
+    }
+
+    @Override
+    public AnimatableInstanceCache getAnimatableInstanceCache() {
+        return this.cache;
+    }
+}
+```
+</details>
 
 # The Renderer
 ## Creating the Class
@@ -217,6 +300,9 @@ public final class ExampleArmorRenderer extends GeoArmorRenderer<GeckoArmorItem>
 ```
     
 ## Registering the Renderer
+<details>
+<summary>GeckoLib4->4.4</summary>
+
 <details>
 <summary>Forge</summary>
 
@@ -317,6 +403,33 @@ You can copy the below example code to make it easier, if you want.
     @Override
     public Supplier<Object> getRenderProvider() {
         return this.renderProvider;
+    }
+```
+
+</details>
+</details>
+<details>
+<summary>GeckoLib4.5+</summary>
+
+To register your GeckoLib armor renderer, we need to set up our custom geo render provider for our class.
+This render provider allows for dynamic handling of the renderer and its associated details, providing a very powerful access point for custom rendering.
+
+To do this, override `createGeoRenderer` in your item class, providing the consumer a new instance of `GeoRenderProvider`. Then inside that, override `getGeoArmorRenderer` and cache-return your armor renderer instance.
+
+```java
+    @Override
+    public void createGeoRenderer(Consumer<GeoRenderProvider> consumer) {
+        consumer.accept(new GeoRenderProvider() {
+            private GeoArmorRenderer<?> renderer;
+
+            @Override
+            public <T extends LivingEntity> HumanoidModel<?> getGeoArmorRenderer(@Nullable T livingEntity, ItemStack itemStack, @Nullable EquipmentSlot equipmentSlot, @Nullable HumanoidModel<T> original) {
+                if(this.renderer == null) // Important that we do this. If we just instantiate  it directly in the field it can cause incompatibilities with some mods.
+                    this.renderer = new ExampleArmorRenderer();
+
+                return this.renderer;
+            }
+        });
     }
 ```
 
