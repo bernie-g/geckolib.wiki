@@ -333,7 +333,7 @@ public final class ExampleItem extends Item implements GeoItem {
 			private ExampleItemRenderer renderer;
 
 			@Override
-			public BlockEntityWithoutLevelRenderer getCustomRenderer() {
+			public BlockEntityWithoutLevelRenderer getGeoItemRenderer() {
 				if (this.renderer == null)
 					this.renderer = new ExampleItemRenderer();
 
