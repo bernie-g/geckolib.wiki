@@ -153,6 +153,9 @@ You can alternatively use Fabric's built-in item renderer registration method - 
 
 ## Example Item Class
 <details>
+<summary>GeckoLib4->4.4</summary>
+
+<details>
 <summary>Forge</summary>
 
 ```java
@@ -245,6 +248,64 @@ public final class ExampleItem extends Item implements GeoItem {
 	@Override
 	public Supplier<Object> getRenderProvider() {
 		return this.renderProvider;
+	}
+
+	@Override
+	public void registerControllers(AnimatableManager.ControllerRegistrar controllers) {
+		controllers.add(new AnimationController<>(this, "Activation", 0, state -> PlayState.STOP)
+				.triggerableAnim("activate", ACTIVATE_ANIM));
+				// We've marked the "activate" animation as being triggerable from the server
+	}
+
+	// Let's handle our use method so that we activate the animation when right-clicking while holding the box
+	@Override
+	public InteractionResultHolder<ItemStack> use(Level level, Player player, InteractionHand hand) {
+		if (level instanceof ServerLevel serverLevel)
+			triggerAnim(player, GeoItem.getOrAssignId(player.getItemInHand(hand), serverLevel), "Activation", "activate");
+
+		return super.use(level, player, hand);
+	}
+
+	@Override
+	public AnimatableInstanceCache getAnimatableInstanceCache() {
+		return this.cache;
+	}
+}
+```
+
+</details>
+</details>
+<details>
+
+<summary>GeckoLib4.5+</summary>
+
+```java
+public final class ExampleItem extends Item implements GeoItem {
+	private static final RawAnimation ACTIVATE_ANIM = RawAnimation.begin().thenPlay("use.activate");
+	private final AnimatableInstanceCache cache = GeckoLibUtil.createInstanceCache(this);
+
+	public ExampleItem(Properties properties) {
+		super(properties);
+
+		// Register our item as server-side handled.
+		// This enables both animation data syncing and server-side animation triggering
+		SingletonGeoAnimatable.registerSyncedAnimatable(this);
+	}
+
+	// Utilise our own render hook to define our custom renderer
+	@Override
+	public void createGeoRenderer(Consumer<GeoRenderProvider> consumer) {
+		consumer.accept(new GeoRenderProvider() {
+			private ExampleItemRenderer renderer;
+
+			@Override
+			public BlockEntityWithoutLevelRenderer getCustomRenderer() {
+				if (this.renderer == null)
+					this.renderer = new ExampleItemRenderer();
+
+				return this.renderer;
+			}
+		});
 	}
 
 	@Override
