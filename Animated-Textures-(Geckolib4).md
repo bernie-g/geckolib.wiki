@@ -30,3 +30,11 @@ That's it!
 Use that texture for your GeoAnimatable, and it'll be handled automatically.
 
 GeckoLib supports all standard .mcmeta properties in its texture animations.
+
+## Common Mistakes
+Q) My texture isn't animated at all and just looks stretched out across the whole thing!<br>
+A) <i>You forgot to make your .png.mcmeta file, misnamed it, or you put it in the wrong location</i>
+
+Q) My texture is now animated, but it doesn't line up with the model anymore/looks squished/has gaps in it<br>
+A) <i>Animated textures must have each frame be square in size. This means that if your texture is normally 64x32 pixels, you'll need to expand it to be 64x64 (for each frame in your animation)</i>
+
