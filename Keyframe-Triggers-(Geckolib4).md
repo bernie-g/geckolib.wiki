@@ -12,6 +12,16 @@ To handle sound keyframe callbacks, you add an instance of [SoundKeyframeHandler
 This listener will then be called at the appropriate time as marked by the keyframe in the animation json.
 For an example of this, see the [Jack in the Box](https://github.com/bernie-g/geckolib/blob/main/Forge/src/main/java/software/bernie/example/item/JackInTheBoxItem.java#L63) example item
 
+## AutoPlayingSoundKeyframeHandler
+GeckoLib has a builtin `SoundKeyframeHandler` that allows you to skip the boilerplate of handling basic sound playing yourself.
+
+To use this, add a SoundKeyframeHandler like normal, but instead of your own, just pass a new instance of `AutoPlayingSoundKeyframeHandler`
+
+Then, in your animation json, you can use either of the two below formats for your keyframe instructions to have the handler auto-handle the sound for you:
+
+`namespace:soundid`<br>
+`namespace:soundid|volume|pitch`
+
 # Particle Keyframes 
 To handle particle keyframe callbacks, you add an instance of [ParticleKeyframeHandler](https://github.com/bernie-g/geckolib/blob/c52b4dbd3dcbe1321b2b758a181a9d29de1f23ad/core/src/main/java/software/bernie/geckolib/core/animation/AnimationController.java#L771) to your `AnimationController` via `setParticleKeyframeHandler`.
 This listener will then be called at the appropriate time as marked by the keyframe in the animation json.
