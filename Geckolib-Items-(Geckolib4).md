@@ -163,6 +163,7 @@ GeckoLib implements a dynamic render retrieving system for animatable items, to 
 We will use this to implement our GeoItem's renderer
 
 To do this, we need to override `createGeoRenderer`, and provide the consumer a new instance of `GeoRenderProvider`.
+Then, we override `getGeoItemRenderer` in that, and cache-return our renderer instance
 
 ```java
 @Override
@@ -171,7 +172,7 @@ public void createGeoRenderer(Consumer<GeoRenderProvider> consumer) {
 		private ExampleItemRenderer renderer;
 
 		@Override
-		public BlockEntityWithoutLevelRenderer getCustomRenderer() {
+		public BlockEntityWithoutLevelRenderer getGeoItemRenderer() {
 			if (this.renderer == null)
 				this.renderer = new ExampleItemRenderer();
 
