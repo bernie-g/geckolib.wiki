@@ -4,6 +4,8 @@ GeckoLib includes several example implementations of its various features.
 These are only present while in development environments, and can be accessed during debug runs or through the IDE in the [example package](https://github.com/bernie-g/geckolib/tree/main/Forge/src/main/java/software/bernie/example)
 
 ## Disabling Geckolib Dev Mode Only Examples
+<b>NOTE:</b> This is not required on GeckoLib 4.5 and above
+
 If for some reason you don't want GeckoLib to have its built-in example items/blocks/entities/etc while in dev, add the below property to your run configuration in your `build.gradle` file
 
 `property 'geckolib.disable_examples', 'true'`
