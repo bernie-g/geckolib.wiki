@@ -85,10 +85,13 @@ maven {
 
 
 ## Multiloader:
-GeckoLib does not explicitly support a multiloader setup, as it does not have a common sources to publish.
+As of GeckoLib 4.5, GeckoLib is fully multiloader compatible. You can utilise the common package as normal with the various platform packages available as is normal for multiloader projects.
+100% of GeckoLib's functionality is in common, so there is no limitations on platform-specific functionality.
+
+For GeckoLib4.4 and below, GeckoLib does not explicitly support a multiloader setup, as it does not have a common sources to publish.
 To use GeckoLib in a multiloader environment, simply add GeckoLib's Forge or Fabric sources as your dependency in common
 
-An example of this can be found [here](https://github.com/Witixin1512/GeckoLib-MultiLoader-Template/tree/gl3-vanillagradle)
+You will likely need to do some platform-specific handling for things like items and armour.
 
 ## Installing the Blockbench Plugin
 If you have not yet installed the Blockbench plugin for Geckolib, follow the steps outlined [here](https://github.com/bernie-g/geckolib/wiki/Making-Your-Models-(Blockbench)#installing-the-plugin)
