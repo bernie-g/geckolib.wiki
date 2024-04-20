@@ -87,6 +87,7 @@ maven {
 ## Multiloader:
 ### GeckoLib4.5+
 As of GeckoLib 4.5, GeckoLib is fully multiloader compatible. You can utilise the common package as normal with the various platform packages available as is normal for multiloader projects.
+
 100% of GeckoLib's functionality is in common, so there is no limitations on platform-specific functionality.
 
 ### GeckoLib4.4 and below
