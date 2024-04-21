@@ -19,8 +19,15 @@ maven {
 }
 
 dependencies {
-        modImplementation 'software.bernie.geckolib:geckolib-fabric-1.20.4:4.4.2'
+        modImplementation("software.bernie.geckolib:geckolib-fabric-${minecraft_version}:${geckolib_version}")
+        compileOnly("com.eliotlash.mclib:mclib:20")
 }
+```
+
+Don't forget to add the `geckolib_version` property to your gradle.properties:
+
+```properties
+geckolib_version=4.4.4
 ```
 
 </details>
@@ -41,8 +48,14 @@ maven {
 }
 
 dependencies {
-        implementation fg.deobf('software.bernie.geckolib:geckolib-forge-1.20.4:4.4.2')
+        implementation fg.deobf('software.bernie.geckolib:geckolib-forge-${minecraft_version}:${geckolib_version}')
 }
+```
+
+Don't forget to add the `geckolib_version` property to your gradle.properties:
+
+```properties
+geckolib_version=4.4.4
 ```
 
 Then add the mixins plugin to your project's buildscript repositories (either in the top of your `build.gradle`, or in `settings.gradle` file)
@@ -82,7 +95,6 @@ maven {
         }
 }
 ```
-
 
 ## Multiloader:
 ### GeckoLib4.5+
