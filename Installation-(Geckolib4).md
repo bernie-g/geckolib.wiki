@@ -1,13 +1,91 @@
 GeckoLib is lightweight and easy to install - requiring only a few things to insert into your build.gradle file.
 
 # Templates
+<details>
+<summary>GeckoLib4.5+</summary>
+
+Add the following repository to your `build.gradle` file
+
+```groovy
+// This is the repositories block in your build.gradle. NOT the one in publishing, or in buildscript. If it does not exist already, create it.
+repositories {
+	maven {
+		name = 'GeckoLib'
+		url 'https://dl.cloudsmith.io/public/geckolib3/geckolib/maven/'
+		content {
+			includeGroup("software.bernie.geckolib")
+		}
+	}
+}
+```
+
+Then add GeckoLib to your dependencies in your `build.gradle`
+
+<details>
+<summary>Fabric</summary>
+
+```groovy
+dependencies {
+	modImplementation "software.bernie.geckolib:geckolib-fabric-${minecraft_version}:${geckolib_version}"
+}
+```
+</details>
+<details>
+<summary>Forge</summary>
+
+```groovy
+dependencies {
+	implementation fg.deobf("software.bernie.geckolib:geckolib-forge-${minecraft_version}:${geckolib_version}")
+}
+```
+
+Then add the mixins plugin to your project's buildscript repositories (either in the top of your `build.gradle`, or in `settings.gradle` file)
+
+```groovy
+buildscript {
+        repositories {
+                maven { url = 'https://repo.spongepowered.org/repository/maven-public/' }
+        }
+}
+```
+
+And apply the mixins plugin in your `build.gradle` file
+
+```groovy
+plugins {
+        id 'org.spongepowered.mixin' version '0.7.+'
+}
+```
+
+</details>
+<details>
+<summary>NeoForge</summary>
+
+```groovy
+dependencies {
+	implementation "software.bernie.geckolib:geckolib-neoforge-${minecraft_version}:${geckolib_version}"
+}
+```
+</details>
+
+Don't forget to add the `geckolib_version` property to your gradle.properties:
+
+```properties
+geckolib_version=4.5
+```
+
+Then refresh gradle and you should be good to go!
+
+</details>
+<details>
+<summary>GeckoLib4->4.4</summary>
 
 <details>
 <summary>Fabric</summary>
 
 Add the following to your `build.gradle` file, then refresh gradle for your project
 
-```gradle
+```groovy
 // This is the repositories block in your build.gradle. NOT the one in publishing, or in buildscript. If it does not exist already, create it.
 maven {
         name = 'GeckoLib'
@@ -36,7 +114,7 @@ geckolib_version=4.4.4
 
 Add the following to your `build.gradle` file
 
-```gradle
+```groovy
 // This is the repositories block in your build.gradle. NOT the one in publishing, or in buildscript. If it does not exist already, create it.
 maven {
         name = 'GeckoLib'
@@ -61,7 +139,7 @@ geckolib_version=4.4.4
 
 Then add the mixins plugin to your project's buildscript repositories (either in the top of your `build.gradle`, or in `settings.gradle` file)
 
-```gradle
+```groovy
 buildscript {
         repositories {
                 maven { url = 'https://repo.spongepowered.org/repository/maven-public/' }
@@ -71,7 +149,7 @@ buildscript {
 
 And apply the mixins plugin in your `build.gradle` file
 
-```gradle
+```groovy
 plugins {
         id 'org.spongepowered.mixin' version '0.7.+'
 }
@@ -85,7 +163,7 @@ GeckoLib is also available on numerous versions other than the above templated o
 To utilise these, simply follow the usual mod dependency instructions for your given modloader, using the latest GeckoLib version for the Minecraft version.
 
 The dependency block below can be used in all cases irrespective of version:
-```gradle
+```groovy
 // This is the repositories block in your build.gradle. NOT the one in publishing, or in buildscript. If it does not exist already, create it.
 maven {
         name = 'GeckoLib'
@@ -96,6 +174,7 @@ maven {
         }
 }
 ```
+</details>
 
 ## Multiloader:
 ### GeckoLib4.5+
