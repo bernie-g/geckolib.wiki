@@ -23,8 +23,8 @@ This page will focus on steps #3, #4, and #5
 <details>
 <summary>Quick Summary</summary>
 
-1. Implement [`GeoItem`](https://github.com/bernie-g/geckolib/blob/main/Forge/src/main/java/software/bernie/geckolib/animatable/GeoItem.java)
-2. Register as a [`synced animatable`](https://github.com/bernie-g/geckolib/blob/main/Fabric/src/main/java/software/bernie/geckolib/animatable/SingletonGeoAnimatable.java#L28)
+1. Implement [`GeoItem`](https://github.com/bernie-g/geckolib/blob/main/common/src/main/java/software/bernie/geckolib/animatable/GeoItem.java)
+2. Register as a [`synced animatable`](https://github.com/bernie-g/geckolib/blob/main/common/src/main/java/software/bernie/geckolib/animatable/SingletonGeoAnimatable.java#L30)
 3. Override `getAnimatableInstanceCache` and `registerControllers`
 4. Instantiate a new `AnimatableInstanceCache ` via `GeckoLibUtil.createInstanceCache(this)` at the top of your entity class and return it in `getAnimatableInstanceCache`
 5. Add any controllers you want for animations in `registerControllers`
@@ -34,7 +34,7 @@ This page will focus on steps #3, #4, and #5
 
 There are a few things needed to set up a GeckoLib item class.
 
-The first is to implement [`GeoItem`](https://github.com/bernie-g/geckolib/blob/main/Forge/src/main/java/software/bernie/geckolib/animatable/GeoItem.java) on your item class, and override the two methods your IDE will tell you to override.
+The first is to implement [`GeoItem`](https://github.com/bernie-g/geckolib/blob/main/common/src/main/java/software/bernie/geckolib/animatable/GeoItem.java) on your item class, and override the two methods your IDE will tell you to override.
 This interface is the base for animatable items in GeckoLib, and lets the various other features of the mod pick up your item as an animatable one.
 
 Next, we'll create an instance of an `AnimatableInstanceCache` for our item. This stores our animatable instance so that it can be retrieved by the renderer and other outside areas.
