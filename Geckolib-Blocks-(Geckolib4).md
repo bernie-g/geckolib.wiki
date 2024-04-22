@@ -43,7 +43,7 @@ E.G.
 <details>
 <summary>Quick Summary</summary>
 
-1. implement [`GeoBlockEntity`](https://github.com/bernie-g/geckolib/blob/main/Forge/src/main/java/software/bernie/geckolib/animatable/GeoBlockEntity.java)
+1. implement [`GeoBlockEntity`](https://github.com/bernie-g/geckolib/blob/main/common/src/main/java/software/bernie/geckolib/animatable/GeoBlockEntity.java)
 2. Override `getAnimatableInstanceCache` and `registerControllers`
 3. Instantiate a new `AnimatableInstanceCache` via `GeckoLibUtil.createInstanceCache(this)` at the top of your blockentity class and return it in `getAnimatableInstanceCache`
 4. Add any controllers you want for animations in `registerControllers`
@@ -52,7 +52,7 @@ E.G.
 
 There are only a few things needed to set up a GeckoLib blockentity's class.
 
-The first is to implement [`GeoBlockEntity`](https://github.com/bernie-g/geckolib/blob/main/Forge/src/main/java/software/bernie/geckolib/animatable/GeoBlockEntity.java) on your blockentity class, and override the two methods your IDE will tell you to override.
+The first is to implement [`GeoBlockEntity`](https://github.com/bernie-g/geckolib/blob/main/common/src/main/java/software/bernie/geckolib/animatable/GeoBlockEntity.java) on your blockentity class, and override the two methods your IDE will tell you to override.
 This interface is the base for all animatable blockentities in GeckoLib, and lets the various other features of the mod pick up your blockentity as an animatable one.
 
 Next, we'll create an instance of an `AnimatableInstanceCache` for our blockentity. This stores our animatable instance so that it can be retrieved by the renderer and other outside areas.
