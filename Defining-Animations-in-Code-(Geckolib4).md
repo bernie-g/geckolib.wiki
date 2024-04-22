@@ -41,7 +41,7 @@ Because of this caching, animations that do not loop will only be playable once,
 You do not need to do this if you had already run another animation since the last time you played the non-looping animation.
 
 #### AnimationState
-When instantiating your controller, you will need to implement a function that handles an [`AnimationState`](https://github.com/bernie-g/geckolib/blob/main/Forge/core/src/main/java/software/bernie/geckolib/core/animation/AnimationState.java). This function is called every render pass, and is where you set your controller's animations.
+When instantiating your controller, you will need to implement a function that handles an [`AnimationState`](https://github.com/bernie-g/geckolib/blob/main/common/src/main/java/software/bernie/geckolib/animation/AnimationState.java). This function is called every render pass, and is where you set your controller's animations.
 This state instance is created anew every render frame, and is directly connected to the controller.
 
 The `PlayState` value you return from this function determines the animation state for the controller for the current render frame.
@@ -56,7 +56,7 @@ Setting the value to 0 disables the transition, and instead snaps to the next po
 #### Easings
 When the controller attempts to transition between one bone position and another, the default transition is linear. This transition can be configured however to be other types of transitions, such as `stepped` or `elastic` to give it a more interesting aesthetic.
 
-By default this is handled in the animation json itself, but you can force the controller to use an easing of your choice via calling `AnimationController.setOverrideEasingType` field to and instance of [`EasingType`](https://github.com/bernie-g/geckolib/blob/main/Forge/core/src/main/java/software/bernie/geckolib/core/animation/EasingType.java#L23).
+By default this is handled in the animation json itself, but you can force the controller to use an easing of your choice via calling `AnimationController.setOverrideEasingType` field to and instance of [`EasingType`](https://github.com/bernie-g/geckolib/blob/main/common/src/main/java/software/bernie/geckolib/animation/EasingType.java).
 Setting the value to `null` will revert back to using the animation json easing definitions.
 
 ##### Custom Easing
