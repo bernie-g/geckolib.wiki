@@ -1,6 +1,6 @@
 Like all vanilla renderers, GeckoLib allows for additional layers of rendering over its normal rendering operations.
 
-This is done through [GeoRenderLayer](https://github.com/bernie-g/geckolib/blob/main/Forge/src/main/java/software/bernie/geckolib/renderer/layer/GeoRenderLayer.java) instances.
+This is done through [GeoRenderLayer](https://github.com/bernie-g/geckolib/blob/main/common/src/main/java/software/bernie/geckolib/renderer/layer/GeoRenderLayer.java) instances.
 
 # Usage
 When instantiating your renderer, you can add a new layer to be called at render time to render additional content.
