@@ -26,7 +26,7 @@ This page will focus on steps #3 and #4
 <details>
 <summary>Quick Summary</summary>
 
-1. implement [`GeoEntity`](https://github.com/bernie-g/geckolib/blob/main/Forge/src/main/java/software/bernie/geckolib/animatable/GeoEntity.java)
+1. implement [`GeoEntity`](https://github.com/bernie-g/geckolib/blob/main/common/src/main/java/software/bernie/geckolib/animatable/GeoEntity.java)
 2. Override `getAnimatableInstanceCache` and `registerControllers`
 3. Instantiate a new `AnimatableInstanceCache` via `GeckoLibUtil.createInstanceCache(this)` at the top of your entity class and return it in `getAnimatableInstanceCache`
 4. Add any controllers you want for animations in `registerControllers`
@@ -35,7 +35,7 @@ This page will focus on steps #3 and #4
 
 There are only a few things needed to set up a GeckoLib entity's class.
 
-The first is to implement [`GeoEntity`](https://github.com/bernie-g/geckolib/blob/main/Forge/src/main/java/software/bernie/geckolib/animatable/GeoEntity.java) on your entity class, and override the two methods your IDE will tell you to override.
+The first is to implement [`GeoEntity`](https://github.com/bernie-g/geckolib/blob/main/common/src/main/java/software/bernie/geckolib/animatable/GeoEntity.java) on your entity class, and override the two methods your IDE will tell you to override.
 This interface is the base of all animatable entities in GeckoLib, and lets the various other features of the mod pick up your entity as an animatable entity.
 
 Next, we'll create an instance of an `AnimatableInstanceCache` for our entity. This stores our animatable instance so that it can be retrieved by the renderer and other outside areas.
