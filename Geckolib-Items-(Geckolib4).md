@@ -26,7 +26,7 @@ This page will focus on steps #3, #4, and #5
 1. Implement [`GeoItem`](https://github.com/bernie-g/geckolib/blob/main/common/src/main/java/software/bernie/geckolib/animatable/GeoItem.java)
 2. Register as a [`synced animatable`](https://github.com/bernie-g/geckolib/blob/main/common/src/main/java/software/bernie/geckolib/animatable/SingletonGeoAnimatable.java#L30)
 3. Override `getAnimatableInstanceCache` and `registerControllers`
-4. Instantiate a new `AnimatableInstanceCache ` via `GeckoLibUtil.createInstanceCache(this)` at the top of your entity class and return it in `getAnimatableInstanceCache`
+4. Instantiate a new `AnimatableInstanceCache ` via `GeckoLibUtil.createInstanceCache(this)` at the top of your item class and return it in `getAnimatableInstanceCache`
 5. Add any controllers you want for animations in `registerControllers`
 5. Reference your renderer
 
