@@ -126,7 +126,7 @@ maven {
 }
 
 dependencies {
-        implementation fg.deobf('software.bernie.geckolib:geckolib-forge-${minecraft_version}:${geckolib_version}')
+        implementation fg.deobf("software.bernie.geckolib:geckolib-forge-${minecraft_version}:${geckolib_version}")
         implementation("com.eliotlash.mclib:mclib:20")
 }
 ```
