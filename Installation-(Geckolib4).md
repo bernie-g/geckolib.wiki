@@ -39,10 +39,10 @@ dependencies {
 }
 ```
 
-Then add the mixins plugin to your project's buildscript repositories (either in the top of your `build.gradle`, or in `settings.gradle` file)
+Then add the mixins plugin to your project's pluginManagement repositories section in your `settings.gradle` file
 
 ```groovy
-buildscript {
+pluginManagement {
         repositories {
                 maven { url = 'https://repo.spongepowered.org/repository/maven-public/' }
         }
