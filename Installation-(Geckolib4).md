@@ -71,7 +71,7 @@ dependencies {
 Don't forget to add the `geckolib_version` property to your gradle.properties:
 
 ```properties
-geckolib_version=4.5
+geckolib_version=4.5.1
 ```
 
 Then refresh gradle and you should be good to go!
