@@ -47,7 +47,7 @@ This has worked _ok_, however it has proved to be somewhat problematic in a few 
 In 4.5, I completely rewrote the mathematical parsing for GeckoLib, heavily optimizing it (most computations are now done in a single pass instead of 10+), and building it for Molang extensibility and developer usage.
 
 From a user perspective, there should be very little difference, however I will still note a few things of interest:
-* `MathBuilder` was renamed to `MolangParser` with the original MolangParser being collapsed down into it
+* `MathBuilder` was renamed to `MathParser` with the original MolangParser being collapsed down into it
 * `IValue` was functionally renamed to `MathValue`
 * All functions are now [memoized](https://en.wikipedia.org/wiki/Memoization) except where the values it contains cannot be memoized (Molang queries, etc)
 
