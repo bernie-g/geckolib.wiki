@@ -134,7 +134,7 @@ dependencies {
 Don't forget to add the `geckolib_version` property to your gradle.properties:
 
 ```properties
-geckolib_version=4.4.4
+geckolib_version=4.4.6
 ```
 
 Then add the mixins plugin to your project's buildscript repositories (either in the top of your `build.gradle`, or in `settings.gradle` file)
