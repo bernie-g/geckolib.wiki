@@ -105,7 +105,7 @@ dependencies {
 Don't forget to add the `geckolib_version` property to your gradle.properties:
 
 ```properties
-geckolib_version=4.4.4
+geckolib_version=4.4.6
 ```
 
 </details>
