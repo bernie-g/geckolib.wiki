@@ -38,6 +38,6 @@ A) <i>You forgot to make your .png.mcmeta file, misnamed it, or you put it in th
 Q) My texture is now animated, but it doesn't line up with the model anymore/looks squished/has gaps in it<br>
 A) <i>Animated textures must have each frame be square in size. This means that if your texture is normally 64x32 pixels, you'll need to expand it to be 64x64 (for each frame in your animation)</i>
 
-Q) I tried making a glowing animated texture, and it doesn't look right
+Q) I tried making a glowing animated texture, and it doesn't look right<br>
 A) <i>Currently, GeckoLib does not support animating textures that also utilise a Glowmask. In the future this may be possible</i>
 
