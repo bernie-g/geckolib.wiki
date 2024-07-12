@@ -54,7 +54,7 @@ Entity renderers are fairly simple. All you need to do is create a renderer clas
     }
 ```
 
-Make sure to pass in the correct [model](models.md) class into the super constructor.
+Make sure to pass in the correct [model](https://github.com/bernie-g/geckolib/wiki/Geo-Models-(Geckolib4)) class into the super constructor.
 
 ### Registering the Renderer
 If you don't register the renderer, your game will crash.
