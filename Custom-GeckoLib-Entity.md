@@ -14,7 +14,7 @@ In order to create an entity with GeckoLib you need to do several things.
 **This wiki almost exclusively uses Mojmap mappings. If you need to figure out the yarn name for a Mojmap class/field/method, check out the [`fabric`](https://github.com/bernie-g/geckolib/tree/main/Fabric) branch of GeckoLib or use the linkie bot in the GeckoLib [discord](https://discord.gg/Bt3p6kA6TK).**
     
 ## Entity Class
-Any GeckoLib object has to extend [`GeoAnimatable`](https://github.com/bernie-g/geckolib/blob/main/Forge/core/src/main/java/software/bernie/geckolib/core/animatable/GeoAnimatable.java). This exposes two methods you need to override:
+Any GeckoLib object has to extend [`GeoAnimatable`](https://github.com/bernie-g/geckolib/blob/main/common/src/main/java/software/bernie/geckolib/animatable/GeoAnimatable.java). This exposes two methods you need to override:
 
 - `getAnimatableInstanceCache()` - All you need to here is return a member field of type `AnimatableInstanceCache`. This needs to be passed in an instance of your entity (usually done by passing in `this`)
 - `registerControllers` - This method is called every time a new instance of your animatable object (in this case your entity) is created. So, you should create your animation controllers, register listeners, and do any initial setup here. Take a look at the example below for a more obvious example.
