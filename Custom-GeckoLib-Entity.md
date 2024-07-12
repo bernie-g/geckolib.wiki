@@ -11,7 +11,7 @@ In order to create an entity with GeckoLib you need to do several things.
 2. Create the Renderer class (extends `GeoEntityRenderer`)
 3. Create the [Model](https://github.com/bernie-g/geckolib/wiki/Geo-Models-(Geckolib4)) class (extends `GeoModel`)
 
-**This wiki almost exclusively uses Mojmap mappings. If you need to figure out the yarn name for a Mojmap class/field/method, check out the [`fabric`](https://github.com/bernie-g/geckolib/tree/main/Fabric) branch of GeckoLib or use the linkie bot in the GeckoLib [discord](https://discord.gg/Bt3p6kA6TK).**
+**This wiki almost exclusively uses Mojmap mappings. If you need to figure out the yarn name for a Mojmap class/field/method, check out the [Mappings Website](https://linkie.shedaniel.dev/mappings)*
     
 ## Entity Class
 Any GeckoLib object has to extend [`GeoAnimatable`](https://github.com/bernie-g/geckolib/blob/main/common/src/main/java/software/bernie/geckolib/animatable/GeoAnimatable.java). This exposes two methods you need to override:
