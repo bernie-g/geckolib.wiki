@@ -20,7 +20,7 @@ This method should return the `ResourceLocation` path to your `.animation.json` 
 ```java
 public class ExampleModel extends GeoModel<ExampleItem> {
 	private final ResourceLocation model = new ResourceLocation(GeckoLib.ModID, "geo/example.geo.json");
-	private final ResourceLocation texture = new ResourceLocation(GeckoLib.ModID, "textures/item/examplepng");
+	private final ResourceLocation texture = new ResourceLocation(GeckoLib.ModID, "textures/item/example.png");
 	private final ResourceLocation animations = new ResourceLocation(GeckoLib.ModID, "animations/example.animation.json");
 
 	@Override
