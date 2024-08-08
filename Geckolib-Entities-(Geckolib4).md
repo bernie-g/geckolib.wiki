@@ -103,3 +103,11 @@ If you're getting a crash that says something like this:
 
 You forgot to register your renderer
 
+## I'm using the DefaultAnimations#genericAttackAnimation controller, but it's not swinging!
+You need to ensure you're either calling `swing`, or using a goal/behaviour that calls `swing` (such as MeleeAttackGoal) to tell your entity to swing its arm
+Additionally, if you're not extending `Monster`, you will need to override `aiStep` in your entity and call `updateSwingTime()` to ensure it's ticking its swing time
+
+## I'm using the DefaultAnimations#genericAttackAnimation controller, but it's only doing part of the animation before stopping!
+If your animation is longer than the default swing time (6 ticks, including transition time), then your attack animation won't play fully before the entity stops swinging.
+To fix this, you need to override `getCurrentSwingDuration()` in your entity and return a more appropriate swing duration in ticks
+
