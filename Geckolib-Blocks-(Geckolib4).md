@@ -68,7 +68,7 @@ Your class is all set up! The only thing left to do is [define your animations](
 ## Example BlockEntity Class
 ```java
 public class ExampleBlockEntity extends BlockEntity implements GeoBlockEntity {
-        protected static final RawAnimation DEPLOY = RawAnimation.begin().thenPlayOnce("misc.deploy").thenLoop("misc.idle");
+        protected static final RawAnimation DEPLOY_ANIM = RawAnimation.begin().thenPlayOnce("misc.deploy").thenLoop("misc.idle");
 
         private final AnimatableInstanceCache cache = GeckoLibUtil.createInstanceCache(this);
 
