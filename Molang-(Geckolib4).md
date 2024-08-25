@@ -18,3 +18,26 @@ You can start to see from here where this is going. When you allow for both quer
 # More info
 You can read more information on Molang [here](https://learn.microsoft.com/en-us/minecraft/creator/reference/content/molangreference/examples/molangconcepts/molangintroduction?view=minecraft-bedrock-stable). Note that GeckoLib's implementation of molang is slightly different to Microsoft's, in that some queries or functions may take slightly different arguments, or some may be added or missing.
 
+# Expressions
+GeckoLib supports most basic logical and mathematical operators, as well as most standard queries and functions, which can be combined in any sensible way.
+See below for supported feature components
+
+## Operators
+| Operator | Function              | Description                                                                          |
+|----------|-----------------------|--------------------------------------------------------------------------------------|
+| +        | Addition              | Adds two values together                                                             |
+| -        | Subtraction           | Subtracts one value from another                                                     |
+| *        | Multiplication        | Multiplies one value by another                                                      |
+| /        | Division              | Divides one value by another                                                         |
+| %        | Modulus               | Returns the modulo (remainder) when dividing one number by another                   |
+| ^        | Exponent              | Raise one value to the power of another                                              |
+| &&       | Logical AND           | Returns 1 if both conditions return a non-zero value, otherwise 0                    |
+| \|\|     | Logical OR            | Returns 1 if either condition returns a non-zero value, otherwise 0                  |
+| !        | Logical NOT           | Returns 1 if the following value returns 0, otherwise 1                              |
+| <        | Less Than             | Returns 1 if the left value is smaller than the right value, otherwise 0             |
+| <=       | Less Than or Equal    | Returns 1 if the left value is smaller than or equal to the right value, otherwise 0 |
+| >        | Greater Than          | Returns 1 if the left value is larger than the right value, otherwise 0              |
+| >=       | Greater Than or Equal | Returns 1 if the left value is larger than or equal to the right value, otherwise 0  |
+| ==       | Equal                 | Returns 1 if the left value is equal to the right value, otherwise 0                 |
+| !=       | Not Equal             | Returns 1 if the left value is not equal to the right value, otherwise 0             |
+| =        | Variable Assignment   | Sets a user-determined variable to the given value, for arbitrary use elsewhere      |
