@@ -85,3 +85,112 @@ Functions are expression components that allow provision of one or more numerica
 | `math.to_deg`           | Radians-to-Degrees              | Converts the input radians value to degrees                                                                                                                            | `input` (radians)                                |
 | `math.to_rad`           | Degrees-to-Radians              | Converts the input degrees value to radians                                                                                                                            | `input` (degrees)                                |
 | `math.trunc`            | Truncate                        | Returns the closest value that is equal to the input value or closer to zero, and is equal to an integer                                                               | `input`                                          |
+
+### Custom Functions
+GeckoLib supports users adding their own functions for use in Molang expressions.
+This is done via [MathParser#registerFunction](https://github.com/bernie-g/geckolib/blob/b88d572eb4cc1b3d45ceb0dd6df83564ae2e55a6/common/src/main/java/software/bernie/geckolib/loading/math/MathParser.java#L99)
+
+Custom functions must be registered in your mod constructor
+
+## Queries
+Queries are expression components that allow for in-code values to be provided to animations dynamically at runtime, allowing for expressions to take advantage of live data
+All expressions below have their values automatically provided by GeckoLib
+
+| Name                                | Query | Description |
+|-------------------------------------|-------|-------------|
+| `query.actor_count`                 |       |             |
+| `query.anim_time`                   |       |             |
+| `query.blocking`                    |       |             |
+| `query.block_state`                 |       |             |
+| `query.body_x_rotation`             |       |             |
+| `query.body_y_rotation`             |       |             |
+| `query.can_climb`                   |       |             |
+| `query.can_fly`                     |       |             |
+| `query.can_swim`                    |       |             |
+| `query.can_walk`                    |       |             |
+| `query.cardinal_facing`             |       |             |
+| `query.cardinal_facing_2d`          |       |             |
+| `query.cardinal_player_facing`      |       |             |
+| `query.day`                         |       |             |
+| `query.death_ticks`                 |       |             |
+| `query.distance_from_camera`        |       |             |
+| `query.equipment_count`             |       |             |
+| `query.frame_alpha`                 |       |             |
+| `query.get_actor_info_id`           |       |             |
+| `query.ground_speed`                |       |             |
+| `query.has_cape`                    |       |             |
+| `query.has_collision`               |       |             |
+| `query.has_gravity`                 |       |             |
+| `query.has_head_gear`               |       |             |
+| `query.has_owner`                   |       |             |
+| `query.has_player_rider`            |       |             |
+| `query.has_rider`                   |       |             |
+| `query.head_x_rotation`             |       |             |
+| `query.head_y_rotation`             |       |             |
+| `query.health`                      |       |             |
+| `query.hurt_time`                   |       |             |
+| `query.invulnerable_ticks`          |       |             |
+| `query.is_alive`                    |       |             |
+| `query.is_angry`                    |       |             |
+| `query.is_baby`                     |       |             |
+| `query.is_breathing`                |       |             |
+| `query.is_enchanted`                |       |             |
+| `query.is_fire_immune`              |       |             |
+| `query.is_first_person`             |       |             |
+| `query.is_invisible`                |       |             |
+| `query.is_in_contact_with_water`    |       |             |
+| `query.is_in_lava`                  |       |             |
+| `query.is_in_water`                 |       |             |
+| `query.is_in_water_or_rain`         |       |             |
+| `query.is_leashed`                  |       |             |
+| `query.is_moving`                   |       |             |
+| `query.is_on_fire`                  |       |             |
+| `query.is_on_ground`                |       |             |
+| `query.is_powered`                  |       |             |
+| `query.is_riding`                   |       |             |
+| `query.is_saddled`                  |       |             |
+| `query.is_silent`                   |       |             |
+| `query.is_sleeping`                 |       |             |
+| `query.is_sneaking`                 |       |             |
+| `query.is_sprinting`                |       |             |
+| `query.is_stackable`                |       |             |
+| `query.is_swimming`                 |       |             |
+| `query.is_using_item`               |       |             |
+| `query.is_wall_climbing`            |       |             |
+| `query.item_max_use_duration`       |       |             |
+| `query.life_time`                   |       |             |
+| `query.main_hand_item_max_duration` |       |             |
+| `query.main_hand_item_use_duration` |       |             |
+| `query.max_durability`              |       |             |
+| `query.max_health`                  |       |             |
+| `query.moon_brightness`             |       |             |
+| `query.moon_phase`                  |       |             |
+| `query.movement_direction`          |       |             |
+| `query.player_level`                |       |             |
+| `query.remaining_durability`        |       |             |
+| `query.rider_body_x_rotation`       |       |             |
+| `query.rider_body_y_rotation`       |       |             |
+| `query.rider_head_x_rotation`       |       |             |
+| `query.rider_head_y_rotation`       |       |             |
+| `query.scale`                       |       |             |
+| `query.sleep_rotation`              |       |             |
+| `query.time_of_day`                 |       |             |
+| `query.time_stamp`                  |       |             |
+| `query.vertical_speed`              |       |             |
+| `query.yaw_speed`                   |       |             |
+
+### Custom Queries
+GeckoLib supports users adding their own queries for use in Molang expressions.
+Normally, GeckoLib will auto-generate your variable if it is encountered in an expression, but it's recommended that you explicitly register your query regardless.
+
+This is done via [MathParser#registerVariable](https://github.com/bernie-g/geckolib/blob/b88d572eb4cc1b3d45ceb0dd6df83564ae2e55a6/common/src/main/java/software/bernie/geckolib/loading/math/MathParser.java#L126)
+
+Custom queries must be registered in your mod constructor
+
+Once you have registered your query, you must provide its value during runtime, via overriding [GeoModel#applyMolangQueries](https://github.com/bernie-g/geckolib/blob/b88d572eb4cc1b3d45ceb0dd6df83564ae2e55a6/common/src/main/java/software/bernie/geckolib/model/GeoModel.java#L209)
+in the relevant model, and setting the value via [MathParser#setVariable](https://github.com/bernie-g/geckolib/blob/b88d572eb4cc1b3d45ceb0dd6df83564ae2e55a6/common/src/main/java/software/bernie/geckolib/loading/math/MathParser.java#L143)
+
+## Compound Expressions
+
+## Variables
+
