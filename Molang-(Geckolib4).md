@@ -101,88 +101,88 @@ Custom functions must be registered in your mod constructor
 Queries are expression components that allow for in-code values to be provided to animations dynamically at runtime, allowing for expressions to take advantage of live data
 All expressions below have their values automatically provided by GeckoLib
 
-| Name                                | Query          | Description                                                       | Applies To |
-|-------------------------------------|----------------|-------------------------------------------------------------------|------------|
-| `query.actor_count`                 | Actor Count    | Number of rendered entities in the last render pass               |            |
-| `query.anim_time`                   | Animation Time | Time (in seconds) that the current animation has been running for |            |
-| `query.blocking`                    | Blocking       | Returns 1 if the entity is blocking, otherwise 0                  |            |
-| `query.block_state`                 |                |                                                                   |            |
-| `query.body_x_rotation`             |                |                                                                   |            |
-| `query.body_y_rotation`             |                |                                                                   |            |
-| `query.can_climb`                   |                |                                                                   |            |
-| `query.can_fly`                     |                |                                                                   |            |
-| `query.can_swim`                    |                |                                                                   |            |
-| `query.can_walk`                    |                |                                                                   |            |
-| `query.cardinal_facing`             |                |                                                                   |            |
-| `query.cardinal_facing_2d`          |                |                                                                   |            |
-| `query.cardinal_player_facing`      |                |                                                                   |            |
-| `query.day`                         |                |                                                                   |            |
-| `query.death_ticks`                 |                |                                                                   |            |
-| `query.distance_from_camera`        |                |                                                                   |            |
-| `query.equipment_count`             |                |                                                                   |            |
-| `query.frame_alpha`                 |                |                                                                   |            |
-| `query.get_actor_info_id`           |                |                                                                   |            |
-| `query.ground_speed`                |                |                                                                   |            |
-| `query.has_cape`                    |                |                                                                   |            |
-| `query.has_collision`               |                |                                                                   |            |
-| `query.has_gravity`                 |                |                                                                   |            |
-| `query.has_head_gear`               |                |                                                                   |            |
-| `query.has_owner`                   |                |                                                                   |            |
-| `query.has_player_rider`            |                |                                                                   |            |
-| `query.has_rider`                   |                |                                                                   |            |
-| `query.head_x_rotation`             |                |                                                                   |            |
-| `query.head_y_rotation`             |                |                                                                   |            |
-| `query.health`                      |                |                                                                   |            |
-| `query.hurt_time`                   |                |                                                                   |            |
-| `query.invulnerable_ticks`          |                |                                                                   |            |
-| `query.is_alive`                    |                |                                                                   |            |
-| `query.is_angry`                    |                |                                                                   |            |
-| `query.is_baby`                     |                |                                                                   |            |
-| `query.is_breathing`                |                |                                                                   |            |
-| `query.is_enchanted`                |                |                                                                   |            |
-| `query.is_fire_immune`              |                |                                                                   |            |
-| `query.is_first_person`             |                |                                                                   |            |
-| `query.is_invisible`                |                |                                                                   |            |
-| `query.is_in_contact_with_water`    |                |                                                                   |            |
-| `query.is_in_lava`                  |                |                                                                   |            |
-| `query.is_in_water`                 |                |                                                                   |            |
-| `query.is_in_water_or_rain`         |                |                                                                   |            |
-| `query.is_leashed`                  |                |                                                                   |            |
-| `query.is_moving`                   |                |                                                                   |            |
-| `query.is_on_fire`                  |                |                                                                   |            |
-| `query.is_on_ground`                |                |                                                                   |            |
-| `query.is_powered`                  |                |                                                                   |            |
-| `query.is_riding`                   |                |                                                                   |            |
-| `query.is_saddled`                  |                |                                                                   |            |
-| `query.is_silent`                   |                |                                                                   |            |
-| `query.is_sleeping`                 |                |                                                                   |            |
-| `query.is_sneaking`                 |                |                                                                   |            |
-| `query.is_sprinting`                |                |                                                                   |            |
-| `query.is_stackable`                |                |                                                                   |            |
-| `query.is_swimming`                 |                |                                                                   |            |
-| `query.is_using_item`               |                |                                                                   |            |
-| `query.is_wall_climbing`            |                |                                                                   |            |
-| `query.item_max_use_duration`       |                |                                                                   |            |
-| `query.life_time`                   |                |                                                                   |            |
-| `query.main_hand_item_max_duration` |                |                                                                   |            |
-| `query.main_hand_item_use_duration` |                |                                                                   |            |
-| `query.max_durability`              |                |                                                                   |            |
-| `query.max_health`                  |                |                                                                   |            |
-| `query.moon_brightness`             |                |                                                                   |            |
-| `query.moon_phase`                  |                |                                                                   |            |
-| `query.movement_direction`          |                |                                                                   |            |
-| `query.player_level`                |                |                                                                   |            |
-| `query.remaining_durability`        |                |                                                                   |            |
-| `query.rider_body_x_rotation`       |                |                                                                   |            |
-| `query.rider_body_y_rotation`       |                |                                                                   |            |
-| `query.rider_head_x_rotation`       |                |                                                                   |            |
-| `query.rider_head_y_rotation`       |                |                                                                   |            |
-| `query.scale`                       |                |                                                                   |            |
-| `query.sleep_rotation`              |                |                                                                   |            |
-| `query.time_of_day`                 |                |                                                                   |            |
-| `query.time_stamp`                  |                |                                                                   |            |
-| `query.vertical_speed`              |                |                                                                   |            |
-| `query.yaw_speed`                   |                |                                                                   |            |
+| Name                                | Query            | Description                                                                      | Applies To        |
+|-------------------------------------|------------------|----------------------------------------------------------------------------------|-------------------|
+| `query.actor_count`                 | Actor Count      | Number of rendered entities in the last render pass                              | Global            |
+| `query.anim_time`                   | Animation Time   | Time (in seconds) that the current animation has been running for                | Any animatable    |
+| `query.blocking`                    | Blocking         | Returns 1 if the entity is blocking, otherwise 0                                 |                   |
+| `query.block_state`                 | Blockstate Index | The index of the current blockstate variant                                      | BlockEntity       |
+| `query.body_x_rotation`             |                  |                                                                                  |                   |
+| `query.body_y_rotation`             |                  |                                                                                  |                   |
+| `query.can_climb`                   |                  |                                                                                  |                   |
+| `query.can_fly`                     |                  |                                                                                  |                   |
+| `query.can_swim`                    |                  |                                                                                  |                   |
+| `query.can_walk`                    |                  |                                                                                  |                   |
+| `query.cardinal_facing`             |                  |                                                                                  |                   |
+| `query.cardinal_facing_2d`          |                  |                                                                                  |                   |
+| `query.cardinal_player_facing`      |                  |                                                                                  | The client player |
+| `query.day`                         |                  |                                                                                  | Global            |
+| `query.death_ticks`                 |                  |                                                                                  |                   |
+| `query.distance_from_camera`        |                  |                                                                                  |                   |
+| `query.equipment_count`             |                  |                                                                                  |                   |
+| `query.frame_alpha`                 | Partial Tick     | Returns the fraction of a tick that has passed since the last tick (partialtick) | Any animatable    |
+| `query.get_actor_info_id`           |                  |                                                                                  |                   |
+| `query.ground_speed`                |                  |                                                                                  |                   |
+| `query.has_cape`                    |                  |                                                                                  | The client player |
+| `query.has_collision`               |                  |                                                                                  |                   |
+| `query.has_gravity`                 |                  |                                                                                  |                   |
+| `query.has_head_gear`               |                  |                                                                                  |                   |
+| `query.has_owner`                   |                  |                                                                                  |                   |
+| `query.has_player_rider`            |                  |                                                                                  |                   |
+| `query.has_rider`                   |                  |                                                                                  |                   |
+| `query.head_x_rotation`             |                  |                                                                                  |                   |
+| `query.head_y_rotation`             |                  |                                                                                  |                   |
+| `query.health`                      |                  |                                                                                  |                   |
+| `query.hurt_time`                   |                  |                                                                                  |                   |
+| `query.invulnerable_ticks`          |                  |                                                                                  |                   |
+| `query.is_alive`                    |                  |                                                                                  |                   |
+| `query.is_angry`                    |                  |                                                                                  |                   |
+| `query.is_baby`                     |                  |                                                                                  |                   |
+| `query.is_breathing`                |                  |                                                                                  |                   |
+| `query.is_enchanted`                |                  |                                                                                  |                   |
+| `query.is_fire_immune`              |                  |                                                                                  |                   |
+| `query.is_first_person`             |                  |                                                                                  | The client player |
+| `query.is_invisible`                |                  |                                                                                  |                   |
+| `query.is_in_contact_with_water`    |                  |                                                                                  |                   |
+| `query.is_in_lava`                  |                  |                                                                                  |                   |
+| `query.is_in_water`                 |                  |                                                                                  |                   |
+| `query.is_in_water_or_rain`         |                  |                                                                                  |                   |
+| `query.is_leashed`                  |                  |                                                                                  |                   |
+| `query.is_moving`                   |                  |                                                                                  |                   |
+| `query.is_on_fire`                  |                  |                                                                                  |                   |
+| `query.is_on_ground`                |                  |                                                                                  |                   |
+| `query.is_powered`                  |                  |                                                                                  |                   |
+| `query.is_riding`                   |                  |                                                                                  |                   |
+| `query.is_saddled`                  |                  |                                                                                  |                   |
+| `query.is_silent`                   |                  |                                                                                  |                   |
+| `query.is_sleeping`                 |                  |                                                                                  |                   |
+| `query.is_sneaking`                 |                  |                                                                                  |                   |
+| `query.is_sprinting`                |                  |                                                                                  |                   |
+| `query.is_stackable`                |                  |                                                                                  |                   |
+| `query.is_swimming`                 |                  |                                                                                  |                   |
+| `query.is_using_item`               |                  |                                                                                  |                   |
+| `query.is_wall_climbing`            |                  |                                                                                  |                   |
+| `query.item_max_use_duration`       |                  |                                                                                  |                   |
+| `query.life_time`                   |                  |                                                                                  | Any animatable    |
+| `query.main_hand_item_max_duration` |                  |                                                                                  |                   |
+| `query.main_hand_item_use_duration` |                  |                                                                                  |                   |
+| `query.max_durability`              |                  |                                                                                  |                   |
+| `query.max_health`                  |                  |                                                                                  |                   |
+| `query.moon_brightness`             |                  |                                                                                  | Global            |
+| `query.moon_phase`                  |                  |                                                                                  | Global            |
+| `query.movement_direction`          |                  |                                                                                  |                   |
+| `query.player_level`                |                  |                                                                                  | The client player |
+| `query.remaining_durability`        |                  |                                                                                  |                   |
+| `query.rider_body_x_rotation`       |                  |                                                                                  |                   |
+| `query.rider_body_y_rotation`       |                  |                                                                                  |                   |
+| `query.rider_head_x_rotation`       |                  |                                                                                  |                   |
+| `query.rider_head_y_rotation`       |                  |                                                                                  |                   |
+| `query.scale`                       |                  |                                                                                  |                   |
+| `query.sleep_rotation`              |                  |                                                                                  |                   |
+| `query.time_of_day`                 |                  |                                                                                  | Global            |
+| `query.time_stamp`                  |                  |                                                                                  | Global            |
+| `query.vertical_speed`              |                  |                                                                                  |                   |
+| `query.yaw_speed`                   |                  |                                                                                  |                   |
 
 ### Custom Queries
 GeckoLib supports users adding their own queries for use in Molang expressions.
