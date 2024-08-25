@@ -18,6 +18,10 @@ You can start to see from here where this is going. When you allow for both quer
 # More info
 You can read more information on Molang [here](https://learn.microsoft.com/en-us/minecraft/creator/reference/content/molangreference/examples/molangconcepts/molangintroduction?view=minecraft-bedrock-stable). Note that GeckoLib's implementation of molang is slightly different to Microsoft's, in that some queries or functions may take slightly different arguments, or some may be added or missing.
 
+# Table of Contents
+- [Operators](https://github.com/bernie-g/geckolib/wiki/Molang-(Geckolib4)#operators)
+- [Functions](https://github.com/bernie-g/geckolib/wiki/Molang-(Geckolib4)#functions)
+
 # Expressions
 GeckoLib supports most basic logical and mathematical operators, as well as most standard queries and functions, which can be combined in any sensible way.
 See below for supported feature components in GeckoLib
