@@ -34,27 +34,27 @@ See below for supported feature components in GeckoLib
 ## Operators
 Operators are expression symbols that represent an action to take in the expression
 
-| Operator | Function                      | Description                                                                                                                                                           |
-|----------|-------------------------------|-----------------------------------------------------------------------------------------------------------------------------------------------------------------------|
-| `+`        | Addition                      | Adds two values together                                                                                                                                              |
-| `-`        | Subtraction                   | Subtracts one value from another                                                                                                                                      |
-| `*`        | Multiplication                | Multiplies one value by another                                                                                                                                       |
-| `/`        | Division                      | Divides one value by another                                                                                                                                          |
-| `%`        | Modulus                       | Returns the modulo (remainder) when dividing one number by another                                                                                                    |
-| `^`        | Exponent                      | Raise one value to the power of another                                                                                                                               |
-| `&&`       | Logical AND                   | Returns 1 if both conditions return a non-zero value, otherwise 0                                                                                                     |
-| `\|\|`     | Logical OR                    | Returns 1 if either condition returns a non-zero value, otherwise 0                                                                                                   |
-| `!`        | Logical NOT                   | Returns 1 if the following value returns 0, otherwise 1                                                                                                               |
-| `<`        | Less Than                     | Returns 1 if the left value is smaller than the right value, otherwise 0                                                                                              |
-| `<=`       | Less Than or Equal            | Returns 1 if the left value is smaller than or equal to the right value, otherwise 0                                                                                  |
-| `>`        | Greater Than                  | Returns 1 if the left value is larger than the right value, otherwise 0                                                                                               |
-| `>=`       | Greater Than or Equal         | Returns 1 if the left value is larger than or equal to the right value, otherwise 0                                                                                   |
-| `==`       | Equal                         | Returns 1 if the left value is equal to the right value, otherwise 0                                                                                                  |
-| `!=`       | Not Equal                     | Returns 1 if the left value is not equal to the right value, otherwise 0                                                                                              |
-| `=`        | Variable Assignment           | Sets a user-determined variable to the given value, for arbitrary use elsewhere                                                                                       |
-| `? :`      | Ternary                       | Evaluates the left expression. If a non-zero value given, return the middle expression, otherwise return the right expression                                         |
-| `()`       | Brackets                      | Evaluates the expression inside the brackets before exposing it to outside expression conditions                                                                      |
-| `;`        | Compound Expression Separator | Delimiter to split your expression into multiple expressions that run in order before returning the final expression's value. Typically used for variable assignments |
+| Operator  | Function                      | Description                                                                                                                                                           |
+|-----------|-------------------------------|-----------------------------------------------------------------------------------------------------------------------------------------------------------------------|
+| `+`       | Addition                      | Adds two values together                                                                                                                                              |
+| `-`       | Subtraction                   | Subtracts one value from another                                                                                                                                      |
+| `*`       | Multiplication                | Multiplies one value by another                                                                                                                                       |
+| `/`       | Division                      | Divides one value by another                                                                                                                                          |
+| `%`       | Modulus                       | Returns the modulo (remainder) when dividing one number by another                                                                                                    |
+| `^`       | Exponent                      | Raise one value to the power of another                                                                                                                               |
+| `&&`      | Logical AND                   | Returns 1 if both conditions return a non-zero value, otherwise 0                                                                                                     |
+| `\|\|`    | Logical OR                    | Returns 1 if either condition returns a non-zero value, otherwise 0                                                                                                   |
+| `!`       | Logical NOT                   | Returns 1 if the following value returns 0, otherwise 1                                                                                                               |
+| `<`       | Less Than                     | Returns 1 if the left value is smaller than the right value, otherwise 0                                                                                              |
+| `<=`      | Less Than or Equal            | Returns 1 if the left value is smaller than or equal to the right value, otherwise 0                                                                                  |
+| `>`       | Greater Than                  | Returns 1 if the left value is larger than the right value, otherwise 0                                                                                               |
+| `>=`      | Greater Than or Equal         | Returns 1 if the left value is larger than or equal to the right value, otherwise 0                                                                                   |
+| `==`      | Equal                         | Returns 1 if the left value is equal to the right value, otherwise 0                                                                                                  |
+| `!=`      | Not Equal                     | Returns 1 if the left value is not equal to the right value, otherwise 0                                                                                              |
+| `=`       | Variable Assignment           | Sets a user-determined variable to the given value, for arbitrary use elsewhere                                                                                       |
+| `? :`     | Ternary                       | Evaluates the left expression. If a non-zero value given, return the middle expression, otherwise return the right expression                                         |
+| `()`      | Brackets                      | Evaluates the expression inside the brackets before exposing it to outside expression conditions                                                                      |
+| `;`       | Compound Expression Separator | Delimiter to split your expression into multiple expressions that run in order before returning the final expression's value. Typically used for variable assignments |
 
 ## Functions
 Functions are expression components that allow provision of one or more numerical parameters, to generate a resultant value
@@ -99,90 +99,92 @@ Custom functions must be registered in your mod constructor
 
 ## Queries
 Queries are expression components that allow for in-code values to be provided to animations dynamically at runtime, allowing for expressions to take advantage of live data
+Note that some queries only apply to certain animatable types, and attempting to use them on an incompatible animatable will return 0 and error in the log.
+
 All expressions below have their values automatically provided by GeckoLib
 
-| Name                                | Query            | Description                                                                      | Applies To        |
-|-------------------------------------|------------------|----------------------------------------------------------------------------------|-------------------|
-| `query.actor_count`                 | Actor Count      | Number of rendered entities in the last render pass                              | Global            |
-| `query.anim_time`                   | Animation Time   | Time (in seconds) that the current animation has been running for                | Any animatable    |
-| `query.blocking`                    | Blocking         | Returns 1 if the entity is blocking, otherwise 0                                 |                   |
-| `query.block_state`                 | Blockstate Index | The index of the current blockstate variant                                      | BlockEntity       |
-| `query.body_x_rotation`             |                  |                                                                                  |                   |
-| `query.body_y_rotation`             |                  |                                                                                  |                   |
-| `query.can_climb`                   |                  |                                                                                  |                   |
-| `query.can_fly`                     |                  |                                                                                  |                   |
-| `query.can_swim`                    |                  |                                                                                  |                   |
-| `query.can_walk`                    |                  |                                                                                  |                   |
-| `query.cardinal_facing`             |                  |                                                                                  |                   |
-| `query.cardinal_facing_2d`          |                  |                                                                                  |                   |
-| `query.cardinal_player_facing`      |                  |                                                                                  | The client player |
-| `query.day`                         |                  |                                                                                  | Global            |
-| `query.death_ticks`                 |                  |                                                                                  |                   |
-| `query.distance_from_camera`        |                  |                                                                                  |                   |
-| `query.equipment_count`             |                  |                                                                                  |                   |
-| `query.frame_alpha`                 | Partial Tick     | Returns the fraction of a tick that has passed since the last tick (partialtick) | Any animatable    |
-| `query.get_actor_info_id`           |                  |                                                                                  |                   |
-| `query.ground_speed`                |                  |                                                                                  |                   |
-| `query.has_cape`                    |                  |                                                                                  | The client player |
-| `query.has_collision`               |                  |                                                                                  |                   |
-| `query.has_gravity`                 |                  |                                                                                  |                   |
-| `query.has_head_gear`               |                  |                                                                                  |                   |
-| `query.has_owner`                   |                  |                                                                                  |                   |
-| `query.has_player_rider`            |                  |                                                                                  |                   |
-| `query.has_rider`                   |                  |                                                                                  |                   |
-| `query.head_x_rotation`             |                  |                                                                                  |                   |
-| `query.head_y_rotation`             |                  |                                                                                  |                   |
-| `query.health`                      |                  |                                                                                  |                   |
-| `query.hurt_time`                   |                  |                                                                                  |                   |
-| `query.invulnerable_ticks`          |                  |                                                                                  |                   |
-| `query.is_alive`                    |                  |                                                                                  |                   |
-| `query.is_angry`                    |                  |                                                                                  |                   |
-| `query.is_baby`                     |                  |                                                                                  |                   |
-| `query.is_breathing`                |                  |                                                                                  |                   |
-| `query.is_enchanted`                |                  |                                                                                  |                   |
-| `query.is_fire_immune`              |                  |                                                                                  |                   |
-| `query.is_first_person`             |                  |                                                                                  | The client player |
-| `query.is_invisible`                |                  |                                                                                  |                   |
-| `query.is_in_contact_with_water`    |                  |                                                                                  |                   |
-| `query.is_in_lava`                  |                  |                                                                                  |                   |
-| `query.is_in_water`                 |                  |                                                                                  |                   |
-| `query.is_in_water_or_rain`         |                  |                                                                                  |                   |
-| `query.is_leashed`                  |                  |                                                                                  |                   |
-| `query.is_moving`                   |                  |                                                                                  |                   |
-| `query.is_on_fire`                  |                  |                                                                                  |                   |
-| `query.is_on_ground`                |                  |                                                                                  |                   |
-| `query.is_powered`                  |                  |                                                                                  |                   |
-| `query.is_riding`                   |                  |                                                                                  |                   |
-| `query.is_saddled`                  |                  |                                                                                  |                   |
-| `query.is_silent`                   |                  |                                                                                  |                   |
-| `query.is_sleeping`                 |                  |                                                                                  |                   |
-| `query.is_sneaking`                 |                  |                                                                                  |                   |
-| `query.is_sprinting`                |                  |                                                                                  |                   |
-| `query.is_stackable`                |                  |                                                                                  |                   |
-| `query.is_swimming`                 |                  |                                                                                  |                   |
-| `query.is_using_item`               |                  |                                                                                  |                   |
-| `query.is_wall_climbing`            |                  |                                                                                  |                   |
-| `query.item_max_use_duration`       |                  |                                                                                  |                   |
-| `query.life_time`                   |                  |                                                                                  | Any animatable    |
-| `query.main_hand_item_max_duration` |                  |                                                                                  |                   |
-| `query.main_hand_item_use_duration` |                  |                                                                                  |                   |
-| `query.max_durability`              |                  |                                                                                  |                   |
-| `query.max_health`                  |                  |                                                                                  |                   |
-| `query.moon_brightness`             |                  |                                                                                  | Global            |
-| `query.moon_phase`                  |                  |                                                                                  | Global            |
-| `query.movement_direction`          |                  |                                                                                  |                   |
-| `query.player_level`                |                  |                                                                                  | The client player |
-| `query.remaining_durability`        |                  |                                                                                  |                   |
-| `query.rider_body_x_rotation`       |                  |                                                                                  |                   |
-| `query.rider_body_y_rotation`       |                  |                                                                                  |                   |
-| `query.rider_head_x_rotation`       |                  |                                                                                  |                   |
-| `query.rider_head_y_rotation`       |                  |                                                                                  |                   |
-| `query.scale`                       |                  |                                                                                  |                   |
-| `query.sleep_rotation`              |                  |                                                                                  |                   |
-| `query.time_of_day`                 |                  |                                                                                  | Global            |
-| `query.time_stamp`                  |                  |                                                                                  | Global            |
-| `query.vertical_speed`              |                  |                                                                                  |                   |
-| `query.yaw_speed`                   |                  |                                                                                  |                   |
+| Name                                | Query                | Description                                                                                                                     | Applies To     |
+|-------------------------------------|----------------------|---------------------------------------------------------------------------------------------------------------------------------|----------------|
+| `query.actor_count`                 | Actor Count          | Number of rendered entities in the last render pass                                                                             | Global         |
+| `query.anim_time`                   | Animation Time       | Time (in seconds) that the current animation has been running for                                                               | Any animatable |
+| `query.blocking`                    | Blocking             | Returns 1 if the entity is blocking, otherwise 0                                                                                |                |
+| `query.block_state`                 | Blockstate Index     | The index of the current blockstate variant                                                                                     | BlockEntity    |
+| `query.body_x_rotation`             |                      |                                                                                                                                 |                |
+| `query.body_y_rotation`             |                      |                                                                                                                                 |                |
+| `query.can_climb`                   | Can Climb            | Returns 1 if the entity doesn't have its AI disabled and uses WallClimberNavigation, otherwise 0                                | Mob            |
+| `query.can_fly`                     | Can Fly              | Returns 1 if the entity doesn't have its AI disabled and uses FlyingPathNavigation, otherwise 0                                 | Mob            |
+| `query.can_swim`                    | Can Swim             | Returns 1 if the entity doesn't have its AI disabled and uses WaterBoundPathNavigation or AmphibiousPathNavigation, otherwise 0 | Mob            |
+| `query.can_walk`                    | Can Walk             | Returns 1 if the entity doesn't have its AI disabled and uses GroundPathNavigation or AmphibiousPathNavigation, otherwise 0     | Mob            |
+| `query.cardinal_facing`             |                      |                                                                                                                                 |                |
+| `query.cardinal_facing_2d`          |                      |                                                                                                                                 |                |
+| `query.cardinal_player_facing`      |                      |                                                                                                                                 | Global         |
+| `query.day`                         |                      |                                                                                                                                 | Global         |
+| `query.death_ticks`                 |                      |                                                                                                                                 |                |
+| `query.distance_from_camera`        |                      |                                                                                                                                 |                |
+| `query.equipment_count`             |                      |                                                                                                                                 |                |
+| `query.frame_alpha`                 | Partial Tick         | Returns the fraction of a tick that has passed since the last tick (partialtick)                                                | Any animatable |
+| `query.get_actor_info_id`           |                      |                                                                                                                                 |                |
+| `query.ground_speed`                |                      |                                                                                                                                 |                |
+| `query.has_cape`                    |                      |                                                                                                                                 | Global         |
+| `query.has_collision`               |                      |                                                                                                                                 |                |
+| `query.has_gravity`                 |                      |                                                                                                                                 |                |
+| `query.has_head_gear`               |                      |                                                                                                                                 |                |
+| `query.has_owner`                   |                      |                                                                                                                                 |                |
+| `query.has_player_rider`            |                      |                                                                                                                                 |                |
+| `query.has_rider`                   |                      |                                                                                                                                 |                |
+| `query.head_x_rotation`             |                      |                                                                                                                                 |                |
+| `query.head_y_rotation`             |                      |                                                                                                                                 |                |
+| `query.health`                      |                      |                                                                                                                                 |                |
+| `query.hurt_time`                   |                      |                                                                                                                                 |                |
+| `query.invulnerable_ticks`          |                      |                                                                                                                                 |                |
+| `query.is_alive`                    |                      |                                                                                                                                 |                |
+| `query.is_angry`                    |                      |                                                                                                                                 |                |
+| `query.is_baby`                     |                      |                                                                                                                                 |                |
+| `query.is_breathing`                |                      |                                                                                                                                 |                |
+| `query.is_enchanted`                | Is Enchanted         | Returns 1 if the itemstack has any enchantments, otherwise 0                                                                    | Item           |
+| `query.is_fire_immune`              |                      |                                                                                                                                 |                |
+| `query.is_first_person`             |                      |                                                                                                                                 | Global         |
+| `query.is_invisible`                |                      |                                                                                                                                 |                |
+| `query.is_in_contact_with_water`    |                      |                                                                                                                                 |                |
+| `query.is_in_lava`                  |                      |                                                                                                                                 |                |
+| `query.is_in_water`                 |                      |                                                                                                                                 |                |
+| `query.is_in_water_or_rain`         |                      |                                                                                                                                 |                |
+| `query.is_leashed`                  |                      |                                                                                                                                 |                |
+| `query.is_moving`                   |                      |                                                                                                                                 |                |
+| `query.is_on_fire`                  |                      |                                                                                                                                 |                |
+| `query.is_on_ground`                |                      |                                                                                                                                 |                |
+| `query.is_powered`                  |                      |                                                                                                                                 |                |
+| `query.is_riding`                   |                      |                                                                                                                                 |                |
+| `query.is_saddled`                  |                      |                                                                                                                                 |                |
+| `query.is_silent`                   |                      |                                                                                                                                 |                |
+| `query.is_sleeping`                 |                      |                                                                                                                                 |                |
+| `query.is_sneaking`                 |                      |                                                                                                                                 |                |
+| `query.is_sprinting`                |                      |                                                                                                                                 |                |
+| `query.is_stackable`                | Is Stackable         | Returns 1 if the itemstack is stackable, otherwise 0                                                                            | Item           |
+| `query.is_swimming`                 |                      |                                                                                                                                 |                |
+| `query.is_using_item`               |                      |                                                                                                                                 |                |
+| `query.is_wall_climbing`            |                      |                                                                                                                                 |                |
+| `query.item_max_use_duration`       | Max Use Duration     | Returns the number of ticks the item can be used for at a maximum                                                               | Item           |
+| `query.life_time`                   |                      |                                                                                                                                 | Any animatable |
+| `query.main_hand_item_max_duration` |                      |                                                                                                                                 |                |
+| `query.main_hand_item_use_duration` |                      |                                                                                                                                 |                |
+| `query.max_durability`              | Max Durability       | Returns the maximum durability of the itemstack                                                                                 | Item           |
+| `query.max_health`                  |                      |                                                                                                                                 |                |
+| `query.moon_brightness`             |                      |                                                                                                                                 | Global         |
+| `query.moon_phase`                  |                      |                                                                                                                                 | Global         |
+| `query.movement_direction`          |                      |                                                                                                                                 |                |
+| `query.player_level`                |                      |                                                                                                                                 | Global         |
+| `query.remaining_durability`        | Remaining Durability | Returns the amount of durability remaining before breaking, or 1 if the item isn't breakable                                    | Item           |
+| `query.rider_body_x_rotation`       |                      |                                                                                                                                 |                |
+| `query.rider_body_y_rotation`       |                      |                                                                                                                                 |                |
+| `query.rider_head_x_rotation`       |                      |                                                                                                                                 |                |
+| `query.rider_head_y_rotation`       |                      |                                                                                                                                 |                |
+| `query.scale`                       |                      |                                                                                                                                 |                |
+| `query.sleep_rotation`              |                      |                                                                                                                                 |                |
+| `query.time_of_day`                 |                      |                                                                                                                                 | Global         |
+| `query.time_stamp`                  |                      |                                                                                                                                 | Global         |
+| `query.vertical_speed`              |                      |                                                                                                                                 |                |
+| `query.yaw_speed`                   |                      |                                                                                                                                 |                |
 
 ### Custom Queries
 GeckoLib supports users adding their own queries for use in Molang expressions.
