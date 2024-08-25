@@ -21,6 +21,11 @@ You can read more information on Molang [here](https://learn.microsoft.com/en-us
 # Table of Contents
 - [Operators](https://github.com/bernie-g/geckolib/wiki/Molang-(Geckolib4)#operators)
 - [Functions](https://github.com/bernie-g/geckolib/wiki/Molang-(Geckolib4)#functions)
+  - [Custom Functions](https://github.com/bernie-g/geckolib/wiki/Molang-(Geckolib4)#custom-functions)
+- [Queries](https://github.com/bernie-g/geckolib/wiki/Molang-(Geckolib4)#queries)
+  - [Custom Queries](https://github.com/bernie-g/geckolib/wiki/Molang-(Geckolib4)#custom-queries)
+- [Compound Expressions](https://github.com/bernie-g/geckolib/wiki/Molang-(Geckolib4)#compound-expressions)
+- [Variables](https://github.com/bernie-g/geckolib/wiki/Molang-(Geckolib4)#compound-expressions)
 
 # Expressions
 GeckoLib supports most basic logical and mathematical operators, as well as most standard queries and functions, which can be combined in any sensible way.
