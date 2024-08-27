@@ -71,7 +71,7 @@ dependencies {
 Don't forget to add the `geckolib_version` property to your gradle.properties:
 
 ```properties
-geckolib_version=4.5.6
+geckolib_version=??? Replace this with the current latest version of GeckoLib from Curseforge for your Minecraft version
 ```
 
 Then refresh gradle and you should be good to go!
@@ -105,7 +105,7 @@ dependencies {
 Don't forget to add the `geckolib_version` property to your gradle.properties:
 
 ```properties
-geckolib_version=4.4.6
+geckolib_version=??? Replace this with the current latest version of GeckoLib from Curseforge for your Minecraft version
 ```
 
 </details>
@@ -134,7 +134,7 @@ dependencies {
 Don't forget to add the `geckolib_version` property to your gradle.properties:
 
 ```properties
-geckolib_version=4.4.6
+geckolib_version=??? Replace this with the current latest version of GeckoLib from Curseforge for your Minecraft version
 ```
 
 Then add the mixins plugin to your project's buildscript repositories (either in the top of your `build.gradle`, or in `settings.gradle` file)
