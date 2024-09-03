@@ -188,14 +188,42 @@ All expressions below have their values automatically provided by GeckoLib
 
 ### Custom Queries
 GeckoLib supports users adding their own queries for use in Molang expressions.
-Normally, GeckoLib will auto-generate your variable if it is encountered in an expression, but it's recommended that you explicitly register your query regardless.
 
-This is done via [MathParser#registerVariable](https://github.com/bernie-g/geckolib/blob/b88d572eb4cc1b3d45ceb0dd6df83564ae2e55a6/common/src/main/java/software/bernie/geckolib/loading/math/MathParser.java#L126)
+#### Query Name
+Default GeckoLib variables are typically named `query.variable_name`.
 
-Custom queries must be registered in your mod constructor
+When registering your own variable however, it's recommended that you name your variable to include your modid or something similar, to prevent clashes with other mods also registering variables
+
+E.G. `query.mymod_variable_name`
+
+#### Standard Variable
+Registering your custom variable only requires a single line of code, put in your mod's constructor, or client entrypoint.
+
+To do this, we use the [`MolangQueries#setActorVariable`](https://github.com/bernie-g/geckolib/blob/b88d572eb4cc1b3d45ceb0dd6df83564ae2e55a6/common/src/main/java/software/bernie/geckolib/loading/math/MolangQueries.java#L191) method.
+
+This takes a generic (which should be your animatable's base type), the query name, and a function that returns the variables value.
+
+E.G.
+```java
+MolangQueries.<MyAnimatable>setActorVariable("query.mymod_entity_bouncing", actor -> actor.animatable.getBouncing());
+```
+
+This registers a variable called "query.mymod_entity_bouncing" for an animatable of type `MyAnimatable`, using the `MyAnimatable#getBouncing` method to determine its value
+
+#### Multi-type Variable
+If your variable is used across multiple types of animatables, and they can't share a parent class that provides the value, then you will need to register a generic variable instead.
+
+This is done via [MathParser#registerVariable](https://github.com/bernie-g/geckolib/blob/b88d572eb4cc1b3d45ceb0dd6df83564ae2e55a6/common/src/main/java/software/bernie/geckolib/loading/math/MathParser.java#L126), using a default value of 0.
+
+E.G. `MathParser.registerVariable(new Variable("query.mymod_entity_bouncing", 0))`
+
+Custom queries must be registered in your mod constructor, and you do not need to keep the `Variable` instance you create here if you don't want to, since it'll be automatically retrieved later when setting the value.
 
 Once you have registered your query, you must provide its value during runtime, via overriding [GeoModel#applyMolangQueries](https://github.com/bernie-g/geckolib/blob/b88d572eb4cc1b3d45ceb0dd6df83564ae2e55a6/common/src/main/java/software/bernie/geckolib/model/GeoModel.java#L209)
 in the relevant model, and setting the value via [MathParser#setVariable](https://github.com/bernie-g/geckolib/blob/b88d572eb4cc1b3d45ceb0dd6df83564ae2e55a6/common/src/main/java/software/bernie/geckolib/loading/math/MathParser.java#L143)
+
+`setVariable` takes the same query name as your registered variable, and a supplier of the value the query should be, E.G.
+`MathParser.setVariable("query.mymod_entity_bouncing", () -> myEntity.getBouncing())`
 
 ## Compound Expressions
 Compound expressions are a Molang feature that allows you to evaluate multiple expressions in a single animation keyframe.
