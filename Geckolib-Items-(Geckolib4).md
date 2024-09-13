@@ -65,6 +65,7 @@ You may want your item's animations to only show in first-person, or only in thi
 To do this, we need to override [`GeoItem#isPerspectiveAware`](https://github.com/bernie-g/geckolib/blob/6e5330991dadb8ff1ed9d6fe5b6e8068c6d39981/common/src/main/java/software/bernie/geckolib/animatable/GeoItem.java#L85) in our item class.
 
 Then, in your controller predicate, you can get the current render perspective via `AnimationState.getData(DataTickets.ITEM_RENDER_PERSPECTIVE)`.
+
 From there, you can handle your predicate based on the render perspective. This will cause your predicate to be called for each render perspective currently being rendered each render pass, allowing you to treat your predicate as a separate, non-colliding context for each render perspective.
 
 # The Renderer
