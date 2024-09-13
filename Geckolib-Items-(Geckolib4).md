@@ -62,7 +62,7 @@ GeckoLib then handles the rest for us, automatically resetting the animation's s
 
 ## Perspective-Aware Animation Handling
 You may want your item's animations to only show in first-person, or only in third-person, or some other setup.
-To do this, we need to override [`GeoItem#isPerspectiveAware`](https://github.com/bernie-g/geckolib/blob/6e5330991dadb8ff1ed9d6fe5b6e8068c6d39981/common/src/main/java/software/bernie/geckolib/animatable/GeoItem.java#L85) in our item class.
+To do this, we need to override [`GeoItem#isPerspectiveAware`](https://github.com/bernie-g/geckolib/blob/6e5330991dadb8ff1ed9d6fe5b6e8068c6d39981/common/src/main/java/software/bernie/geckolib/animatable/GeoItem.java#L85) in our item class, returning `true`.
 
 Then, in your controller predicate, you can get the current render perspective via `AnimationState.getData(DataTickets.ITEM_RENDER_PERSPECTIVE)`.
 
