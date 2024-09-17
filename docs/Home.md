@@ -1,5 +1,5 @@
 <p align="center">
-<img src="https://i.imgur.com/SKto05e.png" alt="GeckoLib"/>
+<img src="https://i.imgur.com/fjDJ4jM.png" alt="GeckoLib"/>
 </p>
 <p align="center">
 <a href="https://discord.gg/pPEqBgJtZW"><img src="https://img.shields.io/discord/730912704776110121?color=green&label=Discord&logo=Discord&logoColor=green&style=for-the-badge" alt="Discord"/></a>
