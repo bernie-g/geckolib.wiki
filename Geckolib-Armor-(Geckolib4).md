@@ -34,7 +34,7 @@ If for some reason you're unable to extend ArmorItem, you will need to instead i
 public final class ExampleArmorItem extends ArmorItem implements GeoItem {
     private final AnimatableInstanceCache cache = GeckoLibUtil.createInstanceCache(this);
 
-    public GeckoArmorItem(ArmorMaterial armorMaterial, Type type, Properties properties) {
+    public ExampleArmorItem(ArmorMaterial armorMaterial, Type type, Properties properties) {
         super(armorMaterial, type, properties);
     }
 
@@ -134,7 +134,7 @@ public final class ExampleArmorItem extends ArmorItem implements GeoItem {
             @Override
             public HumanoidModel<LivingEntity> getHumanoidArmorModel(LivingEntity livingEntity, ItemStack itemStack, EquipmentSlot equipmentSlot, HumanoidModel<LivingEntity> original) {
                 if(this.renderer == null)
-                    this.renderer = new GeckoArmorRenderer();
+                    this.renderer = new ExampleArmorRenderer();
 
                 // This prepares our GeoArmorRenderer for the current render frame.
                 // These parameters may be null however, so we don't do anything further with them
@@ -224,7 +224,7 @@ public final class ExampleArmorItem extends ArmorItem implements GeoItem {
             @Override
             public <T extends LivingEntity> HumanoidModel<?> getGeoArmorRenderer(@Nullable T livingEntity, ItemStack itemStack, @Nullable EquipmentSlot equipmentSlot, @Nullable HumanoidModel<T> original) {
                 if(this.renderer == null)
-                    this.renderer = new GeckoArmorRenderer();
+                    this.renderer = new ExampleArmorRenderer();
 
                 return this.renderer;
             }
@@ -292,7 +292,7 @@ See below for example usage of this, with generic placeholder bone names.
 
 ### Example Renderer Class
 ```java
-public final class ExampleArmorRenderer extends GeoArmorRenderer<GeckoArmorItem> {
+public final class ExampleArmorRenderer extends GeoArmorRenderer<ExampleArmorItem> {
     public ExampleArmorRenderer() {
         super(new DefaultedItemGeoModel<>(new ResourceLocation(ExampleMod.MOD_ID, "armor/example_armor"))); // Using DefaultedItemGeoModel like this puts our 'location' as item/armor/example armor in the assets folders.
     }
