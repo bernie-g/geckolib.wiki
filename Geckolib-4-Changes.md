@@ -257,7 +257,7 @@ E.G.
 ```java
 public void registerControllers(AnimatableManager.ControllerRegistrar controllers) {
     controllers.add(new AnimationController<>(this, "shoot_controller", state -> PlayState.STOP)
-        .triggerableAnim("shoot", SHOOT_ANIM);
+        .triggerableAnim("shoot", SHOOT_ANIM));
 }
 ```
 
