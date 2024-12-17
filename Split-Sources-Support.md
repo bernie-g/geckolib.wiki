@@ -17,7 +17,8 @@ Then, follow the below steps:
 #### Item Class
 ```java
 public class ExampleItem extends Item implements GeoItem {
-    public final MutableObject<GeoRenderProvider> renderProviderHolder = new MutableObject<>(); // Create the object to store the RenderProvider
+    // Create the object to store the RenderProvider
+    public final MutableObject<GeoRenderProvider> renderProviderHolder = new MutableObject<>();
     private final AnimatableInstanceCache geoCache = GeckoLibUtil.createInstanceCache(this);
 
     public ExampleItem(Settings settings) {
