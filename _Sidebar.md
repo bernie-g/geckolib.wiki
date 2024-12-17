@@ -46,6 +46,7 @@
   - [Molang](https://github.com/bernie-g/geckolib/wiki/Molang-(Geckolib4))
 - Miscellaneous
   - [Examples](https://github.com/bernie-g/geckolib/wiki/Examples-(Geckolib-4))
+  - [Split Sources Support](https://github.com/bernie-g/geckolib/wiki/Split-Sources-Support)
 
 </details>
 
