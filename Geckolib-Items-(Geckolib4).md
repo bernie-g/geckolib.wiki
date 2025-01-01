@@ -379,4 +379,5 @@ public final class ExampleItem extends Item implements GeoItem {
 # Common Issues
 ## My item is completely invisible
 Your item model json (the one in your `models/item` folder) is missing a bit that says `"parent": "builtin/entity"`. 
+
 Add it manually as needed
