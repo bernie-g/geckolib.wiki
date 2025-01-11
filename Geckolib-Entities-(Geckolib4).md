@@ -65,7 +65,7 @@ public class ExampleEntity extends PathfinderMob implements GeoEntity {
         }
         
         protected <E extends ExampleEntity> PlayState flyAnimController(final AnimationState<E> event) {
-            if (event.isMoving()
+            if (event.isMoving())
                 return event.setAndContinue(FLY_ANIM);
 
             return PlayState.STOP;
