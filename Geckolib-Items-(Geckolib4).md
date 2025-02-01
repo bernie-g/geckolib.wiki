@@ -4,21 +4,19 @@ Where objects like Entities and BlockEntities can have their animations handled 
 
 Ensure you're thoroughly reading the examples and descriptions on this page to determine the required differences.
 
-<hr>
-
-### Table of Contents
+# Table of Contents
 - [Full Video Guides](#full-video-guides)
 - [Steps](#steps)
 - [The Item Class](#the-item-class)
-    - [Triggerable Animations](#the-item-class)
-    - [Perspective-Aware Animation Handling](#perspective-aware-animation-handling)
+  - [Triggerable Animations](#the-item-class)
+  - [Perspective-Aware Animation Handling](#perspective-aware-animation-handling)
 - [The Renderer](#perspective-aware-animation-handling)
-    - [Creating the Class](#perspective-aware-animation-handling)
-    - [Registering the Renderer](#perspective-aware-animation-handling)
+  - [Creating the Class](#perspective-aware-animation-handling)
+  - [Registering the Renderer](#perspective-aware-animation-handling)
 - [Example Item Class](#perspective-aware-animation-handling)
 - [Common Issues](#common-issues)
-    - [My item is completely invisible](#common-issues)
-    - [I can't replay an animation after it has played](#i-cant-replay-an-animation-after-it-has-played)
+  - [My item is completely invisible](#common-issues)
+  - [I can't replay an animation after it has played](#i-cant-replay-an-animation-after-it-has-played)
 
 # Full Video Guides
 <a href="https://www.youtube.com/watch?v=j3qNxdib6OU"><img src="http://img.youtube.com/vi/j3qNxdib6OU/0.jpg" width="220"></a>
