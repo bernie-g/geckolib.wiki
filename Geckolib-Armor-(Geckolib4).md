@@ -2,6 +2,15 @@
 When making your armor model in Blockbench, ensure you have selected the `Armor` model type in the `Geckolib Model Settings` panel in the `File` menu.
 This is critical to ensure that Blockbench generates the correct project template and output files for you when finished.
 
+# Table of Contents
+- [Steps](#steps)
+- [Full Video Guides](#full-video-guides)
+- [The Item Class](#the-item-class)
+- [The Renderer](#the-renderer)
+  - [Creating the Class](#creating-the-class)
+  - [Example Renderer Class](#example-renderer-class)
+- [Registering the Renderer](#registering-the-renderer)
+
 # Steps
 Creating a GeckoLib armor requires the following steps:
 1. [Creating your Blockbench Model](https://github.com/bernie-g/geckolib/wiki/Making-Your-Models-(Blockbench))
@@ -13,16 +22,26 @@ Creating a GeckoLib armor requires the following steps:
 Steps #1 and #2 will not be covered on this page, instead visit their respective links for info.
 This page will focus on steps #3, #4, and #5
 
-## Full Video Guides
+# Full Video Guides
+<details>
+<summary>Neo/Forge</summary>
+
 <a href="http://www.youtube.com/watch?v=aYHkKm4As6Y"><img src="http://img.youtube.com/vi/aYHkKm4As6Y/0.jpg" width="220"></a>
+
+</details>
+<details>
+<summary>Fabric</summary>
+
 <a href="http://www.youtube.com/watch?v=sKYxOSiINuw"><img src="http://img.youtube.com/vi/sKYxOSiINuw/0.jpg" width="220"></a>
+
+</details>
 
 # The Item Class
 <details>
-<summary>GeckoLib4->4.4</summary>
+<summary>1.19.3->1.20.5</summary>
 
 <details>
-<summary>Forge</summary>
+<summary>Neo/forge</summary>
 
 Armor item classes are created the exact same way normal animatable item classes are. Because of this, you'll want to look at the [Geckolib Items](https://github.com/bernie-g/geckolib/wiki/Geckolib-Items-(Geckolib4)) page for instructions on creating the class.
 
@@ -200,7 +219,7 @@ public final class ExampleArmorItem extends ArmorItem implements GeoItem {
 </details>
 </details>
 <details>
-<summary>GeckoLib4.5+</summary>
+<summary>1.20.6+</summary>
 
 Armor item classes are created the exact same way normal animatable item classes are. Because of this, you'll want to look at the [Geckolib Items](https://github.com/bernie-g/geckolib/wiki/Geckolib-Items-(Geckolib4)) page for instructions on creating the class.
 
@@ -301,10 +320,10 @@ public final class ExampleArmorRenderer extends GeoArmorRenderer<ExampleArmorIte
     
 ## Registering the Renderer
 <details>
-<summary>GeckoLib4->4.4</summary>
+<summary>1.19.3->1.20.5</summary>
 
 <details>
-<summary>Forge</summary>
+<summary>Neo/Forge</summary>
 
 To register your GeckoLib armor renderer, we utilise the existing Forge render provider system for our class.
 This render provider allows for dynamic handling of the renderer and its associated details, providing a very powerful access point for custom rendering.
@@ -409,7 +428,7 @@ You can copy the below example code to make it easier, if you want.
 </details>
 </details>
 <details>
-<summary>GeckoLib4.5+</summary>
+<summary>1.20.6+</summary>
 
 To register your GeckoLib armor renderer, we need to set up our custom geo render provider for our class.
 This render provider allows for dynamic handling of the renderer and its associated details, providing a very powerful access point for custom rendering.
