@@ -97,7 +97,7 @@ To make the renderer itself, just make a class that extends `GeoItemRenderer`, p
 Item renderers get registered a little differently to other renderers, and GeckoLib utilises the same system, so we need to be aware of the correct method of registration.
 
 <details>
-<summary>GeckoLib4->4.4</summary>
+<summary>1.19.3->1.20.6</summary>
 
 Registering the renderer differs slightly between Forge and Fabric, so for convenience the below section is split into two.
 
@@ -174,7 +174,7 @@ You can alternatively use Fabric's built-in item renderer registration method - 
 
 </details>
 <details>
-<summary>GeckoLib4.5+</summary>
+<summary>1.21.1+</summary>
 
 GeckoLib implements a dynamic render retrieving system for animatable items, to allow for flexible render handling.
 We will use this to implement our GeoItem's renderer
