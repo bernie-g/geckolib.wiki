@@ -196,7 +196,7 @@ You can alternatively use Forge/NeoForge/Fabric's built-in item renderer registr
 
 ## Example Item Class
 <details>
-<summary>GeckoLib4->4.4</summary>
+<summary>1.19.3->1.20.6</summary>
 
 <details>
 <summary>Forge</summary>
@@ -320,7 +320,7 @@ public final class ExampleItem extends Item implements GeoItem {
 </details>
 <details>
 
-<summary>GeckoLib4.5+</summary>
+<summary>1.21.1+</summary>
 
 ```java
 public final class ExampleItem extends Item implements GeoItem {
