@@ -14,6 +14,8 @@ This page and by extension this wiki assumes you are utilising Blockbench to cre
   - [Molang](#molang)
   - [Working With Easing Curves](#working-with-easing-curves)
   - [Exporting the Model](#exporting-the-model)
+- [Common Issues](#common-issues)
+  - [I can't find the Geckolib Animated Model project type](#i-cant-find-the-geckolib-animated-model-project-type)
 
 # Installing the Plugin
 To make GeckoLib models and animations in Blockbench, you must first install the GeckoLib plugin for Blockbench.
