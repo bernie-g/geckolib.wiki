@@ -1,6 +1,18 @@
 While the basic concept of animating models is fairly straightforward in GeckoLib, the nuances can build up or provide edge cases that may catch you off-guard.
 This page is written to help cover the extra details and information that might be helpful in determining the correct or best way to implement your controllers and animations in the context of GeckoLib.
 
+# Table of Contents
+- [Animation Fundamentals](#animation-fundamentals)
+  - [GeoAnimatable](#geoanimatable)
+  - [AnimatableInstanceCache](#animatableinstancecache)
+  - [AnimationController](#animationcontroller)
+    - [Controller State](#controller-state)
+    - [Animation Manipulation](#animation-manipulation)
+    - [AnimationState](#animationstate)
+    - [Animation/Bone Transitions](#animationbone-transitions)
+    - [Easings](#easings)
+      - [Custom Easing](#custom-easing)
+
 # Animation Fundamentals
 ## GeoAnimatable
 All animatable objects in GeckoLib3 must implement the `GeoAnimatable` interface in one way or another. This is the base interface that represents all animatables. 
@@ -47,7 +59,7 @@ This state instance is created anew every render frame, and is directly connecte
 The `PlayState` value you return from this function determines the animation state for the controller for the current render frame.
 Returning `PlayState.CONTINUE` will tell the controller to start or continue the set animation, whereas returning `PlayState.STOP` will tell it to stop immediately
 
-### Animation/Bone Transitions
+#### Animation/Bone Transitions
 By default, GeckoLib attempts to transition linearly between one bone position and another, either when moving from one animation frame to the next, or one animation to the next.
 This transition is determined by the `transitionLength` value in `AnimationController`, and is the int value you set when you instantiate the controller. The field is accessible, so if you want to change the transition length dynamically you can do so via that field.
 
