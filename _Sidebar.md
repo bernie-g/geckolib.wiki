@@ -29,7 +29,7 @@
 - [Installation](https://github.com/bernie-g/geckolib/wiki/Installation-(Geckolib4))
 - [Getting Started](https://github.com/bernie-g/geckolib/wiki/Getting-Started)
 - [Upgrading from GeckoLib 3.1.x to 4.0](https://github.com/bernie-g/geckolib/wiki/Geckolib-4-Changes)
-- [Updating to GeckoLib 4.5](https://github.com/bernie-g/geckolib/wiki/GeckoLib-4.5-Changes)
+- [Updating to GeckoLib 4.5](https://github.com/bernie-g/geckolib/wiki/GeckoLib-4.5-Changes-(1.20.6-))
 - Basic
   - [Making Json Models & Animations](https://github.com/bernie-g/geckolib/wiki/Making-Your-Models-(Blockbench))
   - [Geo Models](https://github.com/bernie-g/geckolib/wiki/Geo-Models-(Geckolib4))
