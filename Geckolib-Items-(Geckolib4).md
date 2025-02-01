@@ -30,9 +30,19 @@ Steps #1 and #2 will not be covered on this page, instead visit their respective
 This page will focus on steps #3, #4, and #5
 
 # Full Video Guides
+<details>
+<summary>Neo/Forge</summary>
+
 <a href="https://www.youtube.com/watch?v=j3qNxdib6OU"><img src="http://img.youtube.com/vi/j3qNxdib6OU/0.jpg" width="220"></a>
+
+</details>
+<details>
+<summary>Fabric</summary>
+
 <a href="https://www.youtube.com/watch?v=lYn92EXExM0"><img src="http://img.youtube.com/vi/lYn92EXExM0/0.jpg" width="220"></a>
-    
+
+</details>
+
 # The Item Class
 <details>
 <summary>Quick Summary</summary>
