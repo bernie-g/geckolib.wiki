@@ -9,7 +9,7 @@ Ensure you're thoroughly reading the examples and descriptions on this page to d
 ### Table of Contents
 - [Full Video Guides](#full-video-guides)
 - [Steps](#steps)
-    - [The Item Class](#the-item-class)
+- [The Item Class](#the-item-class)
     - [Triggerable Animations](#the-item-class)
     - [Perspective-Aware Animation Handling](#perspective-aware-animation-handling)
 - [The Renderer](#perspective-aware-animation-handling)
