@@ -1,3 +1,16 @@
+# Table of Contents
+- [Steps](#steps)
+- [Full Video Guides](#full-video-guides)
+- [The Entity Class](#the-entity-class)
+  - [Example Entity Class](#example-entity-class)
+- [The Renderer](#the-renderer)
+  - [Example Entity Renderer](#example-entity-renderer)
+- [Common Issues](#common-issues)
+  - [I get a crash when spawning my entity](#i-get-a-crash-when-spawning-my-entity)
+  - [I'm using the DefaultAnimations#genericAttackAnimation controller, but it's not swinging!](im-using-the-defaultanimationsgenericattackanimation-controller-but-its-not-swinging)
+  - [I'm using the DefaultAnimations#genericAttackAnimation controller, but it's only doing part of the animation before stopping!](#im-using-the-defaultanimationsgenericattackanimation-controller-but-its-only-doing-part-of-the-animation-before-stopping)
+  - [I can't replay an animation after it has played](#i-cant-replay-an-animation-after-it-has-played)
+
 # Steps
 Creating a GeckoLib entity requires the following steps:
 1. [Creating your Blockbench Model](https://github.com/bernie-g/geckolib/wiki/Making-Your-Models-(Blockbench))
@@ -22,7 +35,7 @@ This page will focus on steps #3 and #4
 
 </details>
     
-## The Entity Class
+# The Entity Class
 <details>
 <summary>Quick Summary</summary>
 
