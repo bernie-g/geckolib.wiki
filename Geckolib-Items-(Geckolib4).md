@@ -52,13 +52,7 @@ To rectify this, we need to do a couple extra things.
 ## Triggerable animations
 GeckoLib4 adds the ability to trigger animations remotely, from the server side. This greatly simplifies the process of handling animations from the server side.
 
-To use this, we'll need to ensure we've registered our animatable as a synchable one, by calling `SingletonGeoAnimatable.registerSyncedAnimatable` in the constructor of our item class. This tells GeckoLib that it should expect to need to sync either animations or data from server to client during runtime for this item.
-
-Then, we can call `triggerableAnim` on the `AnimationController` that we want the animation to play on. This method takes the name of the trigger, and the `RawAnimation` that will be played when triggered.
-
-When we're ready to play the animation, we can call `triggerAnim`, ensuring that we pass in the correct trigger name, and the numerical id of the stack obtained from `GeoItem.getOrAssignId`. This id is assigned and used internally by GeckoLib to match up animatable instances, since Items are not unique.
-
-GeckoLib then handles the rest for us, automatically resetting the animation's state on completion. Magic!
+See: [Triggerable Animations](https://github.com/bernie-g/geckolib/wiki/Triggerable-Animations-(Geckolib4)) for more information
 
 ## Perspective-Aware Animation Handling
 You may want your item's animations to only show in first-person, or only in third-person, or some other setup.
