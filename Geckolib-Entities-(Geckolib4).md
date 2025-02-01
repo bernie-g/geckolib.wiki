@@ -23,7 +23,7 @@ This page will focus on steps #3 and #4
 
 # Full Video Guides
 <details>
-<summary>Forge</summary>
+<summary>Neo/Forge</summary>
 
 <a href="https://www.youtube.com/watch?v=6ycbDR4hAkI"><img src="http://img.youtube.com/vi/6ycbDR4hAkI/0.jpg" width="220"></a>
 
