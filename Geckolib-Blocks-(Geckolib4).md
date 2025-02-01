@@ -121,7 +121,7 @@ The renderer will take the render context and your Geo Model instance.
 Then we register the renderer with Minecraft so it knows how to render it.
 
 <details>
-<summary>Forge Example</summary>
+<summary>Neo/Forge Example</summary>
 
 ```java
     @SubscribeEvent
@@ -132,7 +132,7 @@ Then we register the renderer with Minecraft so it knows how to render it.
 
 </details>
 <details>
-<summary>Fabric/Quilt Example</summary>
+<summary>Fabric Example</summary>
 
 ```java
     @Override
