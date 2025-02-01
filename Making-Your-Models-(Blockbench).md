@@ -130,3 +130,7 @@ After making your model in Blockbench, you must export several things.
 1. The actual model (`File` -> `Export` -> `GeckoLib Model`)
 2. The texture (Right-click the texture in the `Textures` panel and `Save As`)
 3. Optionally, the item display settings if you're in the Item mode. (`File` -> `Export` -> `GeckoLib Display Settings`)
+
+# Common Issues
+## I can't find the Geckolib Animated Model project type
+You haven't installed the plugin, or Blockbench failed to load it. Ensure you've installed the Geckolib Animation Utils plugin in your Blockbench plugins, and restart Blockbench.
