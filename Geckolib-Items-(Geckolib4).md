@@ -17,7 +17,7 @@ Ensure you're thoroughly reading the examples and descriptions on this page to d
     - [Registering the Renderer](#perspective-aware-animation-handling)
 - [Example Item Class](#perspective-aware-animation-handling)
 - [Common Issues](#common-issues)
-    - [My Item is Completely Invisible](#common-issues)
+    - [My item is completely invisible](#common-issues)
     - [I can't replay an animation after it has played](#i-cant-replay-an-animation-after-it-has-played)
 
 # Full Video Guides
