@@ -2,7 +2,20 @@ GeckoLib utilises a custom plugin in [Blockbench](https://www.blockbench.net/)
 
 This page and by extension this wiki assumes you are utilising Blockbench to create your model and animation jsons
 
-# Installing the plugin
+# Table of Contents
+- [Installing the Plugin](#installing-the-plugin)
+- [Full Video Tutorials](#full-video-tutorials)
+- [Creating a New Model](#creating-a-new-model)
+- [Converting an Existing Model](#converting-an-existing-model)
+- [Rigging](#rigging)
+  - [Grouping](#grouping)
+  - [Parenting and Pivots](#parenting-and-pivots)
+- [Animating a Model in Blockbench](#animating-a-model-in-blockbench)
+  - [Molang](#molang)
+  - [Working With Easing Curves](#working-with-easing-curves)
+  - [Exporting the Model](#exporting-the-model)
+
+# Installing the Plugin
 To make GeckoLib models and animations in Blockbench, you must first install the GeckoLib plugin for Blockbench.
 
 To do this, follow these steps:
@@ -12,18 +25,18 @@ To do this, follow these steps:
 3. Make sure you are in the `Available` tab, then search for the plugin. Ex: `GeckoLib Animation Utils`
 4. Once you have found it, press the `Install` button on the right-hand side.
 
-# Full video Tutorials
+# Full Video Tutorials
 <a href="http://www.youtube.com/watch?v=VlUwLXkwb2c"><img src="http://img.youtube.com/vi/VlUwLXkwb2c/0.jpg" width="220"></a>
 <a href="http://www.youtube.com/watch?v=lR4Mhd90Wj4"><img src="http://img.youtube.com/vi/lR4Mhd90Wj4/0.jpg" width="220"></a>
 <a href="http://www.youtube.com/watch?v=3srLEdFTgVI"><img src="http://img.youtube.com/vi/3srLEdFTgVI/0.jpg" width="220"></a>
 <a href="http://www.youtube.com/watch?v=95ds1eltUwU"><img src="http://img.youtube.com/vi/95ds1eltUwU/0.jpg" width="220"></a>
 
-# Creating a new Model
+# Creating a New Model
 To create a new GeckoLib Model, go to `File` -> `New` -> `GeckoLib Animated Model`
 
 To choose your model type, go to `File` -> `GeckoLib Model Settings` and select your object type.
 
-# Converting an existing model
+# Converting an Existing Model
 If you have already created a bedrock or modded entity model, you can convert it to the GeckoLib format by going to `File` -> `Convert Project` -> Select `Geckolib Animated Model` 
 Unfortunately, there is no good way to convert a .java file directly into a GeckoLib model - make sure you save your .bbmodel project files so you always have them!
 
@@ -66,8 +79,7 @@ These images are from the article [Minecraft Modeling & Texturing Tips by Master
 
 For a basic visual demonstration of pivot points and parenting, see [this video](https://eliot.s3.amazonaws.com/media/games/minecraft/blockbench/rigging.mov) 
 
-
-# Animating a model in Blockbench
+# Animating a Model in Blockbench
 You can animate your model in the Animation tab on the right. 
 
 Animating in GeckoLib is almost the same as animating a bedrock entity, so most bedrock animation tutorials also apply to GeckoLib.
@@ -112,7 +124,7 @@ Here's a short demo of how to use the easing curves editor:
 
 </details>
 
-# Exporting the model
+## Exporting the Model
 After making your model in Blockbench, you must export several things.
 
 1. The actual model (`File` -> `Export` -> `GeckoLib Model`)
