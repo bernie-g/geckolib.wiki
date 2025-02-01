@@ -4,6 +4,25 @@ Where objects like Entities and BlockEntities can have their animations handled 
 
 Ensure you're thoroughly reading the examples and descriptions on this page to determine the required differences.
 
+<hr>
+
+### Table of Contents
+- [Full Video Guides](#full-video-guides)
+- [Steps](#steps)
+    - [The Item Class](#the-item-class)
+    - [Triggerable Animations](#the-item-class)
+    - [Perspective-Aware Animation Handling](#perspective-aware-animation-handling)
+- [The Renderer](#perspective-aware-animation-handling)
+    - [Creating the Class](#perspective-aware-animation-handling)
+    - [Registering the Renderer](#perspective-aware-animation-handling)
+- [Example Item Class](#perspective-aware-animation-handling)
+- [Common Issues](#common-issues)
+    - [My Item is Completely Invisible](#common-issues)
+
+# Full Video Guides
+<a href="https://www.youtube.com/watch?v=j3qNxdib6OU"><img src="http://img.youtube.com/vi/j3qNxdib6OU/0.jpg" width="220"></a>
+<a href="https://www.youtube.com/watch?v=lYn92EXExM0"><img src="http://img.youtube.com/vi/lYn92EXExM0/0.jpg" width="220"></a>
+
 # Steps
 Creating a GeckoLib item requires the following steps:
 1. [Creating your Blockbench Model](https://github.com/bernie-g/geckolib/wiki/Making-Your-Models-(Blockbench))
@@ -14,10 +33,6 @@ Creating a GeckoLib item requires the following steps:
 
 Steps #1 and #2 will not be covered on this page, instead visit their respective links for info.
 This page will focus on steps #3, #4, and #5
-
-## Full Video Guides
-<a href="https://www.youtube.com/watch?v=j3qNxdib6OU"><img src="http://img.youtube.com/vi/j3qNxdib6OU/0.jpg" width="220"></a>
-<a href="https://www.youtube.com/watch?v=lYn92EXExM0"><img src="http://img.youtube.com/vi/lYn92EXExM0/0.jpg" width="220"></a>
     
 # The Item Class
 <details>
@@ -188,7 +203,7 @@ You can alternatively use Forge/NeoForge/Fabric's built-in item renderer registr
 
 </details>
 
-## Example Item Class
+# Example Item Class
 <details>
 <summary>1.19.3->1.20.6</summary>
 
