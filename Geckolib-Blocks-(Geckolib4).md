@@ -6,6 +6,17 @@ You can find find information on doing so here for [Forge](https://forge.gemwire
 
 Your `BlockEntity` should then implement `GeoBlockEntity`, not the block itself.
 
+# Table of Contents
+- [Steps](#steps)
+- [Full Video Guides](#full-video-guides)
+- [The Block Class](#the-block-class)
+  - [Disabling the Vanilla Renderer](#disabling-the-vanilla-renderer)
+- [The BlockEntity Class](#the-blockentity-class)
+  - [Example BlockEntity Class](#example-blockentity-class)
+- [The Renderer](#the-renderer)
+  - [Example BlockEntity Renderer](#example-blockentity-renderer)
+  - [Block Directionality](#block-directionality)
+
 # Steps
 Creating a GeckoLib block requires the following steps:
 1. [Creating your Blockbench Model](https://github.com/bernie-g/geckolib/wiki/Making-Your-Models-(Blockbench))
