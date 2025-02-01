@@ -10,8 +10,8 @@ This page is written to help cover the extra details and information that might 
     - [Animation Manipulation](#animation-manipulation)
     - [AnimationState](#animationstate)
     - [Animation/Bone Transitions](#animationbone-transitions)
-    - [Easings](#easings)
-      - [Custom Easing](#custom-easing)
+  - [Easings](#easings)
+    - [Custom Easing](#custom-easing)
 
 # Animation Fundamentals
 ## GeoAnimatable
@@ -65,13 +65,13 @@ This transition is determined by the `transitionLength` value in `AnimationContr
 
 Setting the value to 0 disables the transition, and instead snaps to the next position as soon as possible.
 
-#### Easings
+### Easings
 When the controller attempts to transition between one bone position and another, the default transition is linear. This transition can be configured however to be other types of transitions, such as `stepped` or `elastic` to give it a more interesting aesthetic.
 
 By default this is handled in the animation json itself, but you can force the controller to use an easing of your choice via calling `AnimationController.setOverrideEasingType` field to and instance of [`EasingType`](https://github.com/bernie-g/geckolib/blob/main/common/src/main/java/software/bernie/geckolib/animation/EasingType.java).
 Setting the value to `null` will revert back to using the animation json easing definitions.
 
-##### Custom Easing
+#### Custom Easing
 GeckoLib allows you to provide your own easing type.
 This is done by passing a new instance of `EasingType` to `GeckoLibUtil#addCustomEasingType` at mod startup.
 Your function take in a double, and return another double, where the input is a number between 0 to 1, indicating how far in a keyframe you are, and the output is the "eased" number. To read more about how this works and for a better explanation, look at [easings.net](https://easings.net). 
