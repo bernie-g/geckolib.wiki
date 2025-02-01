@@ -392,5 +392,5 @@ Your item model json (the one in your `models/item` folder) is missing a bit tha
 Add it manually as needed
 
 ## I can't replay an animation after it has played
-You have either forgotten to reset the animation after should have completed (see: [`DefaultAnimations#genericAttackController`](https://github.com/bernie-g/geckolib/blob/749fd12dcb0da75cd64d02a659b7865964b2f956/common/src/main/java/software/bernie/geckolib/constant/DefaultAnimations.java#L163),
+You have either forgotten to reset the animation after should have completed (see: [`DefaultAnimations#genericAttackController`](https://github.com/bernie-g/geckolib/blob/749fd12dcb0da75cd64d02a659b7865964b2f956/common/src/main/java/software/bernie/geckolib/constant/DefaultAnimations.java#L163)),
 or you have accidentally set your animation's loop type as `hold_on_last_frame` in your animation JSON.
