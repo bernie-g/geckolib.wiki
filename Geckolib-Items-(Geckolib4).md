@@ -18,6 +18,7 @@ Ensure you're thoroughly reading the examples and descriptions on this page to d
 - [Example Item Class](#perspective-aware-animation-handling)
 - [Common Issues](#common-issues)
     - [My Item is Completely Invisible](#common-issues)
+    - [I can't replay an animation after it has played](#i-cant-replay-an-animation-after-it-has-played)
 
 # Full Video Guides
 <a href="https://www.youtube.com/watch?v=j3qNxdib6OU"><img src="http://img.youtube.com/vi/j3qNxdib6OU/0.jpg" width="220"></a>
