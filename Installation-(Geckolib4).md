@@ -2,7 +2,7 @@ GeckoLib is lightweight and easy to install - requiring only a few things to ins
 
 # Templates
 <details>
-<summary>GeckoLib4.5+ (1.20.6+)</summary>
+<summary>1.20.5+</summary>
 
 Add the following repository to your `build.gradle` file
 
@@ -78,7 +78,7 @@ Then refresh gradle and you should be good to go!
 
 </details>
 <details>
-<summary>GeckoLib4->4.4 (1.19.3->1.20.4)</summary>
+<summary>1.19.3->1.20.4</summary>
 
 <details>
 <summary>Fabric</summary>
