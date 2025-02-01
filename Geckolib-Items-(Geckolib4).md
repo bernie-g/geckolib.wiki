@@ -5,8 +5,8 @@ Where objects like Entities and BlockEntities can have their animations handled 
 Ensure you're thoroughly reading the examples and descriptions on this page to determine the required differences.
 
 # Table of Contents
-- [Full Video Guides](#full-video-guides)
 - [Steps](#steps)
+- [Full Video Guides](#full-video-guides)
 - [The Item Class](#the-item-class)
   - [Triggerable Animations](#the-item-class)
   - [Perspective-Aware Animation Handling](#perspective-aware-animation-handling)
@@ -18,10 +18,6 @@ Ensure you're thoroughly reading the examples and descriptions on this page to d
   - [My item is completely invisible](#common-issues)
   - [I can't replay an animation after it has played](#i-cant-replay-an-animation-after-it-has-played)
 
-# Full Video Guides
-<a href="https://www.youtube.com/watch?v=j3qNxdib6OU"><img src="http://img.youtube.com/vi/j3qNxdib6OU/0.jpg" width="220"></a>
-<a href="https://www.youtube.com/watch?v=lYn92EXExM0"><img src="http://img.youtube.com/vi/lYn92EXExM0/0.jpg" width="220"></a>
-
 # Steps
 Creating a GeckoLib item requires the following steps:
 1. [Creating your Blockbench Model](https://github.com/bernie-g/geckolib/wiki/Making-Your-Models-(Blockbench))
@@ -32,6 +28,10 @@ Creating a GeckoLib item requires the following steps:
 
 Steps #1 and #2 will not be covered on this page, instead visit their respective links for info.
 This page will focus on steps #3, #4, and #5
+
+# Full Video Guides
+<a href="https://www.youtube.com/watch?v=j3qNxdib6OU"><img src="http://img.youtube.com/vi/j3qNxdib6OU/0.jpg" width="220"></a>
+<a href="https://www.youtube.com/watch?v=lYn92EXExM0"><img src="http://img.youtube.com/vi/lYn92EXExM0/0.jpg" width="220"></a>
     
 # The Item Class
 <details>
