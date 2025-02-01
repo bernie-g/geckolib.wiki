@@ -111,3 +111,6 @@ Additionally, if you're not extending `Monster`, you will need to override `aiSt
 If your animation is longer than the default swing time (6 ticks, including transition time), then your attack animation won't play fully before the entity stops swinging.
 To fix this, you need to override `getCurrentSwingDuration()` in your entity and return a more appropriate swing duration in ticks
 
+## I can't replay an animation after it has played
+You have either forgotten to reset the animation after should have completed (see: [`DefaultAnimations#genericAttackController`](https://github.com/bernie-g/geckolib/blob/749fd12dcb0da75cd64d02a659b7865964b2f956/common/src/main/java/software/bernie/geckolib/constant/DefaultAnimations.java#L163)),
+or you have accidentally set your animation's loop type as `hold_on_last_frame` in your animation JSON.
