@@ -15,6 +15,7 @@ Ensure you're thoroughly reading the examples and descriptions on this page to d
   - [Registering the Renderer](#perspective-aware-animation-handling)
 - [Example Item Class](#perspective-aware-animation-handling)
 - [Common Issues](#common-issues)
+  - [My item is just a black & purple square](#my-item-is-just-a-black--purple-square)
   - [My item is completely invisible](#common-issues)
   - [I can't replay an animation after it has played](#i-cant-replay-an-animation-after-it-has-played)
 
@@ -395,6 +396,9 @@ public final class ExampleItem extends Item implements GeoItem {
 </details>
 
 # Common Issues
+## My item is just a black & purple square
+You haven't put in an item model json (the one in the `models/item` folder). **All** items need an item model json.
+
 ## My item is completely invisible
 Your item model json (the one in your `models/item` folder) is missing a bit that says `"parent": "builtin/entity"`. 
 
