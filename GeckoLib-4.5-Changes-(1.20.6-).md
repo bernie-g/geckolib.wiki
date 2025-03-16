@@ -9,7 +9,7 @@ The below summary is not a comprehensive rundown of every change made, but it sh
 
 # Table of Contents
 - [Multiloader](#multiloader)
-- [Error Logging](h#error-logging)
+- [Error Logging](#error-logging)
 - [GeckoLib Examples](#geckolib-examples)
 - [Molang/McLib](#molangmclib)
 - [RenderProvider](#renderprovider)
