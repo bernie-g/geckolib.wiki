@@ -8,11 +8,11 @@ From a developer's perspective, there shouldn't be a lot to change with exceptio
 The below summary is not a comprehensive rundown of every change made, but it should cover most use-cases.
 
 # Table of Contents
-- [Multiloader](https://github.com/bernie-g/geckolib/wiki/GeckoLib-4.5-Changes#multiloader)
-- [Error Logging](https://github.com/bernie-g/geckolib/wiki/GeckoLib-4.5-Changes#error-logging)
-- [GeckoLib Examples](https://github.com/bernie-g/geckolib/wiki/GeckoLib-4.5-Changes#geckolib-examples)
-- [Molang/McLib](https://github.com/bernie-g/geckolib/wiki/GeckoLib-4.5-Changes#molangmclib)
-- [RenderProvider](https://github.com/bernie-g/geckolib/wiki/GeckoLib-4.5-Changes#renderprovider)
+- [Multiloader](#multiloader)
+- [Error Logging](h#error-logging)
+- [GeckoLib Examples](#geckolib-examples)
+- [Molang/McLib](#molangmclib)
+- [RenderProvider](#renderprovider)
 
 ## Multiloader
 The primary goal of 4.5 was to move the entire library to Multiloader. This is a long-requested change from developers, and additionally will help us maintain the mod with consistency. I'll spare you most of the details of the move here, but suffice to say that virtually the entirety of the mod was moved to multiloader, including all of its event and networking handling.
