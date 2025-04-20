@@ -54,6 +54,7 @@
 <details><summary>Geckolib 5</summary>
 
 - [Installation](https://github.com/bernie-g/geckolib/wiki/Installation-(Geckolib5))
+- [Upgrading from GeckoLib4.x to 5.0](https://github.com/bernie-g/geckolib/wiki/Geckolib-5-Changes)
 
 TBA
 
