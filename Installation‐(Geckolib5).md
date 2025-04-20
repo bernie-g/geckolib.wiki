@@ -72,7 +72,6 @@ dependencies {
 }
 ```
 </details>
-</details>
 
 Don't forget to add the `geckolib_version` property to your gradle.properties:
 
@@ -81,6 +80,8 @@ geckolib_version=??? Replace this with the current latest version of GeckoLib fr
 ```
 
 Then refresh gradle and you should be good to go!
+
+</details>
 
 ## Multiloader
 GeckoLib is a multiloader project. Use the `common` package on the maven repository for your common module as necessary
