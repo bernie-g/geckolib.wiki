@@ -4,6 +4,11 @@ GeckoLib5 was once again a substantial overhaul of the entire library. Unlike Ge
 Fundamentally, these changes may feel like a slight downgrade to the developer experience, but this was a requirement of Mojang's new rendering changes, and ultimately represents a significant improvement to performance and capability in the future as Mojang moves to things like native shaders, multi-threaded rendering, and more.
 
 # Table of Contents
+- [Changes Summary](#changes-summary)
+  - [Class Renames](#class-renames)
+  - [Class Removals](#class-removals)
+  - [Package Changes](#package-changes)
+  - [Method Renames](#method-renames)
 
 # Changes
 > [!NOTE]
