@@ -53,6 +53,8 @@
 
 <details><summary>Geckolib 5</summary>
 
+- [Installation](https://github.com/bernie-g/geckolib/wiki/Installation-(Geckolib5))
+
 TBA
 
 </details>
