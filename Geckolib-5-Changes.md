@@ -4,3 +4,38 @@ GeckoLib5 was once again a substantial overhaul of the entire library. Unlike Ge
 Fundamentally, these changes may feel like a slight downgrade to the developer experience, but this was a requirement of Mojang's new rendering changes, and ultimately represents a significant improvement to performance and capability in the future as Mojang moves to things like native shaders, multi-threaded rendering, and more.
 
 # Table of Contents
+
+# Changes
+> [!NOTE]
+> This page does not constitute a complete list of all changes. It merely lists the bulk of them, aiming to cover critical or notable changes especially.
+
+## Changes Summary
+### Class Renames
+- `Keyframes` -> `KeyframeMarkers`
+- `GeckoLibCache` -> `GeckoLibResources`
+- `GeoEntityRenderState` -> `GeoRenderState`
+
+### Class Removals
+- `EntityModelData`
+- `DeferredGeoRenderProvider`
+- `InternalUtil`
+- `FileLoader`
+- `Color`
+- `DynamicGeoBlockRenderer`
+- `DynamicGeoEntityRenderer`
+- `DynamicGeoItemRenderer`
+- `AnimationPointQueue`
+
+### Package Changes
+The below classes were not removed, but had their package location changed
+- `AnimatableManager`
+- `ContextAwareAnimatableManager`
+- `AnimationController`
+- `AnimationProcessor`
+- `AnimationState`
+- `AutoPlayingSoundKeyframeHandler`
+
+### Method Renames
+- `AnimatableManager#setData` -> `AnimatableManager#setAnimatableData`
+- `AutoGlowingTexture#getEmissiveResource` -> `AutoGlowingTexture##getOrCreateEmissiveTexture`
+- `AnimationController#process` -> `AnimationController#startTick`
