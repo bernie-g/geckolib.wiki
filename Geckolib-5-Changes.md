@@ -11,6 +11,7 @@ Fundamentally, these changes may feel like a slight downgrade to the developer e
   - [Class Removals](#class-removals)
   - [Package Changes](#package-changes)
   - [Method Renames](#method-renames)
+- [Glowmasks](#glowmasks)
 
 # Changes
 > [!NOTE]
@@ -92,3 +93,8 @@ The below classes were not removed, but had their package location changed
 - `AnimatableManager#setData` -> `AnimatableManager#setAnimatableData`
 - `AutoGlowingTexture#getEmissiveResource` -> `AutoGlowingTexture##getOrCreateEmissiveTexture`
 - `AnimationController#process` -> `AnimationController#startTick`
+
+## Glowmasks
+As of 5.0, GeckoLib no longer supports mcmeta-based glowmasks. This was a rarely used and inefficient system anyway, and has been fully superceded by the tetxure-based glowmask.
+
+See the [Emissive Textures](https://github.com/bernie-g/geckolib/wiki/Emissive-Textures-(Geckolib5)) page for more details
