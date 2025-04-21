@@ -18,6 +18,7 @@ Fundamentally, these changes may feel like a slight downgrade to the developer e
 - [GeoModel Asset Paths](#geomodel-asset-paths)
 - [Glowmasks](#glowmasks)
 - [Molang Variables](#molang-variables)
+- ['Dynamic' Renderers](#dynamic-renderers)
 
 # Changes
 > [!NOTE]
@@ -161,9 +162,18 @@ The benefit to this is that neither GeckoLib nor the users need to ensure they m
 ## Glowmasks
 As of 5.0, GeckoLib no longer supports mcmeta-based glowmasks. This was a rarely used and inefficient system anyway, and has been fully superceded by the tetxure-based glowmask.
 
+Additionally, GeckoLib5 no longer modifies the base texture when using an emissive texture. This means that you can selectively/conditionally/dynamically apply a glowmask without having missing chunks of your texture.
+
 See the [Emissive Textures](https://github.com/bernie-g/geckolib/wiki/Emissive-Textures-(Geckolib5)) page for more details
 
 ## Molang Variables
 With the change to the render pipeline in 5.0, Molang [Variables](https://github.com/bernie-g/geckolib/blob/main/common/src/main/java/software/bernie/geckolib/loading/math/value/Variable.java) had to change. Previously, queries could be defined and updated at any time during the render process. This was a problem with a new instance-based rendering pipeline, because there's no animatable during rendering.
 
 To combat this, Molang Variables, and by extension all `MathValue`s, have been converted from a `DoubleSupplier` to a `ToDoubleFunction`, taking in the `AnimationState` from the current render pass. This allows for queries to be dynamic whilst still supporting an instance-based render pipeline.
+
+## 'Dynamic' Renderers
+In GeckoLib4, GeckoLib expanded upon its 'Dynamic' Renderers - a special renderer that allows for quickly swapping out textures or rendertypes for individual bones. With 1.21, this became impractical due to the changes in the way Mojang handled buffers.\
+GeckoLib patched this in an incredibly ugly way to attempt to keep the functionality while a better solution was being devised, but with 5.0 this became impractical to keep.
+
+Instead, GeckoLib now has [CustomBoneTextureGeoLayer](https://github.com/bernie-g/geckolib/blob/main/common/src/main/java/software/bernie/geckolib/renderer/layer/GeoRenderLayer.java).
+This is a GeoLayer that can be applied to any GeoRenderer, and allows for dynamic rendering of bones in much the same way that the previous DynamicRenderers worked, but in a much more efficient and stable manner.
