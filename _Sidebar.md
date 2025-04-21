@@ -56,6 +56,8 @@
 - [Installation](https://github.com/bernie-g/geckolib/wiki/Installation-(Geckolib5))
 - [Upgrading from GeckoLib4.x to 5.0](https://github.com/bernie-g/geckolib/wiki/Geckolib-5-Changes)
 - Basic
+  - [Making Json Models & Animations](https://github.com/bernie-g/geckolib/wiki/Making-Your-Models-(Blockbench))
+  - [Geo Models](https://github.com/bernie-g/geckolib/wiki/Geo-Models-(Geckolib5))
   - [RenderStates](https://github.com/bernie-g/geckolib/wiki/RenderStates-(Geckolib5))
 - Advanced
   - [Emissive/Glowing/Fullbright Textures](https://github.com/bernie-g/geckolib/wiki/Emissive-Textures-(Geckolib5))
