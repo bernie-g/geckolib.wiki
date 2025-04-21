@@ -11,6 +11,7 @@ Fundamentally, these changes may feel like a slight downgrade to the developer e
   - [Class Removals](#class-removals)
   - [Package Changes](#package-changes)
   - [Method Renames](#method-renames)
+- [AnimationState and AnimationTest](#animationstate-and-animationtest)
 - [GeoModel Asset Paths](#geomodel-asset-paths)
 - [Glowmasks](#glowmasks)
 - [Molang Variables](#molang-variables)
@@ -95,6 +96,14 @@ The below classes were not removed, but had their package location changed
 - `AnimatableManager#setData` -> `AnimatableManager#setAnimatableData`
 - `AutoGlowingTexture#getEmissiveResource` -> `AutoGlowingTexture##getOrCreateEmissiveTexture`
 - `AnimationController#process` -> `AnimationController#startTick`
+
+## AnimationState and AnimationTest
+In GeckoLib4, users would take an instance of `AnimationState` in their controller predicates, using it to handle the animation stages and playstate. This caused issues with users confusing the class with the vanilla AnimationState class, and it also posed a problem when introducing the RenderState object.
+
+To rectify these issues, the AnimationController predicate will now provide an instance of [AnimationTest](https://github.com/bernie-g/geckolib/blob/main/common/src/main/java/software/bernie/geckolib/animatable/processing/AnimationTest.java). It works mostly the same way, but splitting it into its own object meant I could hide away the parts that aren't relevant to you at the time of the predicate, eliminate some naming confusion.
+
+> [!NOTE]
+> `AnimationState` still exists, but it has been moved and repurposed. It is now an internal class used for handling the animation state for the render pass. You generally shouldn't need to interact with it outside of custom Molang queries.
 
 ## GeoModel Asset Paths
 Traditionally with `GeoModels`, you would either use one of the Defaulted variants, or override the `getModelResource` and `getAnimationResource` methods to return your asset paths.
