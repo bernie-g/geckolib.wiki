@@ -5,6 +5,7 @@ Fundamentally, these changes may feel like a slight downgrade to the developer e
 
 # Table of Contents
 - [Conceptual Changes](#conceptual-changes)
+- [Asset Changes](#asset-changes)
 - [Changes Summary](#changes-summary)
   - [Class Renames](#class-renames)
   - [Class Removals](#class-removals)
@@ -49,6 +50,15 @@ More information can be found on the [RenderStates](https://github.com/bernie-g/
 After extracting and filling the RenderState, the renderer will then move on to actually rendering. It will use the information given to it in the RenderState to perform all rendering operations, including animation handling and processing.
 
 This stage is mostly unchanged, with the exception that the animatable is no longer available.
+
+## Asset Changes
+> [!IMPORTANT]
+> With the move to GeckoLib5, the decision was made to move GeckoLib's assets into its own directory, to prevent the recurring issue of asset location clashes.
+As of 5.0, you will need to move your assets as below:
+- Models (geo.json): `/assets/<modid>/geckolib/models/`
+- Animations (.animation.json): `/assets/<modid>/geckolib/animations/`
+
+Where `/assets/<modid>/` is your mod's normal assets location
 
 ## Changes Summary
 ### Class Renames
