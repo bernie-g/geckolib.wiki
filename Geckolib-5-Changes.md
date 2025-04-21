@@ -11,6 +11,7 @@ Fundamentally, these changes may feel like a slight downgrade to the developer e
   - [Class Removals](#class-removals)
   - [Package Changes](#package-changes)
   - [Method Renames](#method-renames)
+- [RenderStates](#renderstates)
 - [AnimationState and AnimationTest](#animationstate-and-animationtest)
 - [GeoModel Asset Paths](#geomodel-asset-paths)
 - [Glowmasks](#glowmasks)
@@ -48,7 +49,7 @@ This data will then be what gets passed through to the renderer for the renderin
 
 All GeoModels, GeoRenderLayers, and other Renderers give access to the RenderState at fill time, to add additional data as needed.
 
-More information can be found on the [RenderStates](https://github.com/bernie-g/geckolib/wiki/RenderStates-(Geckolib5)) page
+More information can be found in the [RenderStates](#renderstates) section
 
 ##### Rendering
 After extracting and filling the RenderState, the renderer will then move on to actually rendering. It will use the information given to it in the RenderState to perform all rendering operations, including animation handling and processing.
@@ -96,6 +97,9 @@ The below classes were not removed, but had their package location changed
 - `AnimatableManager#setData` -> `AnimatableManager#setAnimatableData`
 - `AutoGlowingTexture#getEmissiveResource` -> `AutoGlowingTexture##getOrCreateEmissiveTexture`
 - `AnimationController#process` -> `AnimationController#startTick`
+
+## RenderStates
+
 
 ## AnimationState and AnimationTest
 In GeckoLib4, users would take an instance of `AnimationState` in their controller predicates, using it to handle the animation stages and playstate. This caused issues with users confusing the class with the vanilla AnimationState class, and it also posed a problem when introducing the RenderState object.
