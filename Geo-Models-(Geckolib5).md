@@ -2,16 +2,16 @@ Geo models are GeckoLib's way of tying together your animatable's resource (json
 
 All animatable objects in GeckoLib have a Geo Model of some kind, and as such it is required that you create one for each that you make.
 
-# Creating a Geo Model
+## Creating a Geo Model
 To create a new `Geo Model`, simply make a class that extends [GeoModel](https://github.com/bernie-g/geckolib/blob/main/common/src/main/java/software/bernie/geckolib/model/GeoModel.java), then implement all the required methods:
 
-### getModelResource
+#### getModelResource
 This method should return the relative `ResourceLocation` path to your model `json` file for this animatable
 
-### getTextureResource
+#### getTextureResource
 This method should return the relative `ResourceLocation` path to your texture file for this animatable
 
-### getAnimationResource
+#### getAnimationResource
 This method should return the relative `ResourceLocation` path to your animation `json` file for this animatable
 
 > [!TIP]
