@@ -1,6 +1,5 @@
 # Table of Contents
-- [Steps](#steps)
-- [Full Video Guides](#full-video-guides)
+- [Quick Steps](#quick-steps)
 - [The Entity Class](#the-entity-class)
   - [Example Entity Class](#example-entity-class)
 - [The Renderer](#the-renderer)
@@ -11,29 +10,15 @@
   - [I'm using the DefaultAnimations#genericAttackAnimation controller, but it's only doing part of the animation before stopping!](#im-using-the-defaultanimationsgenericattackanimation-controller-but-its-only-doing-part-of-the-animation-before-stopping)
   - [I can't replay an animation after it has played](#i-cant-replay-an-animation-after-it-has-played)
 
-# Steps
+# Quick Steps
 Creating a GeckoLib entity requires the following steps:
 1. [Creating your Blockbench Model](https://github.com/bernie-g/geckolib/wiki/Making-Your-Models-(Blockbench))
-2. [Creating your Geo Model](https://github.com/bernie-g/geckolib/wiki/Geo-Models-(Geckolib4))
+2. [Creating your Geo Model](https://github.com/bernie-g/geckolib/wiki/Geo-Models-(Geckolib5))
 3. Creating your entity class
 4. Creating and registering your renderer
 
 Steps #1 and #2 will not be covered on this page, instead visit their respective links for info.
 This page will focus on steps #3 and #4
-
-# Full Video Guides
-<details>
-<summary>Neo/Forge</summary>
-
-<a href="https://www.youtube.com/watch?v=6ycbDR4hAkI"><img src="http://img.youtube.com/vi/6ycbDR4hAkI/0.jpg" width="220"></a>
-
-</details>
-<details>
-<summary>Fabric</summary>
-
-<a href="https://www.youtube.com/watch?v=pmoAtMbQYog"><img src="http://img.youtube.com/vi/pmoAtMbQYog/0.jpg" width="220"></a>
-
-</details>
     
 # The Entity Class
 <details>
@@ -59,7 +44,7 @@ Next, we'll override `getAnimatableInstanceCache` in our entity class if it hasn
 
 And finally, override `registerControllers` in your entity class. This method is called when your entity is first being used for animations, and is where you define your actual animation handling.
 
-Your class is all set up! The only thing left to do is [define your animations](https://github.com/bernie-g/geckolib/wiki/Defining-Animations-in-Code-(Geckolib4)) in `registerControllers`
+Your class is all set up! The only thing left to do is [define your animations](https://github.com/bernie-g/geckolib/wiki/Defining-Animations-in-Code-(Geckolib5)) in `registerControllers`
 
 ### Example Entity Class
 ```java
@@ -101,11 +86,11 @@ The renderer will take the render context and your Geo Model instance.
 
 ### Example Entity Renderer
 ```java
-    public class ExampleEntityRenderer extends GeoEntityRenderer<ExampleEntity> {
-        public ExampleEntityRenderer(EntityRendererProvider.Context context) {
-            super(context, new ExampleEntityModel());
-        }
+public class ExampleEntityRenderer<R extends LivingEntityRenderState & GeoRenderState> extends GeoEntityRenderer<ExampleEntity, R> {
+    public ExampleEntityRenderer(EntityRendererProvider.Context context) {
+        super(context, new ExampleEntityModel());
     }
+}
 ```
 
 # Common Issues
