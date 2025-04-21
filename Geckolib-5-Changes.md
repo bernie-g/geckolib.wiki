@@ -171,6 +171,8 @@ Now, GeoRenderers have 3 generic types:
 - `O`: The type of associated data the renderer uses when extracting the render state (or `Void` if not applicable)
 - `R`: The base type of RenderState the renderer uses
 
+This also extends to GeoRenderLayers, and so it can pay to be wary of the generic types that the base renderers use.
+
 ## Glowmasks
 As of 5.0, GeckoLib no longer supports mcmeta-based glowmasks. This was a rarely used and inefficient system anyway, and has been fully superceded by the tetxure-based glowmask.
 
