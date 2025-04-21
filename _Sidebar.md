@@ -59,7 +59,6 @@
   - [RenderStates](https://github.com/bernie-g/geckolib/wiki/RenderStates-(Geckolib5))
 - Advanced
   - [Emissive/Glowing/Fullbright Textures](https://github.com/bernie-g/geckolib/wiki/Emissive-Textures-(Geckolib5))
-TBA
 
 </details>
 
