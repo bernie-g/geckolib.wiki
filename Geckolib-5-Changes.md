@@ -13,6 +13,7 @@ Fundamentally, these changes may feel like a slight downgrade to the developer e
   - [Method Renames](#method-renames)
 - [GeoModel Asset Paths](#geomodel-asset-paths)
 - [Glowmasks](#glowmasks)
+- [Molang Variables](#molang-variables)
 
 # Changes
 > [!NOTE]
@@ -126,3 +127,8 @@ The benefit to this is that neither GeckoLib nor the users need to ensure they m
 As of 5.0, GeckoLib no longer supports mcmeta-based glowmasks. This was a rarely used and inefficient system anyway, and has been fully superceded by the tetxure-based glowmask.
 
 See the [Emissive Textures](https://github.com/bernie-g/geckolib/wiki/Emissive-Textures-(Geckolib5)) page for more details
+
+## Molang Variables
+With the change to the render pipeline in 5.0, Molang [Variables](https://github.com/bernie-g/geckolib/blob/main/common/src/main/java/software/bernie/geckolib/loading/math/value/Variable.java) had to change. Previously, queries could be defined and updated at any time during the render process. This was a problem with a new instance-based rendering pipeline, because there's no animatable during rendering.
+
+To combat this, Molang Variables, and by extension all `MathValue`s, have been converted from a `DoubleSupplier` to a `ToDoubleFunction`, taking in the `AnimationState` from the current render pass. This allows for queries to be dynamic whilst still supporting an instance-based render pipeline.
