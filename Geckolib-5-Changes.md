@@ -25,7 +25,10 @@ This continued to expand in scope throughout the various 1.21 version updates. A
 ## GeckoLib's Changes
 GeckoLib, for its part, had to acknowledge Mojang's move to a separate rendering pipeline. This was problematic however, as GeckoLib was built from the ground up on the idea that the renderer <u>always</u> had ownership of the object it was rendering, at all times. Everything right down from the renderer itself, to the way GeckoLib parsed Molang, operated on the paradigm of render target ownership.
 
-
+To ready itself for the incoming changes, and adapt to Mojang's current pipeline plans, 5.0 makes a few notable conceptual changes:
+1. All renderers now operate on the principle that the rendered object is not accessible at the time of rendering. This means that all renderers operate on a __RenderState__, which caches the data extracted from the rendered object, before leaving that object behind.
+2. All renderers, aswell as the Molang and animation pipelines all operate as instanced, disallowing any perpetual state management between render passes
+3. All render data for rendering (including Molang queries and associated data) must be pre-computed before being passed to the render.
 
 ## Changes Summary
 ### Class Renames
