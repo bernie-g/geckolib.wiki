@@ -19,6 +19,7 @@ Fundamentally, these changes may feel like a slight downgrade to the developer e
 - [Glowmasks](#glowmasks)
 - [Molang Variables](#molang-variables)
 - ['Dynamic' Renderers](#dynamic-renderers)
+- [TextureLayerGeoLayer](#texturelayergeolayer)
 
 # Changes
 > [!NOTE]
@@ -177,3 +178,9 @@ GeckoLib patched this in an incredibly ugly way to attempt to keep the functiona
 
 Instead, GeckoLib now has [CustomBoneTextureGeoLayer](https://github.com/bernie-g/geckolib/blob/main/common/src/main/java/software/bernie/geckolib/renderer/layer/GeoRenderLayer.java).
 This is a GeoLayer that can be applied to any GeoRenderer, and allows for dynamic rendering of bones in much the same way that the previous DynamicRenderers worked, but in a much more efficient and stable manner.
+
+## TextureLayerGeoLayer
+New to GeckoLib5 is a a built-in helper GeoLayer called [TextureLayerGeoLayer](https://github.com/bernie-g/geckolib/blob/main/common/src/main/java/software/bernie/geckolib/renderer/layer/TextureLayerGeoLayer.java).
+
+This is a quick render layer that allows you to define a second render pass for the same model, rendering a second pass with minimal additional effort.\
+This is useful for things like secondary texture layers.
