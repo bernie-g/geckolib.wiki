@@ -22,13 +22,33 @@ Beginning in 1.21, Mojang began to make moves towards separating the game thread
 The reason for this was somewhat unclear at the beginning, although eagle-eyed developers could see the direction it was heading.\
 This continued to expand in scope throughout the various 1.21 version updates. At first, GeckoLib obscured the changes, by simply ignoring vanilla and holding onto the entity throughout the process. It has become increasingly clear however that Mojang intends to not only continue with this change, but expand it into other rendering areas.
 
-## GeckoLib's Changes
+### GeckoLib's Changes
 GeckoLib, for its part, had to acknowledge Mojang's move to a separate rendering pipeline. This was problematic however, as GeckoLib was built from the ground up on the idea that the renderer <u>always</u> had ownership of the object it was rendering, at all times. Everything right down from the renderer itself, to the way GeckoLib parsed Molang, operated on the paradigm of render target ownership.
 
 To ready itself for the incoming changes, and adapt to Mojang's current pipeline plans, 5.0 makes a few notable conceptual changes:
 1. All renderers now operate on the principle that the rendered object is not accessible at the time of rendering. This means that all renderers operate on a __RenderState__, which caches the data extracted from the rendered object, before leaving that object behind.
 2. All renderers, aswell as the Molang and animation pipelines all operate as instanced, disallowing any perpetual state management between render passes
 3. All render data for rendering (including Molang queries and associated data) must be pre-computed before being passed to the render.
+
+#### What does this mean for you?
+For the most part, there's really only one key change you need to be aware of and adapt to: the RenderState.
+Now, for each renderer, there's two stages:
+1. RenderState extraction
+2. Rendering
+
+##### RenderState extraction
+At the start of each render pass, GeckoLib will create and [fill](https://github.com/bernie-g/geckolib/blob/999a39c6e9f9b70e8b52ba3aae6097f45e8125f0/common/src/main/java/software/bernie/geckolib/renderer/base/GeoRenderer.java#L142) a [GeoRenderState](https://github.com/bernie-g/geckolib/blob/999a39c6e9f9b70e8b52ba3aae6097f45e8125f0/common/src/main/java/software/bernie/geckolib/renderer/base/GeoRenderState.java) with the data necessary for rendering. By default, GeckoLib will provide a suite of existing data for you to use and re-use as needed, however you may want to add more for your own purposes. You can do this in [#addRenderData](https://github.com/bernie-g/geckolib/blob/999a39c6e9f9b70e8b52ba3aae6097f45e8125f0/common/src/main/java/software/bernie/geckolib/renderer/base/GeoRenderer.java#L136)
+
+This data will then be what gets passed through to the renderer for the rendering process. The animatable object (such as an Entity) will be forgotten immediately after this step, and will be unavailable to the renderer.
+
+All GeoModels, GeoRenderLayers, and other Renderers give access to the RenderState at fill time, to add additional data as needed.
+
+More information can be found on the [RenderStates](https://github.com/bernie-g/geckolib/wiki/RenderStates-(Geckolib5)) page
+
+##### Rendering
+After extracting and filling the RenderState, the renderer will then move on to actually rendering. It will use the information given to it in the RenderState to perform all rendering operations, including animation handling and processing.
+
+This stage is mostly unchanged, with the exception that the animatable is no longer available.
 
 ## Changes Summary
 ### Class Renames
@@ -55,6 +75,8 @@ The below classes were not removed, but had their package location changed
 - `AnimationProcessor`
 - `AnimationState`
 - `AutoPlayingSoundKeyframeHandler`
+- `GeoRenderer`
+- `GeckoLibItemSpecialRenderer`
 
 ### Method Renames
 - `AnimatableManager#setData` -> `AnimatableManager#setAnimatableData`
