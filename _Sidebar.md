@@ -58,6 +58,7 @@
 - Basic
   - [Making Json Models & Animations](https://github.com/bernie-g/geckolib/wiki/Making-Your-Models-(Blockbench))
   - [Geo Models](https://github.com/bernie-g/geckolib/wiki/Geo-Models-(Geckolib5))
+  - [GeckoLib Entity](https://github.com/bernie-g/geckolib/wiki/Geckolib-Entities-(Geckolib5))
   - [RenderStates](https://github.com/bernie-g/geckolib/wiki/RenderStates-(Geckolib5))
 - Advanced
   - [Emissive/Glowing/Fullbright Textures](https://github.com/bernie-g/geckolib/wiki/Emissive-Textures-(Geckolib5))
