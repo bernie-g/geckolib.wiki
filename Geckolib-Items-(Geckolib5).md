@@ -6,43 +6,29 @@ Ensure you're thoroughly reading the examples and descriptions on this page to d
 
 # Table of Contents
 - [Steps](#steps)
-- [Full Video Guides](#full-video-guides)
 - [The Item Class](#the-item-class)
   - [Triggerable Animations](#the-item-class)
   - [Perspective-Aware Animation Handling](#perspective-aware-animation-handling)
 - [The Renderer](#perspective-aware-animation-handling)
   - [Creating the Class](#perspective-aware-animation-handling)
   - [Registering the Renderer](#perspective-aware-animation-handling)
+- [The Item Json](#the-item-json)
 - [Example Item Class](#perspective-aware-animation-handling)
 - [Common Issues](#common-issues)
   - [My item is just a black & purple square](#my-item-is-just-a-black--purple-square)
-  - [My item is completely invisible](#common-issues)
   - [I can't replay an animation after it has played](#i-cant-replay-an-animation-after-it-has-played)
 
 # Steps
 Creating a GeckoLib item requires the following steps:
 1. [Creating your Blockbench Model](https://github.com/bernie-g/geckolib/wiki/Making-Your-Models-(Blockbench))
 2. [Creating your Geo Model](https://github.com/bernie-g/geckolib/wiki/Geo-Models-(Geckolib4))
-3. Creating your item display json
-4. Creating your item class
-5. Creating and registering your renderer
+3. Creating your item json
+4. Creating your item model json
+5. Creating your item class
+6. Creating and registering your renderer
 
 Steps #1 and #2 will not be covered on this page, instead visit their respective links for info.
-This page will focus on steps #3, #4, and #5
-
-# Full Video Guides
-<details>
-<summary>Neo/Forge</summary>
-
-<a href="https://www.youtube.com/watch?v=j3qNxdib6OU"><img src="http://img.youtube.com/vi/j3qNxdib6OU/0.jpg" width="220"></a>
-
-</details>
-<details>
-<summary>Fabric</summary>
-
-<a href="https://www.youtube.com/watch?v=lYn92EXExM0"><img src="http://img.youtube.com/vi/lYn92EXExM0/0.jpg" width="220"></a>
-
-</details>
+This page will focus on steps #3 through #6
 
 # The Item Class
 <details>
@@ -77,7 +63,7 @@ To rectify this, we need to do a couple extra things.
 ## Triggerable animations
 GeckoLib4 adds the ability to trigger animations remotely, from the server side. This greatly simplifies the process of handling animations from the server side.
 
-See: [Triggerable Animations](https://github.com/bernie-g/geckolib/wiki/Triggerable-Animations-(Geckolib4)) for more information
+See: [Triggerable Animations](https://github.com/bernie-g/geckolib/wiki/Triggerable-Animations-(Geckolib5)) for more information
 
 ## Perspective-Aware Animation Handling
 You may want your item's animations to only show in first-person, or only in third-person, or some other setup.
@@ -106,86 +92,6 @@ To make the renderer itself, just make a class that extends `GeoItemRenderer`, p
 ## Registering the Renderer
 Item renderers get registered a little differently to other renderers, and GeckoLib utilises the same system, so we need to be aware of the correct method of registration.
 
-<details>
-<summary>1.19.3->1.20.6</summary>
-
-Registering the renderer differs slightly between Forge and Fabric, so for convenience the below section is split into two.
-
-<details>
-<summary>Forge Registration</summary>
-
-### Using IClientItemExtensions
-On more modern versions of Forge, Forge provides a client-interfacing handler for item-specific functionalities.
-GeckoLib utilises this to render, so we'll need to implement this in our item class.
-
-See below for an example implementation of this:
-```java
-	@Override
-	public void initializeClient(Consumer<IClientItemExtensions> consumer) {
-		consumer.accept(new IClientItemExtensions() {
-			private ExampleItemRenderer renderer = null;
-			// Don't instantiate until ready. This prevents race conditions breaking things
-			@Override public BlockEntityWithoutLevelRenderer getItemStackRenderer() {
-				if (this.renderer == null)
-					this.renderer = new ExampleItemRenderer();
-
-				return renderer;
-			}
-		});
-	}
-```
-
-</details>
-
-<details>
-<summary>Fabric Registration</summary>
-
-GeckoLib implements a dynamic render retrieving system for animatable items, to allow for flexible render handling.
-We will use this to implement our GeoItem's renderer
-
-To do this, we need to do a few things.
-First, we create and cache a new renderProvider in our item. This is done via `GeoItem#makeRenderer`, and **MUST** be stored as `Supplier<Object>`
-
-```java
-private final Supplier<Object> renderProvider = GeoItem.makeRenderer(this);
-```
-
-Then, we override `getRenderProvider`, and return this provider
-
-```java
-@Override
-public Supplier<Object> getRenderProvider() {
-	return this.renderProvider;
-}
-```
-
-And finally, we override `createRenderer`, and give the consumer a new `RenderProvider`, which tells GeckoLib how to find our renderer.
-
-```java
-@Override
-public void createRenderer(Consumer<Object> consumer) {
-	consumer.accept(new RenderProvider() {
-		private ExampleItemRenderer renderer;
-
-		@Override
-		public BlockEntityWithoutLevelRenderer getCustomRenderer() {
-			if (this.renderer == null)
-				this.renderer = new ExampleItemRenderer();
-
-			return this.renderer;
-		}
-	});
-}
-```
-
-You can alternatively use Fabric's built-in item renderer registration method - though no guarantee is made for 100% compatibility with this option in the future if further functionality is required.
-
-</details>
-
-</details>
-<details>
-<summary>1.21.1+</summary>
-
 GeckoLib implements a dynamic render retrieving system for animatable items, to allow for flexible render handling.
 We will use this to implement our GeoItem's renderer
 
@@ -211,135 +117,30 @@ public void createGeoRenderer(Consumer<GeoRenderProvider> consumer) {
 
 You can alternatively use Forge/NeoForge/Fabric's built-in item renderer registration methods - though no guarantee is made for 100% compatibility with this option in the future if further functionality is required.
 
-</details>
+# The Item Json
+New to 1.21.4+ Minecraft, all items require an item json. This is *not* the same thing as the item model json.
+
+The item json goes in `assets/<modid>/items`, and must be named as the id of your item.\
+E.G. `my_item.json`
+
+The contents of this file should be as below:
+
+```json
+{
+  "model": {
+    "type": "minecraft:special",
+    "base": "<modid>:item/<item_id>",
+    "model": {
+      "type": "geckolib:geckolib"
+    }
+  }
+}
+```
+
+> [!IMPORTANT]
+> "base" should be targeted at your item's model json (the one in `/models/item/`)
 
 # Example Item Class
-<details>
-<summary>1.19.3->1.20.6</summary>
-
-<details>
-<summary>Forge</summary>
-
-```java
-public class ExampleItem extends Item implements GeoItem {
-	private static final RawAnimation ACTIVATE_ANIM = RawAnimation.begin().thenPlay("use.activate");
-	private final AnimatableInstanceCache cache = GeckoLibUtil.createInstanceCache(this);
-
-	public ExampleItem(Properties properties) {
-		super(properties);
-
-		// Register our item as server-side handled.
-		// This enables both animation data syncing and server-side animation triggering
-		SingletonGeoAnimatable.registerSyncedAnimatable(this);
-	}
-
-	// Utilise the existing forge hook to define our custom renderer
-	@Override
-	public void initializeClient(Consumer<IClientItemExtensions> consumer) {
-		consumer.accept(new IClientItemExtensions() {
-			private ExampleItemRenderer renderer;
-
-			@Override
-			public BlockEntityWithoutLevelRenderer getCustomRenderer() {
-				if (this.renderer == null)
-					this.renderer = new ExampleItemRenderer();
-
-				return this.renderer;
-			}
-		});
-	}
-
-	@Override
-	public void registerControllers(AnimatableManager.ControllerRegistrar controllers) {
-		controllers.add(new AnimationController<>(this, "Activation", 0, state -> PlayState.STOP)
-				.triggerableAnim("activate", ACTIVATE_ANIM));
-				// We've marked the "activate" animation as being triggerable from the server
-	}
-
-	// Let's handle our use method so that we activate the animation when right-clicking while holding the box
-	@Override
-	public InteractionResultHolder<ItemStack> use(Level level, Player player, InteractionHand hand) {
-		if (level instanceof ServerLevel serverLevel)
-			triggerAnim(player, GeoItem.getOrAssignId(player.getItemInHand(hand), serverLevel), "Activation", "activate");
-
-		return super.use(level, player, hand);
-	}
-
-	@Override
-	public AnimatableInstanceCache getAnimatableInstanceCache() {
-		return this.cache;
-	}
-}
-```
-
-</details>
-
-<details>
-<summary>Fabric</summary>
-
-```java
-public final class ExampleItem extends Item implements GeoItem {
-	private static final RawAnimation ACTIVATE_ANIM = RawAnimation.begin().thenPlay("use.activate");
-	private final AnimatableInstanceCache cache = GeckoLibUtil.createInstanceCache(this);
-	private final Supplier<Object> renderProvider = GeoItem.makeRenderer(this);
-
-	public ExampleItem(Properties properties) {
-		super(properties);
-
-		// Register our item as server-side handled.
-		// This enables both animation data syncing and server-side animation triggering
-		SingletonGeoAnimatable.registerSyncedAnimatable(this);
-	}
-
-	// Utilise our own render hook to define our custom renderer
-	@Override
-	public void createRenderer(Consumer<Object> consumer) {
-		consumer.accept(new RenderProvider() {
-			private ExampleItemRenderer renderer;
-
-			@Override
-			public BlockEntityWithoutLevelRenderer getCustomRenderer() {
-				if (this.renderer == null)
-					this.renderer = new ExampleItemRenderer();
-
-				return this.renderer;
-			}
-		});
-	}
-
-	@Override
-	public Supplier<Object> getRenderProvider() {
-		return this.renderProvider;
-	}
-
-	@Override
-	public void registerControllers(AnimatableManager.ControllerRegistrar controllers) {
-		controllers.add(new AnimationController<>(this, "Activation", 0, state -> PlayState.STOP)
-				.triggerableAnim("activate", ACTIVATE_ANIM));
-				// We've marked the "activate" animation as being triggerable from the server
-	}
-
-	// Let's handle our use method so that we activate the animation when right-clicking while holding the box
-	@Override
-	public InteractionResultHolder<ItemStack> use(Level level, Player player, InteractionHand hand) {
-		if (level instanceof ServerLevel serverLevel)
-			triggerAnim(player, GeoItem.getOrAssignId(player.getItemInHand(hand), serverLevel), "Activation", "activate");
-
-		return super.use(level, player, hand);
-	}
-
-	@Override
-	public AnimatableInstanceCache getAnimatableInstanceCache() {
-		return this.cache;
-	}
-}
-```
-
-</details>
-</details>
-<details>
-
-<summary>1.21.1+</summary>
 
 ```java
 public final class ExampleItem extends Item implements GeoItem {
@@ -351,7 +152,7 @@ public final class ExampleItem extends Item implements GeoItem {
 
 		// Register our item as server-side handled.
 		// This enables both animation data syncing and server-side animation triggering
-		SingletonGeoAnimatable.registerSyncedAnimatable(this);
+		GeoItem.registerSyncedAnimatable(this);
 	}
 
 	// Utilise our own render hook to define our custom renderer
@@ -393,16 +194,9 @@ public final class ExampleItem extends Item implements GeoItem {
 }
 ```
 
-</details>
-
 # Common Issues
 ## My item is just a black & purple square
-You haven't put in an item model json (the one in the `models/item` folder). **All** items need an item model json.
-
-## My item is completely invisible
-Your item model json (the one in your `models/item` folder) is missing a bit that says `"parent": "builtin/entity"`. 
-
-Add it manually as needed
+You haven't put in an item json (the one in the `assets/<modid>/items` folder). **All** items need an item json.
 
 ## I can't replay an animation after it has played
 You have either forgotten to reset the animation after should have completed (see: [`DefaultAnimations#genericAttackController`](https://github.com/bernie-g/geckolib/blob/749fd12dcb0da75cd64d02a659b7865964b2f956/common/src/main/java/software/bernie/geckolib/constant/DefaultAnimations.java#L163)),
