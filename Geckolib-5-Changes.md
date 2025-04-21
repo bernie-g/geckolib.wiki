@@ -12,6 +12,8 @@ Fundamentally, these changes may feel like a slight downgrade to the developer e
   - [Package Changes](#package-changes)
   - [Method Renames](#method-renames)
 - [RenderStates](#renderstates)
+  - [Entity RenderStates](#entity-renderstates)
+  - [Extending GeoRenderState](#extending-georenderstate)
 - [AnimationState and AnimationTest](#animationstate-and-animationtest)
 - [GeoModel Asset Paths](#geomodel-asset-paths)
 - [Glowmasks](#glowmasks)
@@ -99,7 +101,27 @@ The below classes were not removed, but had their package location changed
 - `AnimationController#process` -> `AnimationController#startTick`
 
 ## RenderStates
+RenderStates are Minecraft's way of storing information relating to an object being rendered, without holding onto the object itself. The idea behind this is that all information stored in a RenderState is a thread-safe snapshot of the object being rendered, so that rendering itself can be performed on another thread entirely.
 
+GeckoLib jumps on this concept, extending it to all of its renderers.
+All of GeckoLib's renderers now utilise a [GeoRenderState](https://github.com/bernie-g/geckolib/blob/main/common/src/main/java/software/bernie/geckolib/renderer/base/GeoRenderState.java).
+This operates on a [DataTicket](https://github.com/bernie-g/geckolib/blob/main/common/src/main/java/software/bernie/geckolib/constant/DataTickets.java) basis.
+
+Prior to passing the renderer off to render, each GeoRenderer calls to `#captureDefaultRenderData`, which fills in the default DataTickets for that renderer to operate. Additionally, it calls to `#addRenderData`, which is where you would add your own DataTickets as necessary.
+After that, it additionally checks each added `GeoRenderLayer` for additional data, the `GeoModel`, and also fires the an event/callback for external handling.
+
+### Entity RenderStates
+As of 1.21.5, vanilla only does RenderStates for Entity rendering, beginning with `EntityRenderState`, although they have explicitly stated they plan to bring them to all other areas of rendering in the near future.
+
+GeckoLib injects `GeoRenderState` into all EntityRenderStates, meaning that if you are using a GeoEntityRenderer, your GeoRenderState is also an EntityRenderState, and vice-versa. You can safely cast between the two as needed, since EntityRenderState has additional values that might be useful.
+
+Additionally, GeoEntityRenderer will automatically implement a `LivingEntityRenderState` instead, if your animatable is a `LivingEntity`.
+
+### Extending GeoRenderState
+In vanilla, Mojang extends EntityRenderState with subclasses (LivingEntityRenderState, etc) to add more variables. GeckoLib also supports this, though it doesn't recommend you do so.
+
+The reason for this is simple:\
+GeoRenderStates are indefinitely extendable, as their data is simply a map of DataTickets to their values. Using DataTickets rather than a custom class means that other mods can soft-depend on you much easier, and not have to worry about classloading, generic-type resolution, or casting.
 
 ## AnimationState and AnimationTest
 In GeckoLib4, users would take an instance of `AnimationState` in their controller predicates, using it to handle the animation stages and playstate. This caused issues with users confusing the class with the vanilla AnimationState class, and it also posed a problem when introducing the RenderState object.
