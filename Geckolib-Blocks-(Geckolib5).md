@@ -8,7 +8,6 @@ Your `BlockEntity` should then implement `GeoBlockEntity`, not the block itself.
 
 # Table of Contents
 - [Steps](#steps)
-- [Full Video Guides](#full-video-guides)
 - [The Block Class](#the-block-class)
   - [Disabling the Vanilla Renderer](#disabling-the-vanilla-renderer)
 - [The BlockEntity Class](#the-blockentity-class)
@@ -20,7 +19,7 @@ Your `BlockEntity` should then implement `GeoBlockEntity`, not the block itself.
 # Steps
 Creating a GeckoLib block requires the following steps:
 1. [Creating your Blockbench Model](https://github.com/bernie-g/geckolib/wiki/Making-Your-Models-(Blockbench))
-2. [Creating your Geo Model](https://github.com/bernie-g/geckolib/wiki/Geo-Models-(Geckolib4))
+2. [Creating your Geo Model](https://github.com/bernie-g/geckolib/wiki/Geo-Models-(Geckolib5))
 3. Creating your block and associated blockentity classes
 4. Disabling block rendering for your block
 5. Creating and registering your renderer
@@ -28,33 +27,17 @@ Creating a GeckoLib block requires the following steps:
 Steps #1 and #2 will not be covered on this page, instead visit their respective links for info.
 This page will focus on steps #3, #4, and #5
 
-# Full Video Guides
-<a href="https://www.youtube.com/watch?v=3PQLbNxMVUY"><img src="http://img.youtube.com/vi/3PQLbNxMVUY/0.jpg" width="220"></a>
-<a href="https://www.youtube.com/watch?v=XOBtmjNA14Q"><img src="http://img.youtube.com/vi/XOBtmjNA14Q/0.jpg" width="220"></a>
-
 # The Block Class
 This guide won't guide you through creating and registering a block specifically. If you need instruction on creating a block, seek a tutorial that does so.
 
 Once you have your block class, ensure you have it marked as a blockentity by implementing `EntityBlock`, or any of its subclasses.
 Then, in the `newBlockEntity` method that you'll be told to override, return a new instance of your `BlockEntity`
 
-## Disabling the Vanilla Renderer
-By default, Minecraft will search for a blockstate file in your assets folder to figure out how to render your block. Since the GeckoLib renderer doesn't render based on a blockstate, we need to tell the game not to bother looking.
-
-To do this, we need to override the `getRenderShape` method in our block class, and return the `ENTITYBLOCK_ANIMATED` type
-E.G.
-```java
-    @Override
-    public RenderShape getRenderShape(BlockState state) {
-        return RenderShape.ENTITYBLOCK_ANIMATED;
-    }
-```
-
 # The BlockEntity Class
 <details>
 <summary>Quick Summary</summary>
 
-1. implement [`GeoBlockEntity`](https://github.com/bernie-g/geckolib/blob/main/common/src/main/java/software/bernie/geckolib/animatable/GeoBlockEntity.java)
+1. Implement [`GeoBlockEntity`](https://github.com/bernie-g/geckolib/blob/main/common/src/main/java/software/bernie/geckolib/animatable/GeoBlockEntity.java)
 2. Override `getAnimatableInstanceCache` and `registerControllers`
 3. Instantiate a new `AnimatableInstanceCache` via `GeckoLibUtil.createInstanceCache(this)` at the top of your blockentity class and return it in `getAnimatableInstanceCache`
 4. Add any controllers you want for animations in `registerControllers`
@@ -74,7 +57,7 @@ Next, we'll override `getAnimatableInstanceCache` in our blockentity class if it
 
 And finally, override `registerControllers` in your blockentity class. This method is called when your blockentity is first being used for animations, and is where you define your actual animation handling.
 
-Your class is all set up! The only thing left to do is [define your animations](https://github.com/bernie-g/geckolib/wiki/Defining-Animations-in-Code-(Geckolib4)) in `registerControllers`
+Your class is all set up! The only thing left to do is [define your animations](https://github.com/bernie-g/geckolib/wiki/Defining-Animations-in-Code-(Geckolib5)) in `registerControllers`
 
 ## Example BlockEntity Class
 ```java
