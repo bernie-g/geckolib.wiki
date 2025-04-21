@@ -16,6 +16,7 @@ Fundamentally, these changes may feel like a slight downgrade to the developer e
   - [Extending GeoRenderState](#extending-georenderstate)
 - [AnimationState and AnimationTest](#animationstate-and-animationtest)
 - [GeoModel Asset Paths](#geomodel-asset-paths)
+- [GeoRenderer Generic Types](#georenderer-generic-types)
 - [Glowmasks](#glowmasks)
 - [Molang Variables](#molang-variables)
 - ['Dynamic' Renderers](#dynamic-renderers)
@@ -159,6 +160,16 @@ The benefit to this is that neither GeckoLib nor the users need to ensure they m
 
 > [!WARNING]
 > This does not apply to `getTextureResource`, as vanilla uses this for its own purposes, and still expects the prefix and suffix
+
+## GeoRenderer Generic Types
+Traditionally, GeckoLib's GeoRenderer has a single generic type - the type of animatable it renders.
+
+With 5.0 and the advent of RenderStates, this changed.
+Now, GeoRenderers have 3 generic types:
+
+- `T`: The type of animatable it renders
+- `O`: The type of associated data the renderer uses when extracting the render state (or `Void` if not applicable)
+- `R`: The base type of RenderState the renderer uses
 
 ## Glowmasks
 As of 5.0, GeckoLib no longer supports mcmeta-based glowmasks. This was a rarely used and inefficient system anyway, and has been fully superceded by the tetxure-based glowmask.
