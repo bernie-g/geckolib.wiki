@@ -61,6 +61,7 @@
   - [GeckoLib Entity](https://github.com/bernie-g/geckolib/wiki/Geckolib-Entities-(Geckolib5))
   - [GeckoLib Block](https://github.com/bernie-g/geckolib/wiki/Geckolib-Blocks-(Geckolib5))
   - [GeckoLib Item](https://github.com/bernie-g/geckolib/wiki/Geckolib-Items-(Geckolib5))
+  - [GeckoLib Armor](https://github.com/bernie-g/geckolib/wiki/Geckolib-Armor-(Geckolib5))
   - [RenderStates](https://github.com/bernie-g/geckolib/wiki/RenderStates-(Geckolib5))
 - Advanced
   - [Emissive/Glowing/Fullbright Textures](https://github.com/bernie-g/geckolib/wiki/Emissive-Textures-(Geckolib5))
