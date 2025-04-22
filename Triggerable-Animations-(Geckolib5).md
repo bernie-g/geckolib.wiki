@@ -45,6 +45,7 @@ public ExampleItem(Properties properties) {
 ```
 
 ### Triggering
+#### Non-Armor
 Once that has been done, we can then call `triggerAnim` from the server side at any time, providing the controller name and the trigger name.
 
 E.G.
@@ -56,3 +57,24 @@ public InteractionResult use(Level level, Player player, InteractionHand hand) {
     return super.use(level, player, hand);
 }
 ```
+
+> [!TIP]
+> You can stop a triggered animation prematurely by calling `#stopTriggeredAnim`
+
+#### Armor
+Because GeckoLib armor is still technically an item, there's a separate method for handling worn-armor triggered animations.
+
+This is done in the exact same way as non-armor, however we use `#triggerArmorAnim` instead
+
+E.G.
+```java
+public InteractionResult use(Level level, Player player, InteractionHand hand) {
+    if (level instanceof ServerLevel serverLevel)
+        triggerArmorAnim(player, GeoItem.getOrAssignId(player.getItemBySlot(EquipmentSlot.HEAD), serverLevel), "motion_controller", "open_helmet");
+
+    return super.use(level, player, hand);
+}
+```
+
+> [!TIP]
+> You can stop a triggered armor animation prematurely by calling `#stopTriggeredArmorAnim`
