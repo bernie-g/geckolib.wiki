@@ -6,6 +6,8 @@ This is done through [GeoRenderLayer](https://github.com/bernie-g/geckolib/blob/
 When instantiating your renderer, you can add a new layer to be called at render time to render additional content.
 This is done by calling `addRenderLayer`, and passing a new instance of your layer renderer to it.
 
+Each GeoLayer will be called to render once, immediately after the main renderer has run.
+
 ## Example Usage
 ```java
 public class ExampleRenderer<R extends LivingEntityRenderState & GeoRenderState> extends GeoEntityRenderer<ExampleEntity, R> {
@@ -16,6 +18,9 @@ public class ExampleRenderer<R extends LivingEntityRenderState & GeoRenderState>
 	}
 }
 ```
+
+> [!WARNING]
+> If you are attempting to re-render the same model in your GeoLayer's `#render` method, then make sure you call `#reRender`, so that GeckoLib knows you're just rendering for a GeoLayer, and not a full render pass
 
 # Built-In Render Layers
 GeckoLib has a number of built-in GeoRenderLayers for ease of use, most of which require fairly minimal to no setup to use.
