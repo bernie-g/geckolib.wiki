@@ -69,6 +69,8 @@
   - [Keyframe Events](https://github.com/bernie-g/geckolib/wiki/Keyframe-Triggers-(Geckolib5))
   - [Emissive/Glowing/Fullbright Textures](https://github.com/bernie-g/geckolib/wiki/Emissive-Textures-(Geckolib5))
   - [Animated Textures](https://github.com/bernie-g/geckolib/wiki/Animated-Textures-(Geckolib5))
+  - [Molang](https://github.com/bernie-g/geckolib/wiki/Molang-(Geckolib5))
+  - [Triggerable Animations](https://github.com/bernie-g/geckolib/wiki/Triggerable-Animations-(Geckolib5))
 
 </details>
 
