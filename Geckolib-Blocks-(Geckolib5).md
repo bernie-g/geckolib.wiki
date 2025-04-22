@@ -75,8 +75,8 @@ public class ExampleBlockEntity extends BlockEntity implements GeoBlockEntity {
             controllers.add(new AnimationController<>(this, this::deployAnimController));
         }
         
-        protected <E extends ExampleEntity> PlayState deployAnimController(final AnimationState<E> state) {
-            return state.setAndContinue(DEPLOY_ANIM);
+        protected <E extends ExampleEntity> PlayState deployAnimController(final AnimationTest<E> animTest) {
+            return animTest.setAndContinue(DEPLOY_ANIM);
         }
     
         @Override
