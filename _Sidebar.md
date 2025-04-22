@@ -47,7 +47,7 @@
   - [Triggerable Animations](https://github.com/bernie-g/geckolib/wiki/Triggerable-Animations-(Geckolib4))
 - Miscellaneous
   - [Examples](https://github.com/bernie-g/geckolib/wiki/Examples-(Geckolib-4))
-  - [Split Sources Support](https://github.com/bernie-g/geckolib/wiki/Split-Sources-Support)
+  - [Split Sources Support](https://github.com/bernie-g/geckolib/wiki/Split-Sources-Support-(Geckolib4))
 
 </details>
 
@@ -71,6 +71,9 @@
   - [Animated Textures](https://github.com/bernie-g/geckolib/wiki/Animated-Textures-(Geckolib5))
   - [Molang](https://github.com/bernie-g/geckolib/wiki/Molang-(Geckolib5))
   - [Triggerable Animations](https://github.com/bernie-g/geckolib/wiki/Triggerable-Animations-(Geckolib5))
+- Miscellaneous
+  - [Examples](https://github.com/bernie-g/geckolib/wiki/Examples-(Geckolib-5))
+  - [Split Sources Support](https://github.com/bernie-g/geckolib/wiki/Split-Sources-Support-(Geckolib5))
 
 </details>
 
