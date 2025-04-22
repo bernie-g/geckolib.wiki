@@ -19,8 +19,8 @@ Creating a GeckoLib armor requires the following steps:
 5. Creating your item class
 6. Creating and registering your renderer
 
-Steps #1 and #2 will not be covered on this page, instead visit their respective links for info.
-Steps #3 and #4 are covered on the [Geckolib Items](https://github.com/bernie-g/geckolib/wiki/Geckolib-Items-(Geckolib5)) page
+Steps #1 and #2 will not be covered on this page, instead visit their respective links for info.\
+Steps #3 and #4 are covered on the [Geckolib Items](https://github.com/bernie-g/geckolib/wiki/Geckolib-Items-(Geckolib5)) page\
 This page will focus on steps #5 and #6
 
 # The Item Class
