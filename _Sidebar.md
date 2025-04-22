@@ -65,7 +65,10 @@
   - [RenderStates](https://github.com/bernie-g/geckolib/wiki/RenderStates-(Geckolib5))
   - [Defining Animations in Code](https://github.com/bernie-g/geckolib/wiki/Defining-Animations-in-Code-(Geckolib5))
 - Advanced
+  - [Render Layers](https://github.com/bernie-g/geckolib/wiki/Render-Layers-(Geckolib5))
+  - [Keyframe Events](https://github.com/bernie-g/geckolib/wiki/Keyframe-Triggers-(Geckolib5))
   - [Emissive/Glowing/Fullbright Textures](https://github.com/bernie-g/geckolib/wiki/Emissive-Textures-(Geckolib5))
+  - [Animated Textures](https://github.com/bernie-g/geckolib/wiki/Animated-Textures-(Geckolib5))
 
 </details>
 
