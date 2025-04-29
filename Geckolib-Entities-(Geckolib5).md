@@ -59,7 +59,7 @@ public class ExampleEntity extends PathfinderMob implements GeoEntity {
     
         @Override
         public void registerControllers(final AnimatableManager.ControllerRegistrar controllers) {
-            controllers.add(new AnimationController<>(this, "Flying", 5, this::flyAnimController));
+            controllers.add(new AnimationController<>("Flying", 5, this::flyAnimController));
         }
         
         protected <E extends ExampleEntity> PlayState flyAnimController(final AnimationTest<E> animTest) {
