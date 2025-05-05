@@ -7,7 +7,7 @@
   - [Example Entity Renderer](#example-entity-renderer)
 - [Common Issues](#common-issues)
   - [I get a crash when spawning my entity](#i-get-a-crash-when-spawning-my-entity)
-  - [I'm using the DefaultAnimations#genericAttackAnimation controller, but it's not swinging!](im-using-the-defaultanimationsgenericattackanimation-controller-but-its-not-swinging)
+  - [I'm using the DefaultAnimations#genericAttackAnimation controller, but it's not swinging!](#im-using-the-defaultanimationsgenericattackanimation-controller-but-its-not-swinging)
   - [I'm using the DefaultAnimations#genericAttackAnimation controller, but it's only doing part of the animation before stopping!](#im-using-the-defaultanimationsgenericattackanimation-controller-but-its-only-doing-part-of-the-animation-before-stopping)
   - [I can't replay an animation after it has played](#i-cant-replay-an-animation-after-it-has-played)
 
