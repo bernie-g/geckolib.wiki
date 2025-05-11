@@ -22,6 +22,7 @@ moving everything (yes, everything) over to it, we will begin to see the benefit
     - [Usage](#usage)
       - [Using DataTickets](#using-datatickets)
       - [Extending the default RenderState](#extending-the-default-renderstate)
+- [Covariant Types](#covariant-types)
 
 # How does this affect GeckoLib?
 GeckoLib is a rendering library. That means that any systemic changes Mojang decides to make to Minecraft; we have to account for.
@@ -69,7 +70,7 @@ This method is used to retrieve data that has already been stored on the `GeoRen
 Attempting to retrieve data that has not been stored previously will result in a crash. You are expected to either be in control of the data
 you are retrieving; and/or check if it exists prior to retrieving it.
 
-> [!INFO]
+> [!NOTE]
 > Data stored on the `GeoRenderState` may be null.
 
 #### [#hasGeckolibData](https://github.com/bernie-g/geckolib/blob/999a39c6e9f9b70e8b52ba3aae6097f45e8125f0/common/src/main/java/software/bernie/geckolib/renderer/base/GeoRenderState.java#L31)
@@ -100,7 +101,7 @@ From there, the renderer then calls a number of things:
 4. Events/Callbacks - Platform specific events or callbacks, allowing for other mods to add/modify RenderState data.
 5. `GeoModel#prepareForRenderPass` - A method provided for users (you) to add or modify data specific to that GeoMode in the GeoRenderState for the render pass.
 
-> [!NOTE]
+> [!INFO]
 > Some renderers (such as GeoEntityRenderer) may have a covariant type for its GeoRenderState, such as `EntityRenderState & GeoRenderState`
 > This is for renderers where vanilla already uses a RenderState class, which GeckoLib patches into.
 
@@ -129,3 +130,31 @@ There are two drawbacks to using this method however:
 GeckoLib is quite efficient in its usage of DataTickets for RenderStates, however nothing is as efficient as direct field access.\
 If you anticipate your renderer will be accessing/using your data excessively (such as a lot of on-screen objects simultaneously),
 then there <i>may</i> be some performance benefit to extending the class and using fields.
+
+# Covariant Types
+Because GeckoLib tries to work natively with Minecraft's existing systems, some renderers use covariant types for their RenderStates.\
+This means that the renderer uses a generic with <u>two</u> types, allowing the IDE to treat it as both, simultaneously.
+
+<details>
+<summary>Example</summary>
+
+```java
+public class GeoEntityRenderer<T extends Entity & GeoAnimatable, R extends EntityRenderState & GeoRenderState> extends EntityRenderer<T, R> implements GeoRenderer<T, Void, R> {}
+```
+
+This class uses two covariant types:
+- T - `Entity & GeoAnimatable`
+- R - `EntityRenderState & GeoRenderState`
+
+This means that wherever a method provides an argument of type `R`, the object is both an `EntityRenderState` and a `GeoRenderState`.
+</details>
+
+When extending a class that uses covariant types, remember that your generic should <i>also</i> be covariant.
+
+For example:
+```java
+public class ExampleEntityRenderer<R extends ExampleRenderState & GeoRenderState> extends GeoEntityRenderer<ExampleEntity, R> {}
+```
+
+This renderer uses a class that extends `EntityRenderState`. But because `GeoEntityRenderer` expects the RenderState to also be a `GeoRenderState`,
+we have to tell it that it's actually both, by defining this generic type.
