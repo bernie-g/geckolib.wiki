@@ -156,5 +156,5 @@ For example:
 public class ExampleEntityRenderer<R extends ExampleRenderState & GeoRenderState> extends GeoEntityRenderer<ExampleEntity, R> {}
 ```
 
-This renderer uses a class that extends `EntityRenderState`. But because `GeoEntityRenderer` expects the RenderState to also be a `GeoRenderState`,
+This renderer uses a class called `ExampleRenderState`, that extends `EntityRenderState`. But because `GeoEntityRenderer` expects the RenderState to also be a `GeoRenderState`,
 we have to tell it that it's actually both, by defining this generic type.
