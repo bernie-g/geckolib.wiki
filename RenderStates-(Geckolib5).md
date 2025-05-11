@@ -11,6 +11,18 @@ What this means is that the game is now free to render _simultaneously_ with the
 Currently, the game does not yet take advantage of this benefit while Mojang continues to work on the system, but once they have finished
 moving everything (yes, everything) over to it, we will begin to see the benefits. We could see <b><u>huge</b></u> FPS increases, among a number of other benefits.
 
+# Table of Contents
+- [How does this affect GeckoLib?](#how-does-this-affect-geckolib)
+  - [Mojang only does Entity RenderStates, why does GeckoLib do it for everything?](#mojang-only-does-entity-renderstates-why-does-geckolib-do-it-for-everything)
+  - [This is more annoying to work with than before!](#this-is-more-annoying-to-work-with-than-before)
+- [How does it work?](#how-does-it-work)
+  - [The GeoRenderState](#the-georenderstate)
+    - [Contents](#contents)
+    - [Default Handling](#default-handling)
+    - [Usage](#usage)
+      - [Using DataTickets](#using-datatickets)
+      - [Extending the default RenderState](#extending-the-default-renderstate)
+
 # How does this affect GeckoLib?
 GeckoLib is a rendering library. That means that any systemic changes Mojang decides to make to Minecraft; we have to account for.
 
