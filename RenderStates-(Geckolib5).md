@@ -81,7 +81,7 @@ This method should be used before `#getGeckolibData` if you don't know for sure 
 This method returns the data that has already been stored on the `GeoRenderState`.
 If no data has been stored via the given `DataTicket`, then it returns the provided fallback value instead.
 
-> [!INFO]
+> [!NOTE]
 > Data stored on the `GeoRenderState` may be null.
 
 ### Default Handling
@@ -100,7 +100,7 @@ From there, the renderer then calls a number of things:
 4. Events/Callbacks - Platform specific events or callbacks, allowing for other mods to add/modify RenderState data.
 5. `GeoModel#prepareForRenderPass` - A method provided for users (you) to add or modify data specific to that GeoMode in the GeoRenderState for the render pass.
 
-> [!INFO]
+> [!NOTE]
 > Some renderers (such as GeoEntityRenderer) may have a covariant type for its GeoRenderState, such as `EntityRenderState & GeoRenderState`
 > This is for renderers where vanilla already uses a RenderState class, which GeckoLib patches into.
 
