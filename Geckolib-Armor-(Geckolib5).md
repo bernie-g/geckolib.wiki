@@ -30,15 +30,15 @@ The only difference to normal items is that we normally extend ArmorItem instead
 
 ## Example Armor Item Class
 ```java
-public final class ExampleArmorItem extends ArmorItem implements GeoItem {
+public final class GeckoArmorItem extends Item implements GeoItem {
     // Create a custom DataTicket to check for the full set being worn
     // We will add this in our renderer
     public static final DataTicket<Boolean> HAS_FULL_SET_EFFECT = DataTicket.create("examplemod_has_full_set_effect", Boolean.class);
     
     private final AnimatableInstanceCache cache = GeckoLibUtil.createInstanceCache(this);
 
-    public ExampleArmorItem(Holder<ArmorMaterial> armorMaterial, ArmorItem.Type type, Properties properties) {
-        super(armorMaterial, type, properties);
+    public ExampleArmorItem(ArmorMaterial armorMaterial, ArmorType type, Properties properties) {
+	super(properties.humanoidArmor(armorMaterial, type));
     }
 
     // Create our armor model/renderer for Fabric and return it
