@@ -36,7 +36,7 @@ To do this, follow these steps:
 # Creating a New Model
 To create a new GeckoLib Model, go to `File` -> `New` -> `GeckoLib Animated Model`
 
-To choose your model type, go to `File` -> `GeckoLib Model Settings` and select your object type.
+To choose your model type, go to `File` -> `Project` and select your model type.
 
 # Converting an Existing Model
 If you have already created a bedrock or modded entity model, you can convert it to the GeckoLib format by going to `File` -> `Convert Project` -> Select `Geckolib Animated Model` 
