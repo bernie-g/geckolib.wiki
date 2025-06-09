@@ -9,7 +9,7 @@ To utilise the GeoRenderProvider system with split-sources, we have to take an e
 First, create your GeoItem class just like you normally would any GeoItem class (see [here](https://github.com/bernie-g/geckolib/wiki/Geckolib-Items-(Geckolib4)#example-item-class)).
 
 Then, follow the below steps:
-1. Create a `public` instance of `MutableObject<GeoRenderProvider>` in your item class as a final field
+1. Create a `public final` instance of `MutableObject<GeoRenderProvider>` in your item class as a final field
 2. In your `createGeoRenderer` method, pass the `getValue()` call from the MutableObject to the consumer
 3. In your client setup (ClientModInitializer on Fabric, or your client registration class on Neo/Forge), call `setValue()` on your registered item instance's cached `MutableObject`, passing your GeoRenderer instance as explained in the GeckoLib Items wiki page
 
