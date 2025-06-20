@@ -21,7 +21,7 @@ Ensure you're thoroughly reading the examples and descriptions on this page to d
 # Steps
 Creating a GeckoLib item requires the following steps:
 1. [Creating your Blockbench Model](https://github.com/bernie-g/geckolib/wiki/Making-Your-Models-(Blockbench))
-2. [Creating your Geo Model](https://github.com/bernie-g/geckolib/wiki/Geo-Models-(Geckolib4))
+2. [Creating your Geo Model](https://github.com/bernie-g/geckolib/wiki/Geo-Models-(Geckolib5))
 3. Creating your item json
 4. Creating your item display json
 5. Creating your item class
