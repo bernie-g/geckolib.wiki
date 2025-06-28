@@ -16,7 +16,7 @@ Ensure you're thoroughly reading the examples and descriptions on this page to d
 - [Example Item Class](#perspective-aware-animation-handling)
 - [Common Issues](#common-issues)
   - [My item is just a black & purple square](#my-item-is-just-a-black--purple-square)
-  - [My item is completely invisible](#common-issues)
+  - [My item is completely invisible](#my-item-is-completely-invisible)
   - [I can't replay an animation after it has played](#i-cant-replay-an-animation-after-it-has-played)
 
 # Steps
