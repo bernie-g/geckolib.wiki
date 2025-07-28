@@ -2,7 +2,7 @@ Molang is a power expression-based language that can be used to make complex and
 It does require surpassing a small learning curve to initially pick up, but once learned it becomes intuitive and a very useful tool.
 
 # What is it exactly?
-Molang allows you to type directly write mathematical expressions into your animation keyframe, allowing you to dynamic animations with minimal effort.
+Molang allows you to type directly write mathematical expressions into your animation keyframe, allowing you to create dynamic animations with minimal effort.
 For example, instead of typing `20` into your keyframe animation value, you could type `5 * 4`, which would automatically evaluate to 20.
 
 That doesn't seem very useful at face value, but when you add in the ability to use mathematical functions and queries, it becomes much more powerful.
