@@ -399,6 +399,9 @@ public final class ExampleItem extends Item implements GeoItem {
 ## My item is just a black & purple square
 You haven't put in an item model json (the one in the `models/item` folder). **All** items need an item model json.
 
+## My item's particles are black & purple
+You haven't set the item's particle texture in the item model json (the one in the `models/item` folder). Ensure you add it, just like you would for a non-GeckoLib item
+
 ## My item is completely invisible
 Your item model json (the one in your `models/item` folder) is missing a bit that says `"parent": "builtin/entity"`. 
 
