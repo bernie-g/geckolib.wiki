@@ -95,7 +95,7 @@ Item renderers get registered a little differently to other renderers, and Gecko
 GeckoLib implements a dynamic render retrieving system for animatable items, to allow for flexible render handling.
 We will use this to implement our GeoItem's renderer
 
-To do this, we need to override `createGeoRenderer`, and provide the consumer a new instance of `GeoRenderProvider`.
+To do this, we need to override `createGeoRenderer` in the item class, and provide the consumer a new instance of `GeoRenderProvider`.
 Then, we override `getGeoItemRenderer` in that, and cache-return our renderer instance
 
 ```java
