@@ -11,7 +11,7 @@ This is critical to ensure that Blockbench generates the correct project templat
   - [Example Renderer Class](#example-renderer-class)
 - [Registering the Renderer](#registering-the-renderer)
 - [Common Issues](#common-issues)
-  - [My item is just a black & purple square](#my-item-is-just-a-black--purple-square)
+  - [I get an error saying `BipedEntityModel not found`](#i-get-an-error-saying-bipedentitymodel-not-found)
 
 # Steps
 Creating a GeckoLib armor requires the following steps:
@@ -457,5 +457,5 @@ To do this, override `createGeoRenderer` in your item class, providing the consu
 </details>
 
 # Common Issues
-## I get an error saying `BipedEntityModel` not found
+## I get an error saying `BipedEntityModel not found`
 You likely have a Fabric development environment that utilises split sources - where your client code is specifically separated from the rest of your code. Your GeoArmorRenderer and its associated code need to be in your client sources, not common.
