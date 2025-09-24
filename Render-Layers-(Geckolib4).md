@@ -58,7 +58,7 @@ This method can be overridden if you need to manually manipulate the PoseStack o
 
 </details>
 <details>
-<summary>BlockAndItemGeoLayer</summary>
+<summary>FastBoneFilterGeoLayer</summary>
 
 ## [FastBoneFilterGeoLayer](https://github.com/bernie-g/geckolib/tree/1.21.1/common/src/main/java/software/bernie/geckolib/renderer/layer/FastBoneFilterGeoLayer.java)
 This is a niche GeoLayer for manipulating specific bones on a model at render time.
