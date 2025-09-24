@@ -25,19 +25,25 @@ public class ExampleRenderer<R extends LivingEntityRenderState & GeoRenderState>
 # Built-In Render Layers
 GeckoLib has a number of built-in GeoRenderLayers for ease of use, most of which require fairly minimal to no setup to use.
 
+<details>
+<summary>AutoGlowingGeoLayer</summary>
+
 ## [AutoGlowingGeoLayer](https://github.com/bernie-g/geckolib/blob/main/common/src/main/java/software/bernie/geckolib/renderer/layer/AutoGlowingGeoLayer.java)
-This is the built-in GeoLayer for rendering an emissive/glowing/fullbright layer over your animatable.\ 
-See [here](https://github.com/bernie-g/geckolib/wiki/Emissive-Textures-(Geckolib5)) for more information
+This GeoLayer is used for quickly adding easy-to-use emissive rendering to all GeckoLib Animatables.
 
-### Usage
+You do not normally need to override any methods to use this class. Simply add it to your renderer, and make sure your animatable's texture has a [glowmask](https://github.com/bernie-g/geckolib/wiki/Emissive-Textures-(Geckolib5)) texture present.
 
-```java
-addRenderLayer(new AutoGlowingGeoLayer<>(this));
-```
+</details>
+<details>
+<summary>BlockAndItemGeoLayer</summary>
 
 ## [BlockAndItemGeoLayer](https://github.com/bernie-g/geckolib/blob/main/common/src/main/java/software/bernie/geckolib/renderer/layer/BlockAndItemGeoLayer.java)
 This is a generified built-in GeoLayer that allows for rendering `BlockStates` or `ItemStacks` at a given bone(s) position.\
 It is an abstract class, relying on passing a defined list of bones and their associated [RenderData](https://github.com/bernie-g/geckolib/blob/999a39c6e9f9b70e8b52ba3aae6097f45e8125f0/common/src/main/java/software/bernie/geckolib/renderer/layer/BlockAndItemGeoLayer.java#L66)
+
+</details>
+<details>
+<summary>CustomBoneTextureGeoLayer</summary>
 
 ## [CustomBoneTextureGeoLayer](https://github.com/bernie-g/geckolib/blob/main/common/src/main/java/software/bernie/geckolib/renderer/layer/CustomBoneTextureGeoLayer.java)
 This is the functional equivalent to the old `Dynamic` renderers from GeckoLib4. These are a significant performance improvement however, as they don't 
@@ -55,6 +61,10 @@ addRenderLayer(new CustomBoneTextureGeoLayer(this,
 
 > [!TIP]
 > You can also override `#getRenderType` in the layer to modify the RenderType this bone renders with
+
+</details>
+<details>
+<summary>ItemArmorGeoLayer</summary>
 
 ## [ItemArmorGeoLayer](https://github.com/bernie-g/geckolib/blob/main/common/src/main/java/software/bernie/geckolib/renderer/layer/ItemArmorGeoLayer.java)
 A built-in GeoLayer that is designed to automatically render either vanilla-style or GeckoLib-style armour on your GeoAnimatable.
@@ -82,6 +92,10 @@ addRenderLayer(new ItemArmorGeoLayer<>(this, context) {
 });
 ```
 
+</details>
+<details>
+<summary>ItemInHandGeoLayer</summary>
+
 ## [ItemInHandGeoLayer](https://github.com/bernie-g/geckolib/blob/main/common/src/main/java/software/bernie/geckolib/renderer/layer/ItemInHandGeoLayer.java)
 A helpful built-in GeoLayer for rendering the items held in the hands of the GeoEntity being rendered. Automatically handles item retrieval, transformations, and positioning.\
 The only thing you need to do is put a tiny invisible, empty bone at the "holding" position of each hand. GeckoLib recommends calling these `"RightHandItem"` and `"LeftHandItem"`, but 
@@ -93,6 +107,10 @@ you can use your own names if you want, using the alternate constructor.
 addRenderLayer(new ItemInHandGeoLayer(this));
 ```
 
+</details>
+<details>
+<summary>TextureLayerGeoLayer</summary>
+
 ## [TextureLayerGeoLayer](https://github.com/bernie-g/geckolib/blob/main/common/src/main/java/software/bernie/geckolib/renderer/layer/TextureLayerGeoLayer.java)
 A basic built-in GeoLayer for rendering an additional texture layer over your animatable. You might use this for things like dynamic secondary skin layers or custom overlays.
 
@@ -103,3 +121,5 @@ addRenderLayer(new TextureLayerGeoLayer<>(this,
                ResourceLocation.fromNamespaceAndPath(ExampleMod.MOD_ID, "textures/entity/glasses.png"),
                RenderType::armorCutoutNoCull));
 ```
+
+</details>
