@@ -19,7 +19,12 @@ public class ExampleRenderer<R extends LivingEntityRenderState & GeoRenderState>
 }
 ```
 
-> [!WARNING]
+# Custom Data
+If you need custom data from the animatable at render time, you will need to add that data to the `RenderState` so that it is available.
+
+This can be done via overriding [addRenderData](https://github.com/bernie-g/geckolib/blob/86d19ac8fe2262c4e82fd3ab6e76002bc1188270/common/src/main/java/software/bernie/geckolib/renderer/layer/GeoRenderLayer.java#L78) in your `GeoLayer` and add it there.
+
+> [!NOTE]
 > If you are attempting to re-render the same model in your GeoLayer's `#render` method, then make sure you call `#reRender`, so that GeckoLib knows you're just rendering for a GeoLayer, and not a full render pass
 
 # Built-In Render Layers
@@ -41,6 +46,14 @@ You do not normally need to override any methods to use this class. Simply add i
 This is a generified built-in GeoLayer that allows for rendering `BlockStates` or `ItemStacks` at a given bone(s) position.\
 It is an abstract class, relying on passing a defined list of bones and their associated [RenderData](https://github.com/bernie-g/geckolib/blob/999a39c6e9f9b70e8b52ba3aae6097f45e8125f0/common/src/main/java/software/bernie/geckolib/renderer/layer/BlockAndItemGeoLayer.java#L66)
 
+There are a few key methods to override for this class:
+
+### [`getRelevantBones`](https://github.com/bernie-g/geckolib/blob/86d19ac8fe2262c4e82fd3ab6e76002bc1188270/common/src/main/java/software/bernie/geckolib/renderer/layer/BlockAndItemGeoLayer.java#L42)
+Override this method to return a list of `RenderData` objects that contain the relevant information related to which bones will be handled for rendering and their associated rendering information.
+
+### [`addRenderData`](https://github.com/bernie-g/geckolib/blob/86d19ac8fe2262c4e82fd3ab6e76002bc1188270/common/src/main/java/software/bernie/geckolib/renderer/layer/BlockAndItemGeoLayer.java#L57)
+Override this method to add any associated render data to the `RenderState` for rendering this layer as needed.
+
 </details>
 <details>
 <summary>CustomBoneTextureGeoLayer</summary>
@@ -59,8 +72,7 @@ addRenderLayer(new CustomBoneTextureGeoLayer(this,
                ResourceLocation.fromNamespaceAndPath(ExampleMod.MOD_ID, "textures/entity/example_entity_custom_bone.png")));
 ```
 
-> [!TIP]
-> You can also override `#getRenderType` in the layer to modify the RenderType this bone renders with
+You can also override `#getRenderType` in the layer to modify the RenderType this bone renders with
 
 </details>
 <details>
@@ -72,9 +84,8 @@ It's not perfect, since models don't always align correctly, but it does a prett
 
 It relies on you passing in a list of [RenderData](https://github.com/bernie-g/geckolib/blob/999a39c6e9f9b70e8b52ba3aae6097f45e8125f0/common/src/main/java/software/bernie/geckolib/renderer/layer/ItemArmorGeoLayer.java#L89) arguments, defining the armour pieces, their slot, and associated model part.
 
-> [!NOTE]
-> The positioning/rotation/scale of the armor piece is defined by the __FIRST__ cube in the associated ModelPart or GeoBone.
-> Ensure your main bone shape is defined by the first cube for correct usage
+The positioning/rotation/scale of the armor piece is defined by the __FIRST__ cube in the associated ModelPart or GeoBone.
+Ensure your main bone shape is defined by the first cube for correct usage
 
 ### Usage
 
