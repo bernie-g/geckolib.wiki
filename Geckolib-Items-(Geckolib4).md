@@ -28,7 +28,7 @@ Creating a GeckoLib item requires the following steps:
 2. [Creating your Geo Model](https://github.com/bernie-g/geckolib/wiki/Geo-Models-(Geckolib4))
 3. [Creating your item display json](#example-item-display-json)
 4. [Creating your item class](#the-item-class)
-5. [Creating and registering your renderer]
+5. [Creating and registering your renderer](#the-renderer)
 
 Steps #1 and #2 will not be covered on this page, instead visit their respective links for info.
 This page will focus on steps #3, #4, and #5
