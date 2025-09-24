@@ -10,6 +10,7 @@ Ensure you're thoroughly reading the examples and descriptions on this page to d
 - [The Item Class](#the-item-class)
   - [Triggerable Animations](#the-item-class)
   - [Perspective-Aware Animation Handling](#perspective-aware-animation-handling)
+- [The Item Display Json](#the-item-display-json)
 - [The Renderer](#perspective-aware-animation-handling)
   - [Creating the Class](#perspective-aware-animation-handling)
   - [Registering the Renderer](#perspective-aware-animation-handling)
@@ -74,6 +75,21 @@ And finally, override `registerControllers` in your item class. This method is c
 This finalises the base setup for an animatable Item. However because of the nature of items, with these steps alone you'll only be able to do animations based on the client-side state of the itemstack, which often isn't very useful.
 
 To rectify this, we need to do a couple extra things.
+
+## The item display json
+As with all items in Minecraft (both GeckoLib and non), an item display json is required.
+
+This is the `.json` file that sits in your `assets/<modid>/models/item` folder that determines the item's rotation, scaling, and positioning when rendering.
+In GeckoLib's case, it is the entrypoint that tells the game to get GeckoLib to render your item instead of treating it like a vanilla item.
+
+This is done by including `"parent": "builtin/entity"` in the json file.
+
+### Example item display json
+```json
+{
+  "parent": "builtin/entity"
+}
+```
 
 ## Triggerable animations
 GeckoLib4 adds the ability to trigger animations remotely, from the server side. This greatly simplifies the process of handling animations from the server side.
