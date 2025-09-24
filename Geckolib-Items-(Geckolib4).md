@@ -11,6 +11,7 @@ Ensure you're thoroughly reading the examples and descriptions on this page to d
   - [Triggerable Animations](#the-item-class)
   - [Perspective-Aware Animation Handling](#perspective-aware-animation-handling)
 - [The Item Display Json](#the-item-display-json)
+  - [Example Item Display Json](#example-item-display-json)
 - [The Renderer](#perspective-aware-animation-handling)
   - [Creating the Class](#perspective-aware-animation-handling)
   - [Registering the Renderer](#perspective-aware-animation-handling)
@@ -25,9 +26,9 @@ Ensure you're thoroughly reading the examples and descriptions on this page to d
 Creating a GeckoLib item requires the following steps:
 1. [Creating your Blockbench Model](https://github.com/bernie-g/geckolib/wiki/Making-Your-Models-(Blockbench))
 2. [Creating your Geo Model](https://github.com/bernie-g/geckolib/wiki/Geo-Models-(Geckolib4))
-3. Creating your item display json
-4. Creating your item class
-5. Creating and registering your renderer
+3. [Creating your item display json](#example-item-display-json)
+4. [Creating your item class](#the-item-class)
+5. [Creating and registering your renderer]
 
 Steps #1 and #2 will not be covered on this page, instead visit their respective links for info.
 This page will focus on steps #3, #4, and #5
