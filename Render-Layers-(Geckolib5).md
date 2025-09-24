@@ -19,13 +19,13 @@ public class ExampleRenderer<R extends LivingEntityRenderState & GeoRenderState>
 }
 ```
 
+> [!NOTE]
+> If you are attempting to re-render the same model in your GeoLayer's `#render` method, then make sure you call `#reRender`, so that GeckoLib knows you're just rendering for a GeoLayer, and not a full render pass
+
 # Custom Data
 If you need custom data from the animatable at render time, you will need to add that data to the `RenderState` so that it is available.
 
 This can be done via overriding [addRenderData](https://github.com/bernie-g/geckolib/blob/86d19ac8fe2262c4e82fd3ab6e76002bc1188270/common/src/main/java/software/bernie/geckolib/renderer/layer/GeoRenderLayer.java#L78) in your `GeoLayer` and add it there.
-
-> [!NOTE]
-> If you are attempting to re-render the same model in your GeoLayer's `#render` method, then make sure you call `#reRender`, so that GeckoLib knows you're just rendering for a GeoLayer, and not a full render pass
 
 # Built-In Render Layers
 GeckoLib has a number of built-in GeoRenderLayers for ease of use, most of which require fairly minimal to no setup to use.
