@@ -73,7 +73,6 @@ Ensure that you reset the bone in the event your condition does **not** apply. F
 ## [ItemArmorGeoLayer](https://github.com/bernie-g/geckolib/tree/1.21.1/common/src/main/java/software/bernie/geckolib/renderer/layer/AutoGlowingGeoLayer.java)
 This is a GeoRenderLayer for adding worn-item rendering to a GeckoLib entity.
 
-
 There are a few key methods to override for this class:
 
 ### [`getEquipmentSlotForBone`](https://github.com/bernie-g/geckolib/blob/b30ed7958f4d4ccb1e74b352dbbb9aa2ca266fb8/common/src/main/java/software/bernie/geckolib/renderer/layer/ItemArmorGeoLayer.java#L68)
