@@ -9,11 +9,14 @@ Ensure you're thoroughly reading the examples and descriptions on this page to d
 - [The Item Class](#the-item-class)
   - [Triggerable Animations](#the-item-class)
   - [Perspective-Aware Animation Handling](#perspective-aware-animation-handling)
-- [The Renderer](#perspective-aware-animation-handling)
-  - [Creating the Class](#perspective-aware-animation-handling)
-  - [Registering the Renderer](#perspective-aware-animation-handling)
 - [The Item Json](#the-item-json)
-- [Example Item Class](#perspective-aware-animation-handling)
+- [The Item Display Json](#the-item-display-json)
+  - [Example Item Display Json](#example-item-display-json)
+- [The Renderer](#the-renderer)
+  - [Creating the Class](#creating-the-class)
+    - [Example Renderer Class](#example-renderer-class)
+  - [Registering the Renderer](#registering-the-renderer)
+- [Example Item Class](#example-item-class)
 - [Common Issues](#common-issues)
   - [My item is just a black & purple square](#my-item-is-just-a-black--purple-square)
   - [I can't replay an animation after it has played](#i-cant-replay-an-animation-after-it-has-played)
@@ -73,6 +76,44 @@ Then, in your controller predicate, you can get the current render perspective v
 
 From there, you can handle your predicate based on the render perspective. This will cause your predicate to be called for each render perspective currently being rendered each render pass, allowing you to treat your predicate as a separate, non-colliding context for each render perspective.
 
+# The Item Json
+New to 1.21.4+ Minecraft, all items require an item json. This is *not* the same thing as the item model json.
+
+The item json goes in `assets/<modid>/items`, and must be named as the id of your item.\
+E.G. `my_item.json`
+
+The contents of this file should be as below:
+
+```json
+{
+  "model": {
+    "type": "minecraft:special",
+    "base": "<modid>:item/<item_id>",
+    "model": {
+      "type": "geckolib:geckolib"
+    }
+  }
+}
+```
+
+> [!IMPORTANT]
+> "base" should be targeted at your item's model json (the one in `/models/item/`)
+
+# The item display json
+As with all items in Minecraft (both GeckoLib and non), an item display json is required.
+
+This is the `.json` file that sits in your `assets/<modid>/models/item` folder that determines the item's rotation, scaling, and positioning when rendering.
+In GeckoLib's case, it is the entrypoint that tells the game to get GeckoLib to render your item instead of treating it like a vanilla item.
+
+This is done by including `"parent": "builtin/entity"` in the json file.
+
+## Example item display json
+```json
+{
+  "parent": "builtin/entity"
+}
+```
+
 # The Renderer
 To then get the item rendering, we'll need to make a renderer then register it.
 Due to the nature of items, this requires a little more work than is usual to register.
@@ -116,29 +157,6 @@ public void createGeoRenderer(Consumer<GeoRenderProvider> consumer) {
 ```
 
 You can alternatively use Forge/NeoForge/Fabric's built-in item renderer registration methods - though no guarantee is made for 100% compatibility with this option in the future if further functionality is required.
-
-# The Item Json
-New to 1.21.4+ Minecraft, all items require an item json. This is *not* the same thing as the item model json.
-
-The item json goes in `assets/<modid>/items`, and must be named as the id of your item.\
-E.G. `my_item.json`
-
-The contents of this file should be as below:
-
-```json
-{
-  "model": {
-    "type": "minecraft:special",
-    "base": "<modid>:item/<item_id>",
-    "model": {
-      "type": "geckolib:geckolib"
-    }
-  }
-}
-```
-
-> [!IMPORTANT]
-> "base" should be targeted at your item's model json (the one in `/models/item/`)
 
 # Example Item Class
 
