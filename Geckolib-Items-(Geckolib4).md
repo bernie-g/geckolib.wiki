@@ -77,21 +77,6 @@ This finalises the base setup for an animatable Item. However because of the nat
 
 To rectify this, we need to do a couple extra things.
 
-## The item display json
-As with all items in Minecraft (both GeckoLib and non), an item display json is required.
-
-This is the `.json` file that sits in your `assets/<modid>/models/item` folder that determines the item's rotation, scaling, and positioning when rendering.
-In GeckoLib's case, it is the entrypoint that tells the game to get GeckoLib to render your item instead of treating it like a vanilla item.
-
-This is done by including `"parent": "builtin/entity"` in the json file.
-
-### Example item display json
-```json
-{
-  "parent": "builtin/entity"
-}
-```
-
 ## Triggerable animations
 GeckoLib4 adds the ability to trigger animations remotely, from the server side. This greatly simplifies the process of handling animations from the server side.
 
@@ -104,6 +89,21 @@ To do this, we need to override [`GeoItem#isPerspectiveAware`](https://github.co
 Then, in your controller predicate, you can get the current render perspective via `state.getData(DataTickets.ITEM_RENDER_PERSPECTIVE)`.
 
 From there, you can handle your predicate based on the render perspective. This will cause your predicate to be called for each render perspective currently being rendered each render pass, allowing you to treat your predicate as a separate, non-colliding context for each render perspective.
+
+# The item display json
+As with all items in Minecraft (both GeckoLib and non), an item display json is required.
+
+This is the `.json` file that sits in your `assets/<modid>/models/item` folder that determines the item's rotation, scaling, and positioning when rendering.
+In GeckoLib's case, it is the entrypoint that tells the game to get GeckoLib to render your item instead of treating it like a vanilla item.
+
+This is done by including `"parent": "builtin/entity"` in the json file.
+
+## Example item display json
+```json
+{
+  "parent": "builtin/entity"
+}
+```
 
 # The Renderer
 To then get the item rendering, we'll need to make a renderer then register it.
@@ -120,7 +120,7 @@ To make the renderer itself, just make a class that extends `GeoItemRenderer`, p
     	}
     }
 ```
-    
+
 ## Registering the Renderer
 Item renderers get registered a little differently to other renderers, and GeckoLib utilises the same system, so we need to be aware of the correct method of registration.
 
