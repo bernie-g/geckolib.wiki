@@ -33,11 +33,14 @@
 - Basic
   - [Making Json Models & Animations](https://github.com/bernie-g/geckolib/wiki/Making-Your-Models-(Blockbench))
   - [Geo Models](https://github.com/bernie-g/geckolib/wiki/Geo-Models-(Geckolib4))
+  - [The Animation Controller](https://github.com/bernie-g/geckolib/wiki/The-Animation-Controller-(Geckolib4))
+  - [Stateless Animations](https://github.com/bernie-g/geckolib/wiki/Stateless-Animations-(Geckolib4))
   - [GeckoLib Entity](https://github.com/bernie-g/geckolib/wiki/Geckolib-Entities-(Geckolib4))
   - [GeckoLib Block](https://github.com/bernie-g/geckolib/wiki/Geckolib-Blocks-(Geckolib4))
   - [GeckoLib Item](https://github.com/bernie-g/geckolib/wiki/Geckolib-Items-(Geckolib4))
   - [GeckoLib Armor](https://github.com/bernie-g/geckolib/wiki/Geckolib-Armor-(Geckolib4))
   - [Defining Animations in Code](https://github.com/bernie-g/geckolib/wiki/Defining-Animations-in-Code-(Geckolib4))
+  - [A Tutorial](https://github.com/bernie-g/geckolib/wiki/A-Tutorial-(Geckolib4))
 - Advanced
   - [Render Layers](https://github.com/bernie-g/geckolib/wiki/Render-Layers-(Geckolib4))
   - [Keyframe Events](https://github.com/bernie-g/geckolib/wiki/Keyframe-Triggers-(Geckolib4))
@@ -58,12 +61,15 @@
 - Basic
   - [Making Json Models & Animations](https://github.com/bernie-g/geckolib/wiki/Making-Your-Models-(Blockbench))
   - [Geo Models](https://github.com/bernie-g/geckolib/wiki/Geo-Models-(Geckolib5))
+  - [The Animation Controller](https://github.com/bernie-g/geckolib/wiki/The-Animation-Controller-(Geckolib5))
+  - [Stateless Animations](https://github.com/bernie-g/geckolib/wiki/Stateless-Animations-(Geckolib5))
   - [GeckoLib Entity](https://github.com/bernie-g/geckolib/wiki/Geckolib-Entities-(Geckolib5))
   - [GeckoLib Block](https://github.com/bernie-g/geckolib/wiki/Geckolib-Blocks-(Geckolib5))
   - [GeckoLib Item](https://github.com/bernie-g/geckolib/wiki/Geckolib-Items-(Geckolib5))
   - [GeckoLib Armor](https://github.com/bernie-g/geckolib/wiki/Geckolib-Armor-(Geckolib5))
   - [RenderStates](https://github.com/bernie-g/geckolib/wiki/RenderStates-(Geckolib5))
   - [Defining Animations in Code](https://github.com/bernie-g/geckolib/wiki/Defining-Animations-in-Code-(Geckolib5))
+  - [A Tutorial](https://github.com/bernie-g/geckolib/wiki/A-Tutorial-(Geckolib5))
 - Advanced
   - [Render Layers](https://github.com/bernie-g/geckolib/wiki/Render-Layers-(Geckolib5))
   - [Keyframe Events](https://github.com/bernie-g/geckolib/wiki/Keyframe-Triggers-(Geckolib5))
