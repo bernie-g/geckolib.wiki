@@ -31,7 +31,7 @@ You can then register a controller to the registrar, setting it up however you w
 E.G.
 ```java
 public void registerControllers(AnimatableManager.ControllerRegistrar controllers) {
-    controllers.add(new AnimationController(this, "Walking", 0, state -> {
+    controllers.add(new AnimationController<>(this, "Walking", 0, state -> {
         return state.isMoving() ? state.setAndContinue(DefaultAnimations.WALK) : PlayState.STOP;
     }));
 }
@@ -86,7 +86,7 @@ Let's look at this example:
 
 ```java
 public void registerControllers(AnimatableManager.ControllerRegistrar controllers) {
-    controllers.add(new AnimationController(this, "Walking", state -> {
+    controllers.add(new AnimationController<>(this, "Walking", state -> {
         return state.isMoving() ? state.setAndContinue(DefaultAnimations.WALK) : PlayState.STOP;
     }));
 }
@@ -104,7 +104,7 @@ Let's look at this example:
 
 ```java
 public void registerControllers(AnimatableManager.ControllerRegistrar controllers) {
-    controllers.add(new AnimationController(this, "Walk/Run/Idle", state -> {
+    controllers.add(new AnimationController<>(this, "Walk/Run/Idle", state -> {
         if (state.isMoving())
             return state.setAndContinue(MyEntity.this.isSprinting() ? DefaultAnimations.RUN : DefaultAnimations.WALK);
 
@@ -126,7 +126,7 @@ Let's look at this example:
 
 ```java
 public void registerControllers(AnimatableManager.ControllerRegistrar controllers) {
-    controllers.add(new AnimationController(this, "Spawning", state -> {
+    controllers.add(new AnimationController<>(this, "Spawning", state -> {
         if (MyEntity.this.tickCount < 100)
             return state.setAndContinue(MY_SPAWN_ANIMATION);
 
@@ -146,7 +146,7 @@ Let's look at this example:
 
 ```java
 public void registerControllers(AnimatableManager.ControllerRegistrar controllers) {
-    controllers.add(new AnimationController(this, "Attack", state -> {
+    controllers.add(new AnimationController<>(this, "Attack", state -> {
         if (MyEntity.this.swinging)
             return state.setAndContinue(DefaultAnimations.ATTACK_SWING);
 
