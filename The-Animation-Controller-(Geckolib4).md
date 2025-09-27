@@ -127,7 +127,8 @@ public void registerControllers(AnimatableManager.ControllerRegistrar controller
 }
 ```
 
-This example shows a less common animation situation. In this example, we see that this entity has a spawning animation, that plays for about 100 ticks (5 seconds) when first joining the world. To achieve this, we tell the controller that if the entity has only existed for less than 100 ticks, that it should play our custom `MY_SPAWN_ANIMATION`, or otherwise it should just `STOP` and play nothing.
+This example shows a less common animation situation. In this example, we see that this entity has a spawning animation, that plays for about 100 ticks (5 seconds) when first joining the world. 
+To achieve this, we tell the controller that if the entity has only existed for less than 100 ticks, that it should play our custom `MY_SPAWN_ANIMATION`, or otherwise it should just `STOP` and play nothing.
 
 </details>
 <details>
@@ -137,7 +138,7 @@ Let's look at this example:
 
 ```java
 public void registerControllers(AnimatableManager.ControllerRegistrar controllers) {
-    controllers.add(new AnimationController(this, "Spawning", 0, state -> {
+    controllers.add(new AnimationController(this, "Attack", 0, state -> {
         if (MyEntity.this.swinging)
             return state.setAndContinue(DefaultAnimations.ATTACK_SWING);
 
@@ -149,7 +150,9 @@ public void registerControllers(AnimatableManager.ControllerRegistrar controller
 ```
 
 This example makes use of the vanilla entity `swinging` boolean that AI goals typically use to determine when an entity should be swinging its arm. You can use whatever condition you want to use however in order to achieve this check.
+
 In this example, we check if the entity is currently considered to be swinging. If so, the controller should ensure it is playing the `DefaultAnimations.ATTACK_SWING` (an attack animation) animation.
+
 If it is not currently swinging, we tell the controller to _reset_ the current animation, so that in the event that the entity stopped swinging before the animation finished, the controller knows to restart again from the start, rather than continuing from where it stopped. Then, we tell it to `STOP`.
 
 </details>
