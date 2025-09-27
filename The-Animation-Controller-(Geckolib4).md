@@ -171,4 +171,4 @@ It is strongly recommended that you utilise this class as much as practical in o
 
 Using the animations or controllers in `DefaultAnimations` assumes that you are using the expected standard for animation names in your animation json. 
 
-For example, using [`DefaultAnimations#genericWalkIdleController`](https://github.com/bernie-g/geckolib/blob/1.21.1/common/src/main/java/software/bernie/geckolib/constant/DefaultAnimations.java) assumes that you have a walk animation in your animation json called "`move.walk`", and an idle animation called "`misc.idle`".
+For example, using [`DefaultAnimations#genericWalkIdleController`](https://github.com/bernie-g/geckolib/blob/b30ed7958f4d4ccb1e74b352dbbb9aa2ca266fb8/common/src/main/java/software/bernie/geckolib/constant/DefaultAnimations.java#L187) assumes that you have a walk animation in your animation json called "`move.walk`", and an idle animation called "`misc.idle`".
