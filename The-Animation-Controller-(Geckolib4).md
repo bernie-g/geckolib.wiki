@@ -43,6 +43,7 @@ You may notice when constructing your `AnimationController`, there are a few par
 ### Constructor Parameters
 These are the parameters the various constructors of `AnimationController` takes when creating one.
 
+* `animatable` - This is the animatable instance this controller is for (E.G. Your entity)
 * `name` - This is the name of the `AnimationController`. Each controller in an animatable should have a unique name, ideally related to what the controller's animations are (E.G. "Walking" for a walking-animation controller)
 * `transitionTickTime` - This is the number of game ticks that the controller should use to interpolate between two animations (or when starting an animation). This can act to smooth out movement, but may also cause your animation's timing to look off. It's recommended to leave this as default, but feel free to experiment.
 * `animationHandler` - This is the predicate that you as a user create to determine what animation(s) the controller should be playing, and when. See the [AnimationStateHandler](#the-animationstatehandler) section for more information.
@@ -85,7 +86,7 @@ Let's look at this example:
 
 ```java
 public void registerControllers(AnimatableManager.ControllerRegistrar controllers) {
-    controllers.add(new AnimationController(this, "Walking", 0, state -> {
+    controllers.add(new AnimationController(this, "Walking", state -> {
         return state.isMoving() ? state.setAndContinue(DefaultAnimations.WALK) : PlayState.STOP;
     }));
 }
@@ -103,7 +104,7 @@ Let's look at this example:
 
 ```java
 public void registerControllers(AnimatableManager.ControllerRegistrar controllers) {
-    controllers.add(new AnimationController(this, "Walk/Run/Idle", 0, state -> {
+    controllers.add(new AnimationController(this, "Walk/Run/Idle", state -> {
         if (state.isMoving())
             return state.setAndContinue(MyEntity.this.isSprinting() ? DefaultAnimations.RUN : DefaultAnimations.WALK);
 
@@ -125,7 +126,7 @@ Let's look at this example:
 
 ```java
 public void registerControllers(AnimatableManager.ControllerRegistrar controllers) {
-    controllers.add(new AnimationController(this, "Spawning", 0, state -> {
+    controllers.add(new AnimationController(this, "Spawning", state -> {
         if (MyEntity.this.tickCount < 100)
             return state.setAndContinue(MY_SPAWN_ANIMATION);
 
@@ -145,7 +146,7 @@ Let's look at this example:
 
 ```java
 public void registerControllers(AnimatableManager.ControllerRegistrar controllers) {
-    controllers.add(new AnimationController(this, "Attack", 0, state -> {
+    controllers.add(new AnimationController(this, "Attack", state -> {
         if (MyEntity.this.swinging)
             return state.setAndContinue(DefaultAnimations.ATTACK_SWING);
 
