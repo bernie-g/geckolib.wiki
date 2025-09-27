@@ -1,6 +1,9 @@
 New to GeckoLib4 is the ability to trigger animations in an animatable, from the server! This opens a lot of interesting options for more complex objects and animations.
 Triggered animations will override the `AnimationState` calls for the `AnimationController` that is running it for the duration that it is being run, so it is recommended that you only trigger non-looping animations, but it can still be stopped by calling `stop()` on the controller at any stage.
 
+For more information on this system, see the [AnimationController](https://github.com/bernie-g/geckolib/wiki/The-Animation-Controller-(Geckolib4)#triggered-animations) wiki page
+
+# Usage
 To use this system, we must first tell our controller that they have a triggerable animation. This is done by calling `.triggerableAnim` on the controller when we instantiate it, giving it a trigger name, and the `RawAnimation` associated with the trigger
 
 E.G.
