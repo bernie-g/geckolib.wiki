@@ -4,6 +4,9 @@ Its purpose is to give users an entrypoint to managing animations for an animata
 
 Each `AnimationController` handles **ONE** animation at a time, and each animatable may have one or more controllers, allowing for multiple simultaneous animations to be played concurrently.
 
+# Table of Contents
+- [How it works](#how-it-works)
+
 # How it works
 When you create an Animatable, you will be prompted to add [`registerControllers`](https://github.com/bernie-g/geckolib/blob/b30ed7958f4d4ccb1e74b352dbbb9aa2ca266fb8/common/src/main/java/software/bernie/geckolib/animatable/GeoAnimatable.java#L35) to your class. This is your space to add as many controllers as you need to add for your animating purposes.
 
@@ -58,3 +61,57 @@ If for some reason you want to manage the `AnimationState` even when a triggered
 > [!NOTE]
 > Enabling `receiveTriggeredAnimations` will cause your controller to be able to interrupt triggered animations, and so your predicate must account for the controller potentially playing a triggered animation. 
 > [`AnimationController#isPlayingTriggeredAnimation`](https://github.com/bernie-g/geckolib/blob/b30ed7958f4d4ccb1e74b352dbbb9aa2ca266fb8/common/src/main/java/software/bernie/geckolib/animation/AnimationController.java#L348) can be used to check this easily.
+
+# The AnimationStateHandler
+The [`AnimationStateHandler`](https://github.com/bernie-g/geckolib/blob/b30ed7958f4d4ccb1e74b352dbbb9aa2ca266fb8/common/src/main/java/software/bernie/geckolib/animation/AnimationController.java#L813) is the user's access point into how a controller handles its animations. This is what actually determines what animation a controller is playing, and when.
+
+An `AnimationStateHandler` is a predicate that takes in an instance of an [`AnimationState`](https://github.com/bernie-g/geckolib/blob/1.21.1/common/src/main/java/software/bernie/geckolib/animation/AnimationState.java), and returns a [`PlayState`](https://github.com/bernie-g/geckolib/blob/1.21.1/common/src/main/java/software/bernie/geckolib/animation/PlayState.java) to tell the controller what to do.
+
+> [!NOTE]
+> The `AnimationStateHandler` is called every single render frame, allowing you to handle animations in real-time, as fast as physically possible. You should consider it the current 'state' of your controller, and not a place to tell animations to start/stop.
+
+## Examples
+
+<details>
+<summary>Example 1 - Basic walking</summary>
+
+Let's look at this example:
+
+```java
+public void registerControllers(AnimatableManager.ControllerRegistrar controllers) {
+    controllers.add(new AnimationController(this, "Walking", 0, state -> {
+        return state.isMoving() ? state.setAndContinue(DefaultAnimations.WALK) : PlayState.STOP;
+    }));
+}
+```
+
+The above example shows an `AnimationController` with an `AnimationStateHandler` that checks if the state of the animatable is that it is currently moving, and if so, tells the controller to ensure its current animation is `DefaultAnimations.WALK` (a walking animation), or else that the controller should `STOP` if it is not moving.
+
+This is a basic walking animation controller, defining that a walking animation should be played when the animatable is moving, or that no animation should be played if it is not.
+
+</details>
+
+<details>
+<summary>Example 2 - Walking + Running + Idling</summary>
+
+Let's look at this example:
+
+```java
+public void registerControllers(AnimatableManager.ControllerRegistrar controllers) {
+    controllers.add(new AnimationController(this, "Walking", 0, state -> {
+        if (state.isMoving())
+            return state.setAndContinue(MyEntity.this.isSprinting() ? DefaultAnimations.RUN : DefaultAnimations.WALK);
+
+        return state.setAndContinue(DefaultAnimations.IDLE);
+    }));
+}
+```
+
+This example shows a more advanced walking controller. In this one, we first check if the animatable is moving. If so, we then check if our entity is sprinting (which uses the vanilla sprinting flag, but other conditions can be used). If it is sprinting, we tell it to ensure it's animating with `DefaultAnimations.RUN` (a running animation), or otherwise just `WALK`.
+If it is not moving at all, we tell the controller to ensure it is just doing an idle animation (`DefaultAnimations.IDLE`).
+
+Notice that we do not return `STOP` anywhere in this controller. This is because we always want this controller to be playing an animation. We just use the predicate to determine what animation it should be.
+
+</details>
+
+# Default AnimationControllers
