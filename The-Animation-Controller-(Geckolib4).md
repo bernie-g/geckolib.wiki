@@ -158,3 +158,10 @@ If it is not currently swinging, we tell the controller to _reset_ the current a
 </details>
 
 # DefaultAnimations
+GeckoLib includes a class called [`DefaultAnimations`](https://github.com/bernie-g/geckolib/blob/1.21.1/common/src/main/java/software/bernie/geckolib/constant/DefaultAnimations.java) with it that contains a suite of built-in basic controllers and generic `RawAnimation`s.
+
+It is recommended that you utilise this class as much as practical in order to keep your animation handling consistent and clean.
+
+Using the animations or controllers in `DefaultAnimations` assumes that you are using the expected standard for animation names in your animation json. 
+
+For example, using [`DefaultAnimations#genericWalkIdleController`](https://github.com/bernie-g/geckolib/blob/1.21.1/common/src/main/java/software/bernie/geckolib/constant/DefaultAnimations.java) assumes that you have a walk animation in your animation json called "`move.walk`", and an idle animation called "`misc.idle`".
