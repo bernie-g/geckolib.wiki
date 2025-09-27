@@ -160,7 +160,7 @@ If it is not currently swinging, we tell the controller to _reset_ the current a
 # DefaultAnimations
 GeckoLib includes a class called [`DefaultAnimations`](https://github.com/bernie-g/geckolib/blob/1.21.1/common/src/main/java/software/bernie/geckolib/constant/DefaultAnimations.java) with it that contains a suite of built-in basic controllers and generic `RawAnimation`s.
 
-It is recommended that you utilise this class as much as practical in order to keep your animation handling consistent and clean.
+It is strongly recommended that you utilise this class as much as practical in order to keep your animation handling consistent and clean.
 
 Using the animations or controllers in `DefaultAnimations` assumes that you are using the expected standard for animation names in your animation json. 
 
