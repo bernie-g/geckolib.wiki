@@ -6,6 +6,13 @@ Each `AnimationController` handles **ONE** animation at a time, and each animata
 
 # Table of Contents
 - [How it works](#how-it-works)
+- [Controller Settings](#controller-settings)
+  - [Constructor Parameters](#constructor-parameters)
+  - [Factory Methods](#factory-methods)
+- [Triggered Animations](#triggered-animations)
+- [The AnimationStateHandler](#the-animationstatehandler)
+- [Examples](#examples)
+- [DefaultAnimations](#defaultanimations)
 
 # How it works
 When you create an Animatable, you will be prompted to add [`registerControllers`](https://github.com/bernie-g/geckolib/blob/b30ed7958f4d4ccb1e74b352dbbb9aa2ca266fb8/common/src/main/java/software/bernie/geckolib/animatable/GeoAnimatable.java#L35) to your class. This is your space to add as many controllers as you need to add for your animating purposes.
