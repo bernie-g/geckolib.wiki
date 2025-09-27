@@ -71,7 +71,6 @@ An `AnimationStateHandler` is a predicate that takes in an instance of an [`Anim
 > The `AnimationStateHandler` is called every single render frame, allowing you to handle animations in real-time, as fast as physically possible. You should consider it the current 'state' of your controller, and not a place to tell animations to start/stop.
 
 ## Examples
-
 <details>
 <summary>Example 1 - Basic walking</summary>
 
@@ -90,7 +89,6 @@ The above example shows an `AnimationController` with an `AnimationStateHandler`
 This is a basic walking animation controller, defining that a walking animation should be played when the animatable is moving, or that no animation should be played if it is not.
 
 </details>
-
 <details>
 <summary>Example 2 - Walking + Running + Idling</summary>
 
@@ -98,7 +96,7 @@ Let's look at this example:
 
 ```java
 public void registerControllers(AnimatableManager.ControllerRegistrar controllers) {
-    controllers.add(new AnimationController(this, "Walking", 0, state -> {
+    controllers.add(new AnimationController(this, "Walk/Run/Idle", 0, state -> {
         if (state.isMoving())
             return state.setAndContinue(MyEntity.this.isSprinting() ? DefaultAnimations.RUN : DefaultAnimations.WALK);
 
@@ -113,5 +111,47 @@ If it is not moving at all, we tell the controller to ensure it is just doing an
 Notice that we do not return `STOP` anywhere in this controller. This is because we always want this controller to be playing an animation. We just use the predicate to determine what animation it should be.
 
 </details>
+<details>
+<summary>Example 3 - Spawning</summary>
 
-# Default AnimationControllers
+Let's look at this example:
+
+```java
+public void registerControllers(AnimatableManager.ControllerRegistrar controllers) {
+    controllers.add(new AnimationController(this, "Spawning", 0, state -> {
+        if (MyEntity.this.tickCount < 100)
+            return state.setAndContinue(MY_SPAWN_ANIMATION);
+
+        return PlayState.STOP;
+    }));
+}
+```
+
+This example shows a less common animation situation. In this example, we see that this entity has a spawning animation, that plays for about 100 ticks (5 seconds) when first joining the world. To achieve this, we tell the controller that if the entity has only existed for less than 100 ticks, that it should play our custom `MY_SPAWN_ANIMATION`, or otherwise it should just `STOP` and play nothing.
+
+</details>
+<details>
+<summary>Example 4 - Attack animation</summary>
+
+Let's look at this example:
+
+```java
+public void registerControllers(AnimatableManager.ControllerRegistrar controllers) {
+    controllers.add(new AnimationController(this, "Spawning", 0, state -> {
+        if (MyEntity.this.swinging)
+            return state.setAndContinue(DefaultAnimations.ATTACK_SWING);
+
+        state.resetCurrentAnimation();
+
+        return PlayState.STOP;
+    }));
+}
+```
+
+This example makes use of the vanilla entity `swinging` boolean that AI goals typically use to determine when an entity should be swinging its arm. You can use whatever condition you want to use however in order to achieve this check.
+In this example, we check if the entity is currently considered to be swinging. If so, the controller should ensure it is playing the `DefaultAnimations.ATTACK_SWING` (an attack animation) animation.
+If it is not currently swinging, we tell the controller to _reset_ the current animation, so that in the event that the entity stopped swinging before the animation finished, the controller knows to restart again from the start, rather than continuing from where it stopped. Then, we tell it to `STOP`.
+
+</details>
+
+# DefaultAnimations
