@@ -40,7 +40,6 @@
   - [GeckoLib Item](https://github.com/bernie-g/geckolib/wiki/Geckolib-Items-(Geckolib4))
   - [GeckoLib Armor](https://github.com/bernie-g/geckolib/wiki/Geckolib-Armor-(Geckolib4))
   - [Defining Animations in Code](https://github.com/bernie-g/geckolib/wiki/Defining-Animations-in-Code-(Geckolib4))
-  - [A Tutorial](https://github.com/bernie-g/geckolib/wiki/A-Tutorial-(Geckolib4))
 - Advanced
   - [Render Layers](https://github.com/bernie-g/geckolib/wiki/Render-Layers-(Geckolib4))
   - [Keyframe Events](https://github.com/bernie-g/geckolib/wiki/Keyframe-Triggers-(Geckolib4))
@@ -69,7 +68,6 @@
   - [GeckoLib Armor](https://github.com/bernie-g/geckolib/wiki/Geckolib-Armor-(Geckolib5))
   - [RenderStates](https://github.com/bernie-g/geckolib/wiki/RenderStates-(Geckolib5))
   - [Defining Animations in Code](https://github.com/bernie-g/geckolib/wiki/Defining-Animations-in-Code-(Geckolib5))
-  - [A Tutorial](https://github.com/bernie-g/geckolib/wiki/A-Tutorial-(Geckolib5))
 - Advanced
   - [Render Layers](https://github.com/bernie-g/geckolib/wiki/Render-Layers-(Geckolib5))
   - [Keyframe Events](https://github.com/bernie-g/geckolib/wiki/Keyframe-Triggers-(Geckolib5))
