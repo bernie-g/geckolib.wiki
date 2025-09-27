@@ -6,6 +6,7 @@ Each `AnimationController` handles **ONE** animation at a time, and each animata
 
 # Table of Contents
 - [How it works](#how-it-works)
+- [Multiple Controllers](#multiple-controllers)
 - [Controller Settings](#controller-settings)
   - [Constructor Parameters](#constructor-parameters)
   - [Factory Methods](#factory-methods)
@@ -36,6 +37,14 @@ public void registerControllers(AnimatableManager.ControllerRegistrar controller
     }));
 }
 ```
+
+## Multiple Controllers
+When registering multiple controllers to a single animatable, the order of the registration can be important. 
+GeckoLib runs all controllers in the order they are registered in, which means that animations that are handled by later-registered controllers override earlier-registered ones.
+
+For this reason, it is recommended to register 'broad' animations first (such as walking, idling, etc), then registering more specific animations later.
+
+As an example, if we register a walk/idle controller first, then an attack controller second, then the attack controller will be able to swing the entity's arm while it is still walking, blending the two animations together.
 
 ## Controller Settings
 You may notice when constructing your `AnimationController`, there are a few parameters to pass in. There are also some additional settings you may set on your controller(s) at any time.
