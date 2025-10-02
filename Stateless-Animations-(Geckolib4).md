@@ -32,7 +32,7 @@ Once you have implemented the appropriate stateless animatable interface, you ca
 
 Using one of the `play` methods tells the animatable to play an animation until it ends. If the animation loops, then it will continue to play until a `stop` method is called.
 
-Each animation will be considered its own independent thing by GeckoLib, allowing you to play multiple animations at once simply by telling each one to play.
+Each animation will be considered its own independent thing by GeckoLib, allowing you to play multiple animations at once simply by telling each one to play. This means it is your responsibility to ensure that conflicting animations do not run at the same time, by telling one to stop when the other is playing.
 
 ### Example
 
