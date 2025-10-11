@@ -17,7 +17,7 @@ Ensure you're thoroughly reading the examples and descriptions on this page to d
   - [Registering the Renderer](#registering-the-renderer)
 - [Example Item Class](#registering-the-renderer)
 - [Common Issues](#common-issues)
-  - [My item is just a black & purple square](#my-item-is-just-a-black--purple-square)
+  - [My item is just a black & purple cube](#my-item-is-just-a-black--purple-cube)
   - [My item's particles are black & purple](#my-items-particles-are-black--purple)
   - [My item is completely invisible](#my-item-is-completely-invisible)
   - [I can't replay an animation after it has played](#i-cant-replay-an-animation-after-it-has-played)
@@ -414,7 +414,7 @@ public final class ExampleItem extends Item implements GeoItem {
 </details>
 
 # Common Issues
-## My item is just a black & purple square
+## My item is just a black & purple cube
 You haven't put in an item model json (the one in the `models/item` folder). **All** items need an item model json.
 
 ## My item's particles are black & purple
