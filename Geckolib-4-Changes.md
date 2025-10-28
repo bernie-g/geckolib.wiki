@@ -213,7 +213,7 @@ public void registerControllers(AnimatableManager.ControllerRegistrar controller
 GeckoLib4 makes use of a functionality called `DataTickets`. These are generified objects that act as 'keys' for transient data in GeckoLib.
 For example, the `AnimationState` class no longer has a `getExtraDataOfType` method. Instead, it's replaced with a `getData` method that takes a `DataTicket` key. This returns the exact data that has been stored either by you or GeckoLib previously, without requiring you to filter out potential unwanted values.
 
-GeckoLib stores a handful of default `DataTicket` implementations in the [DataTickets](https://github.com/bernie-g/geckolib/blob/tslat/4.0/Forge/src/main/java/software/bernie/geckolib/constant/DataTickets.java) class, but you can create your own at any time without any registration required.
+GeckoLib stores a handful of default `DataTicket` implementations in the [DataTickets](https://github.com/bernie-g/geckolib/blob/1.21.1/common/src/main/java/software/bernie/geckolib/constant/DataTickets.java) class, but you can create your own at any time without any registration required.
 
 E.G.
 ```java
