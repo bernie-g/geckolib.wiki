@@ -304,7 +304,7 @@ public final class ExampleArmorItem extends ArmorItem implements GeoItem {
 ## Creating the Class
 By default, Geckolib armors operate on a humanoid model basis. This means that the expected format for an armour roughly resembles a humanoid in that it has two arms, two legs, two feet, a torso, and a head.
 The default template for GeckoLib armour in Blockbench assumes this and automatically names all of your bones and positions them correctly.
-If you need to make adjustments, you will need to override the relevant method(s) in the renderer to do so
+If you need to make adjustments, you will need to override the relevant method(s) in the renderer to do so.
 
 To create the renderer, we need to create a class that extends `GeoArmorRenderer`, and provide it with a relevant `GeoModel` instance.
 
