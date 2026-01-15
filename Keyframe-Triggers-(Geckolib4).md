@@ -15,7 +15,7 @@ For an example of this, see the [Jack in the Box](https://github.com/bernie-g/ge
 ## AutoPlayingSoundKeyframeHandler
 GeckoLib has a builtin `SoundKeyframeHandler` that allows you to skip the boilerplate of handling basic sound playing yourself.
 
-To use this, add a SoundKeyframeHandler like normal, but instead of your own, just pass a new instance of [AutoPlayingSoundKeyframeHandler](https://github.com/bernie-g/geckolib/blob/main/common/src/main/java/software/bernie/geckolib/animation/keyframe/event/builtin/AutoPlayingSoundKeyframeHandler.java)
+To use this, add a SoundKeyframeHandler like normal, but instead of your own, just pass a new instance of [AutoPlayingSoundKeyframeHandler](https://github.com/bernie-g/geckolib/blob/1.21.1/common/src/main/java/software/bernie/geckolib/animation/keyframe/event/builtin/AutoPlayingSoundKeyframeHandler.java)
 
 Then, in your animation json, you can use either of the two below formats for your keyframe instructions to have the handler auto-handle the sound for you:
 
