@@ -55,29 +55,7 @@
 
 <details><summary>Geckolib 5</summary>
 
-- [Installation](https://github.com/bernie-g/geckolib/wiki/Installation-(Geckolib5))
-- [Upgrading from GeckoLib4.x to 5.0](https://github.com/bernie-g/geckolib/wiki/Geckolib-5-Changes)
-- Basic
-  - [Making Json Models & Animations](https://github.com/bernie-g/geckolib/wiki/Making-Your-Models-(Blockbench))
-  - [Geo Models](https://github.com/bernie-g/geckolib/wiki/Geo-Models-(Geckolib5))
-  - [The Animation Controller](https://github.com/bernie-g/geckolib/wiki/The-Animation-Controller-(Geckolib5))
-  - [Stateless Animations](https://github.com/bernie-g/geckolib/wiki/Stateless-Animations-(Geckolib5))
-  - [GeckoLib Entity](https://github.com/bernie-g/geckolib/wiki/Geckolib-Entities-(Geckolib5))
-  - [GeckoLib Block](https://github.com/bernie-g/geckolib/wiki/Geckolib-Blocks-(Geckolib5))
-  - [GeckoLib Item](https://github.com/bernie-g/geckolib/wiki/Geckolib-Items-(Geckolib5))
-  - [GeckoLib Armor](https://github.com/bernie-g/geckolib/wiki/Geckolib-Armor-(Geckolib5))
-  - [RenderStates](https://github.com/bernie-g/geckolib/wiki/RenderStates-(Geckolib5))
-  - [Defining Animations in Code](https://github.com/bernie-g/geckolib/wiki/Defining-Animations-in-Code-(Geckolib5))
-- Advanced
-  - [Render Layers](https://github.com/bernie-g/geckolib/wiki/Render-Layers-(Geckolib5))
-  - [Keyframe Events](https://github.com/bernie-g/geckolib/wiki/Keyframe-Triggers-(Geckolib5))
-  - [Emissive/Glowing/Fullbright Textures](https://github.com/bernie-g/geckolib/wiki/Emissive-Textures-(Geckolib5))
-  - [Animated Textures](https://github.com/bernie-g/geckolib/wiki/Animated-Textures-(Geckolib5))
-  - [Molang](https://github.com/bernie-g/geckolib/wiki/Molang-(Geckolib5))
-  - [Triggerable Animations](https://github.com/bernie-g/geckolib/wiki/Triggerable-Animations-(Geckolib5))
-- Miscellaneous
-  - [Examples](https://github.com/bernie-g/geckolib/wiki/Examples-(Geckolib-5))
-  - [Split Sources Support](https://github.com/bernie-g/geckolib/wiki/Split-Sources-Support-(Geckolib5))
+See the [New Wiki!](https://wiki.geckolib.com)
 
 </details>
 
