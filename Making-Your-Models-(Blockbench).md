@@ -24,7 +24,7 @@ To do this, follow these steps:
 
 1. Start Blockbench and open the file `File` menu in the top left corner.
 2. Select `Plugins...` to open the built-in plugin browser.
-3. Make sure you are in the `Available` tab, then search for the plugin. Ex: `GeckoLib Animation Utils`
+3. Make sure you are in the `Available` tab, then search for the plugin. Ex: `GeckoLib Models & Animations`
 4. Once you have found it, press the `Install` button on the right-hand side.
 
 # Full Video Tutorials
