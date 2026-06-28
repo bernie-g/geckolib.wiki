@@ -65,7 +65,7 @@ It is **__highly__** recommended that you use one of the defaulted model classes
 <summary>Click here for example</summary>
 
 ```java
-new DefaultedGeoEntityModel(new ResourceLocation(GeckoLib.MOD_ID, "bat"));
+new DefaultedEntityGeoModel(new ResourceLocation(GeckoLib.MOD_ID, "bat"));
 ```
 
 This creates a new GeoModel, and sets the following paths automagically:
