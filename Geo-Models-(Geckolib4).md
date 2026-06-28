@@ -55,7 +55,7 @@ Animation files have to go in `resources/assets/<modid>/animations`, or in any s
 Textures are the same as in vanilla. They must go in `resources/assets/<modid>/textures`, or in any sub-directory thereof.
 
 # Defaulted Models
-New to GeckoLib4 are '[Defaulted](https://github.com/bernie-g/geckolib/blob/main/common/src/main/java/software/bernie/geckolib/model/DefaultedItemGeoModel.java)' GeoModels.
+New to GeckoLib4 are '[Defaulted](https://github.com/bernie-g/geckolib/blob/1.21.1/common/src/main/java/software/bernie/geckolib/model/DefaultedItemGeoModel.java)' GeoModels.
 These are pre-designed model classes that allow you to make your model with next to no effort.
 They also encourage consistency of file organisation, and efficient model handling.
 
