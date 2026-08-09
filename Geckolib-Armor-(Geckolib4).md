@@ -457,5 +457,7 @@ To do this, override `createGeoRenderer` in your item class, providing the consu
 </details>
 
 # Common Issues
-## I get an error saying `BipedEntityModel not found`
-You likely have a Fabric development environment that utilises split sources - where your client code is specifically separated from the rest of your code. Your GeoArmorRenderer and its associated code need to be in your client sources, not common.
+## I get an error saying `BipedEntityModel not found` or `HumanoidModel not found`
+You likely have a development environment that utilises split sources - where your client code is specifically separated from the rest of your code. Your `GeoArmorRenderer` and its associated code need to be in your client sources, not common.
+
+See [here](https://wiki.geckolib.com/docs/geckolib5/armor/applying-the-armor-renderer#split-sources) for instructions on how to do so.
