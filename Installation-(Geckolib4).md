@@ -2,6 +2,10 @@ GeckoLib is lightweight and easy to install - requiring only a few things to ins
 
 # Templates
 <details>
+<summary>26.1+</summary>
+See the new wiki: https://wiki.geckolib.com/docs/geckolib5/quick-reference
+</details>
+<details>
 <summary>1.20.5+</summary>
 
 Add the following repository to your `build.gradle` file
